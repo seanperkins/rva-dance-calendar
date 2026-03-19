@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RVA Dance Calendar</title>
+  <meta name="description" content="Richmond, VA social dance events — salsa, swing, ballroom, contra, bachata, and more.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <h1 class="site-title">RVA Dance Calendar</h1>
+      <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark/light mode">
+        <span class="theme-icon-light">&#9788;</span>
+        <span class="theme-icon-dark">&#9790;</span>
+      </button>
+    </div>
+  </header>
+
+  <div id="staleness-banner" class="staleness-banner" hidden>
+    <span class="staleness-icon">&#9888;</span>
+    <span id="staleness-message">Event data may be out of date.</span>
+  </div>
+
+  <main class="main-content">
+    <!-- Quick Filters -->
+    <div class="quick-filters">
+      <button class="quick-filter-btn" data-quick="tonight">Tonight</button>
+      <button class="quick-filter-btn" data-quick="this-week">This Week</button>
+    </div>
+
+    <!-- Filter Bar -->
+    <div class="filter-bar">
+      <div class="filter-group">
+        <label for="filter-dance-style">Dance Style</label>
+        <select id="filter-dance-style" multiple>
+          <option value="salsa">Salsa</option>
+          <option value="bachata">Bachata</option>
+          <option value="kizomba">Kizomba</option>
+          <option value="west-coast-swing">West Coast Swing</option>
+          <option value="lindy-hop">Lindy Hop</option>
+          <option value="east-coast-swing">East Coast Swing</option>
+          <option value="ballroom">Ballroom</option>
+          <option value="contra">Contra</option>
+          <option value="two-step">Two-Step</option>
+          <option value="tango">Tango</option>
+          <option value="zouk">Zouk</option>
+          <option value="hustle">Hustle</option>
+          <option value="line-dancing">Line Dancing</option>
+          <option value="hip-hop">Hip-Hop</option>
+          <option value="blues">Blues</option>
+          <option value="fusion">Fusion</option>
+          <option value="carolina-shag">Carolina Shag</option>
+          <option value="other">Other</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label for="filter-event-type">Event Type</label>
+        <select id="filter-event-type">
+          <option value="all">All Types</option>
+          <option value="class">Class</option>
+          <option value="social">Social</option>
+          <option value="workshop">Workshop</option>
+          <option value="performance">Performance</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label for="filter-level">Level</label>
+        <select id="filter-level">
+          <option value="all">All Levels</option>
+          <option value="beginner">Beginner</option>
+          <option value="intermediate">Intermediate</option>
+          <option value="advanced">Advanced</option>
+          <option value="all-levels">All Levels (tagged)</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label for="filter-cost">Cost</label>
+        <select id="filter-cost">
+          <option value="all">All</option>
+          <option value="free">Free</option>
+          <option value="paid">Paid</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label for="filter-location">Location</label>
+        <select id="filter-location">
+          <option value="all">All Locations</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- View Toggle -->
+    <div class="view-toggle">
+      <button class="view-btn active" data-view="list">List View</button>
+      <button class="view-btn" data-view="calendar">Calendar View</button>
+    </div>
+
+    <!-- List View -->
+    <div id="list-view" class="list-view">
+      <div id="events-container" class="events-container"></div>
+      <div id="no-events" class="no-events" hidden>No events match your filters.</div>
+    </div>
+
+    <!-- Calendar View -->
+    <div id="calendar-view" class="calendar-view" hidden>
+      <div class="calendar-header">
+        <button id="cal-prev" class="cal-nav-btn" aria-label="Previous month">&larr;</button>
+        <h2 id="cal-month-label" class="cal-month-label"></h2>
+        <button id="cal-next" class="cal-nav-btn" aria-label="Next month">&rarr;</button>
+      </div>
+      <div class="calendar-grid">
+        <div class="cal-day-header">Sun</div>
+        <div class="cal-day-header">Mon</div>
+        <div class="cal-day-header">Tue</div>
+        <div class="cal-day-header">Wed</div>
+        <div class="cal-day-header">Thu</div>
+        <div class="cal-day-header">Fri</div>
+        <div class="cal-day-header">Sat</div>
+      </div>
+      <div id="cal-grid-body" class="calendar-grid calendar-grid-body"></div>
+      <div id="cal-day-events" class="cal-day-events" hidden>
+        <h3 id="cal-day-title" class="cal-day-title"></h3>
+        <div id="cal-day-events-list" class="cal-day-events-list"></div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>Last updated: <span id="last-updated">loading...</span></p>
+    <p class="footer-note">RVA Dance Calendar aggregates public event listings from local venues.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

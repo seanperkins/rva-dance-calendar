@@ -1,0 +1,387 @@
+# RVA Dance Calendar — Product Requirements Document
+
+## Overview
+
+A static site aggregating social dance events in Richmond, VA. Same architecture as the RVA Figure Drawing Calendar: Claude CLI + Playwright MCP scrapes venue websites, normalizes events to JSON, commits to the repo, and serves via GitHub Pages.
+
+The goal is a single place for Richmond dancers to find classes, socials, and workshops across all dance styles — salsa, swing, ballroom, contra, bachata, and more.
+
+## Architecture
+
+```
+┌─────────────────┐     ┌──────────────┐     ┌─────────────────┐
+│ Claude CLI +    │────▶│ events.json  │────▶│ Static Site     │
+│ Playwright MCP  │     │ (normalized) │     │ (GitHub Pages)  │
+└─────────────────┘     └──────────────┘     └─────────────────┘
+```
+
+**Data Flow:**
+1. `update.sh` orchestrates the full pipeline (acquires lock, sets PATH, logs)
+2. For each source: `update.sh` invokes Claude CLI with `scrape-prompt.md` → writes to `sources/<source>.tmp.json`
+3. `validate.sh` checks each source file (syntax, schema, regression) → on pass, `mv` to `sources/<source>.json`
+4. `merge.py` merges all source files → deduplicates → projects recurring events → prunes past events → writes `events.json`
+5. `update.sh` commits and pushes; GitHub Pages serves the static site
+
+**Stack:** Zero-build vanilla HTML/CSS/JS for the frontend. Python 3 for pipeline data processing (`merge.py`, `validate.sh` helpers). No frameworks, no bundlers.
+
+**Prerequisites:** Python 3 (ships with macOS), `jq` (`brew install jq`), Claude CLI with Playwright MCP.
+
+## Event Data Schema
+
+```json
+{
+  "source": "rvaswing",
+  "sourceUrl": "https://rvaswing.blogspot.com/",
+  "title": "First Friday Swing Dance",
+  "date": "2026-04-03",
+  "startTime": "19:00",
+  "endTime": "22:30",
+  "location": "The Dance Space",
+  "address": "6004 West Broad St, Richmond, VA 23230",
+  "cost": "$10",
+  "costValue": 10.0,
+  "url": "https://rvaswing.blogspot.com/",
+  "description": "Beginner lesson 7-7:45pm, then open swing dancing",
+  "danceStyles": ["west-coast-swing", "lindy-hop"],
+  "eventType": "social",
+  "level": "all-levels",
+  "status": "confirmed",
+  "registrationStatus": "available",
+  "recurring": true
+}
+```
+
+### Field Definitions
+
+| Field | Type | Description |
+|---|---|---|
+| `source` | string | Source identifier (see Sources below) |
+| `sourceUrl` | string | URL of the page scraped |
+| `title` | string | Event title |
+| `date` | string | `YYYY-MM-DD` |
+| `startTime` | string | `HH:MM` (24hr) |
+| `endTime` | string | `HH:MM` (24hr) or null |
+| `location` | string | Venue name |
+| `address` | string | Full street address |
+| `cost` | string | Human-readable cost string |
+| `costValue` | number/null | Lowest numeric cost for filtering. `0` = free, `null` = unknown |
+| `url` | string | Direct link to event or registration |
+| `description` | string | Brief description |
+| `danceStyles` | string[] | See Dance Styles below |
+| `eventType` | string | `"class"`, `"social"`, `"workshop"`, `"performance"` |
+| `level` | string | `"beginner"`, `"intermediate"`, `"advanced"`, `"all-levels"` |
+| `status` | string | `"confirmed"` or `"projected"` |
+| `registrationStatus` | string | `"available"`, `"waitlist"`, `"closed"`, `"sold-out"`, `"unknown"` |
+| `recurring` | boolean | Whether this is a recurring weekly/monthly event |
+| `recurringSchedule` | string/null | e.g. `"every-friday"`, `"2nd-saturday"`, `"4th-saturday"` — null if not recurring |
+
+### Dance Styles (tag vocabulary)
+
+- `salsa`
+- `bachata`
+- `kizomba`
+- `west-coast-swing`
+- `lindy-hop`
+- `east-coast-swing`
+- `ballroom`
+- `contra`
+- `two-step`
+- `tango`
+- `zouk`
+- `hustle`
+- `line-dancing`
+- `hip-hop`
+- `blues`
+- `fusion`
+- `carolina-shag`
+- `other`
+
+## Scraping Sources
+
+### 1. The Dance Space (source: `"dancespace"`)
+- URL: https://sites.google.com/view/thedancespace
+- Location: "The Dance Space", "6004 West Broad St, Richmond, VA 23230"
+- Events: Friday Ballroom Dancing, First Friday WCS, 2nd Sunday Rhythm Night, beginner group classes
+- Dance styles: ballroom, west-coast-swing, salsa, tango, hustle
+
+### 2. RVA Swing (source: `"rvaswing"`)
+- URL: https://rvaswing.blogspot.com/
+- Location: Various (often at The Dance Space)
+- Events: Monthly swing dances with beginner lessons
+- Dance styles: lindy-hop, east-coast-swing, west-coast-swing
+
+### 3. RVA Dance Studio / Salsa with Boris (source: `"rvadance"`)
+- URL: https://www.rvadance.net/events
+- Location: "RVA Dance Studio" (check site for address)
+- Events: Weekly salsa/bachata/kizomba classes and socials
+- Dance styles: salsa, bachata, kizomba, zouk
+
+### 4. TADAMS — Contra Dance (source: `"tadams"`)
+- URL: https://tadamsva.org/dances/
+- Location: Lewis Ginter Recreation Center / Ginter Hall
+- Events: 2nd & 4th Saturday contra dances, Sunday afternoon dances
+- Dance styles: contra
+- Note: Live music at every dance, beginners welcome, no partner needed
+
+### 5. West End Latin & Ballroom Dance Club (source: `"westendballroom"`)
+- URL: https://www.westendballroom.org/
+- Events: Sunday beginner classes, regular social dances
+- Dance styles: ballroom, salsa, swing
+
+### 6. Eventbrite — Richmond Dance Events (source: `"eventbrite"`)
+- URL: https://www.eventbrite.com/d/va--richmond/dance-classes/
+- Also: https://www.eventbrite.com/d/va--richmond/salsa-social-dancing/
+- Catch-all for: Salsa Sundays at Stone Brewing, singles line dancing, pop-up workshops
+- Dance styles: varies
+
+### 7. Arthur Murray Richmond (source: `"arthurmurray"`)
+- URL: https://arthurmurrayrichmond.com/
+- Location: "Arthur Murray Richmond", "3983 Deep Rock Rd, Richmond, VA 23233"
+- Events: Group classes, social dance parties
+- Dance styles: ballroom, salsa, swing, tango
+
+### 8. Rigby's Jig (source: `"rigbysjig"`)
+- URL: https://rigbysjig.com/
+- Events: Group and private lessons, wedding dance prep
+- Dance styles: ballroom, swing, tango, line-dancing
+
+## Data Pipeline
+
+### Per-Source Isolation
+
+Each source is scraped independently and written to its own file:
+
+```
+site/data/
+├── events.json              # Merged, deduplicated output
+└── sources/
+    ├── dancespace.json
+    ├── rvaswing.json
+    ├── rvadance.json
+    ├── tadams.json
+    ├── westendballroom.json
+    ├── eventbrite.json
+    ├── arthurmurray.json
+    └── rigbysjig.json
+```
+
+**Partial failure handling:** If a source scrape fails, keep the previous version of that source's file. Only replace a source file on successful scrape + validation. The merge step always uses the latest valid file for each source. This means a single source failure never wipes the entire calendar.
+
+### Deduplication Strategy
+
+After merging all source files, deduplicate using a **deterministic composite key** (implemented in `merge.py`):
+
+```
+dedup_key = normalize(date + startTime + address_street_number + full_title)
+```
+
+Where `normalize`:
+- Lowercases all text
+- Strips punctuation
+- Collapses whitespace
+- Normalizes ordinals (`1st` → `first`, `2nd` → `second`, etc.)
+
+`address_street_number` extraction: first sequence of digits in the `address` field. If no digits found (e.g., venue name only), use the full normalized `location` field as fallback.
+
+**Merge rules when duplicates are found:**
+- Source priority (highest wins): `dancespace` > `rvaswing` > `rvadance` > `tadams` > `westendballroom` > `arthurmurray` > `rigbysjig` > `eventbrite`
+- General rule: venue's own site wins over aggregators
+- When merging, prefer the entry with more non-null fields as a tiebreaker
+- Preserve the `sourceUrl` from the kept entry
+
+This is deterministic and testable — no LLM involvement in dedup.
+
+**URL validation:** `url` and `sourceUrl` must match a per-source domain allowlist:
+
+| Source | Allowed domains |
+|---|---|
+| `dancespace` | `sites.google.com` |
+| `rvaswing` | `rvaswing.blogspot.com` |
+| `rvadance` | `rvadance.net` |
+| `tadams` | `tadamsva.org` |
+| `westendballroom` | `westendballroom.org` |
+| `eventbrite` | `eventbrite.com` |
+| `arthurmurray` | `arthurmurrayrichmond.com` |
+| `rigbysjig` | `rigbysjig.com` |
+
+Events with URLs not matching their source's allowlist are rejected during validation.
+
+### Validation Pipeline
+
+Validation happens in three stages:
+
+1. **Syntax:** `jq empty` — confirms valid JSON
+2. **Schema:** Validate required fields exist, types are correct, enums contain only allowed values:
+   - `date` matches `YYYY-MM-DD` and is a valid date
+   - `startTime` matches `HH:MM`
+   - `eventType` is one of: `class`, `social`, `workshop`, `performance`
+   - `danceStyles` contains only values from the dance styles vocabulary
+   - `level` is one of: `beginner`, `intermediate`, `advanced`, `all-levels`
+   - `status` is one of: `confirmed`, `projected`
+   - `costValue` is a non-negative number or `null`
+   - `date` is not in the past (more than 1 day ago)
+   - `address` contains a Richmond metro ZIP code (`230xx`, `231xx`, `232xx`, `233xx`) or known venue name
+   - `url` and `sourceUrl` match the source's domain allowlist (see Deduplication Strategy)
+   - Calendar date validation via `date` command (reject `2026-02-30`, etc.)
+3. **Regression:** Compare event count against previous run. Abort if total count drops by more than 50%. Additionally, flag per-source drops greater than 50% as warnings in the log.
+
+### Atomic Writes
+
+```bash
+# Claude CLI must be invoked with --output-format json or piped to capture only JSON stdout
+claude --print ... > sources/dancespace.tmp.json 2>>scrape.log
+./scripts/validate.sh sources/dancespace.tmp.json && mv sources/dancespace.tmp.json sources/dancespace.json
+```
+
+Never write directly to the live file. Failed validation leaves the previous version intact. Ensure Claude CLI stderr is redirected separately so it does not corrupt the JSON output.
+
+### Recurring Event Handling
+
+Recurring event projection is performed by `merge.py` (deterministic code), **not** by the LLM. Claude's job during scraping is only to extract what is on the page and set `recurring: true` and `recurringSchedule`.
+
+- **Projection window:** `merge.py` materializes recurring events up to 4 weeks into the future using `recurringSchedule` and date arithmetic
+- **Status:** Materialized future instances get `status: "projected"`; events confirmed by scraping the source get `status: "confirmed"`
+- **Expiration:** Projected events are regenerated on each merge run. If a recurring event is no longer found in any source file, its projected instances are not generated — they naturally expire.
+
+### Past-Event Pruning
+
+During the merge step, `merge.py` discards any event with a `date` more than 1 day in the past. This keeps `events.json` bounded to roughly the current projection window and prevents unbounded growth.
+
+### Shell Script Requirements
+
+`update.sh` must include:
+
+- `set -euo pipefail` at the top
+- A lockfile using `mkdir`-based locking (portable across macOS/Linux — `flock` is not available on macOS by default)
+- Explicit `PATH` including Claude CLI location (cron environments have minimal PATH)
+- Dependency check at startup: verify `jq`, `python3`, and `claude` are available (`command -v`)
+- Exit code checking after each Claude CLI invocation
+- Structured logging to a log file with timestamps
+
+### Monitoring & Staleness
+
+- Store `lastUpdated` ISO timestamp in `events.json` metadata
+- Display "Last updated: <relative time>" in the site footer
+- If `lastUpdated` is more than 48 hours old, show a warning banner on the site
+- `update.sh` logs success/failure to `~/.local/log/rva-dance-calendar.log`
+- On scrape failure, write to stderr so cron's MAILTO can send alerts
+
+### Eventbrite Strategy
+
+Eventbrite aggressively blocks automated browsers. Strategy:
+
+- Mark Eventbrite as **best-effort** — the calendar must function without it
+- If Eventbrite scrape fails, log a warning but do not fail the overall run
+- Consider using the [Eventbrite API](https://www.eventbrite.com/platform/api) as a future alternative if scraping proves too fragile
+
+### Content Safety
+
+- **XSS prevention:** `app.js` must use `textContent` (not `innerHTML`) for all fields sourced from scraped data. URLs rendered as `<a>` elements must be set via `element.href`, not string interpolation into HTML.
+- **Link safety:** All outbound event links must have `rel="noopener noreferrer"` and `target="_blank"`.
+- **LLM hallucination awareness:** LLM scrapers fail by producing plausible wrong data, not by erroring. The validation pipeline (schema + regression checks) is the primary defense. Dates must be in the future (within the projection window). Addresses are validated against Richmond metro ZIP codes (`230xx`–`233xx`). URLs are validated against per-source domain allowlists.
+- **Source URL domain allowlist:** Each source has an explicit list of allowed domains for `url` and `sourceUrl` fields (see Deduplication Strategy). Events with non-matching URLs are rejected.
+
+## Frontend
+
+### Views
+
+1. **List view** — Filterable event cards showing date, time, location, dance style tags, cost, and event type
+2. **Calendar view** — Monthly grid with event indicators, click to see day's events
+
+### Filters
+
+| Filter | Options |
+|---|---|
+| Dance style | Multi-select from dance styles list |
+| Event type | Class / Social / Workshop / All |
+| Level | Beginner / Intermediate / Advanced / All Levels |
+| Cost | Free / Paid / All |
+| Location | Dropdown of all venues |
+
+### Event Cards
+
+Each card shows:
+- Date and time
+- Event title
+- Venue name and address
+- Dance style tags (color-coded pills)
+- Event type badge (class/social/workshop)
+- Cost
+- Level indicator
+- Link to source/registration
+- "Recurring" indicator if applicable
+
+### Design Notes
+
+- Mobile-first responsive layout
+- Color-coded dance style tags for quick scanning
+- Source color coding per venue (like the figure drawing calendar)
+- "Tonight" / "This Week" quick filters at the top
+- Dark/light mode support
+
+## Key Files
+
+```
+rva-dance-calendar/
+├── CLAUDE.md                    # Project instructions
+├── scripts/
+│   ├── scrape-prompt.md         # Scraping instructions for Claude
+│   ├── update.sh                # Orchestrator: scrape → validate → merge → commit → push
+│   ├── validate.sh              # Schema + regression validation (bash + jq + date)
+│   └── merge.py                 # Merge, dedup, projection, pruning (Python 3)
+├── site/
+│   ├── index.html               # Main page
+│   ├── app.js                   # Frontend rendering and filtering (textContent only)
+│   ├── style.css                # Styles
+│   └── data/
+│       ├── events.json          # Merged, deduplicated event data
+│       └── sources/             # Per-source scrape outputs
+│           ├── dancespace.json
+│           ├── rvaswing.json
+│           └── ...
+└── docs/
+    └── plans/                   # Design docs
+```
+
+## Development Commands
+
+```bash
+# Local development server
+cd site && python -m http.server 8000
+
+# Run scraper manually (requires Claude CLI + Playwright MCP)
+./scripts/update.sh
+
+# Validate events.json (syntax + schema + regression)
+./scripts/validate.sh site/data/events.json
+```
+
+## Success Criteria
+
+- Aggregates events from all 8 sources into per-source JSON files, merged into one
+- Events are deduplicated using the deterministic composite key strategy
+- Partial scrape failures preserve existing data for failed sources
+- Schema validation catches malformed events before they go live
+- Regression guard prevents catastrophic data loss (>50% event count drop)
+- Filters work intuitively across all dimensions
+- Calendar and list views render correctly on mobile and desktop
+- Scraper runs daily via cron/launchd and auto-commits
+- Site loads fast (no build step, no frameworks, minimal assets)
+- Last-updated timestamp visible; staleness warning if data >48 hours old
+
+## Git History Management
+
+Daily commits of source files and `events.json` will grow the repo over time. Mitigation:
+
+- Past-event pruning (see Data Pipeline) keeps `events.json` bounded
+- Per-source files are small (tens of events each)
+- Run `git gc` periodically (monthly) to compress history
+- If the repo exceeds ~500MB, squash old history with `git rebase` or start a fresh branch
+
+## Out of Scope (for now)
+
+- User accounts or saved preferences
+- Email/push notifications for new events
+- Venue reviews or ratings
+- Event submission by venue owners
+- Backend server (this is a static site)

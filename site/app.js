@@ -1,0 +1,704 @@
+/* ========================================
+   RVA Dance Calendar — app.js
+   Vanilla JS, no frameworks
+   CRITICAL: textContent only for scraped data
+   ======================================== */
+
+(function () {
+  'use strict';
+
+  // --- State ---
+  let allEvents = [];
+  let filteredEvents = [];
+  let lastUpdated = null;
+  let currentView = 'list';
+  let calendarYear = new Date().getFullYear();
+  let calendarMonth = new Date().getMonth();
+  let selectedCalDay = null;
+  let activeQuickFilter = null;
+
+  // --- DOM refs ---
+  const eventsContainer = document.getElementById('events-container');
+  const noEventsEl = document.getElementById('no-events');
+  const listView = document.getElementById('list-view');
+  const calendarView = document.getElementById('calendar-view');
+  const calGridBody = document.getElementById('cal-grid-body');
+  const calMonthLabel = document.getElementById('cal-month-label');
+  const calDayEvents = document.getElementById('cal-day-events');
+  const calDayTitle = document.getElementById('cal-day-title');
+  const calDayEventsList = document.getElementById('cal-day-events-list');
+  const stalenessBanner = document.getElementById('staleness-banner');
+  const stalenessMessage = document.getElementById('staleness-message');
+  const lastUpdatedEl = document.getElementById('last-updated');
+  const themeToggle = document.getElementById('theme-toggle');
+
+  // Filters
+  const filterDanceStyle = document.getElementById('filter-dance-style');
+  const filterEventType = document.getElementById('filter-event-type');
+  const filterLevel = document.getElementById('filter-level');
+  const filterCost = document.getElementById('filter-cost');
+  const filterLocation = document.getElementById('filter-location');
+
+  // --- Style display names ---
+  const styleNames = {
+    'salsa': 'Salsa',
+    'bachata': 'Bachata',
+    'kizomba': 'Kizomba',
+    'west-coast-swing': 'West Coast Swing',
+    'lindy-hop': 'Lindy Hop',
+    'east-coast-swing': 'East Coast Swing',
+    'ballroom': 'Ballroom',
+    'contra': 'Contra',
+    'two-step': 'Two-Step',
+    'tango': 'Tango',
+    'zouk': 'Zouk',
+    'hustle': 'Hustle',
+    'line-dancing': 'Line Dancing',
+    'hip-hop': 'Hip-Hop',
+    'blues': 'Blues',
+    'fusion': 'Fusion',
+    'carolina-shag': 'Carolina Shag',
+    'other': 'Other'
+  };
+
+  // --- Init ---
+  async function init() {
+    initTheme();
+    bindEvents();
+    await loadEvents();
+    readFiltersFromHash();
+    applyFilters();
+  }
+
+  // --- Theme ---
+  function initTheme() {
+    var saved = localStorage.getItem('rva-dance-theme');
+    if (saved === 'dark') {
+      document.documentElement.setAttribute('data-theme', 'dark');
+    } else {
+      document.documentElement.removeAttribute('data-theme');
+    }
+  }
+
+  function toggleTheme() {
+    var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    if (isDark) {
+      document.documentElement.removeAttribute('data-theme');
+      localStorage.setItem('rva-dance-theme', 'light');
+    } else {
+      document.documentElement.setAttribute('data-theme', 'dark');
+      localStorage.setItem('rva-dance-theme', 'dark');
+    }
+  }
+
+  // --- Data Loading ---
+  async function loadEvents() {
+    try {
+      var resp = await fetch('data/events.json');
+      if (!resp.ok) throw new Error('Failed to load events');
+      var data = await resp.json();
+      lastUpdated = data.lastUpdated ? new Date(data.lastUpdated) : null;
+      allEvents = Array.isArray(data.events) ? data.events : [];
+      updateLastUpdated();
+      checkStaleness();
+      populateLocationFilter();
+    } catch (err) {
+      console.error('Error loading events:', err);
+      eventsContainer.textContent = '';
+      noEventsEl.hidden = false;
+      var errP = document.createElement('p');
+      errP.textContent = 'Unable to load event data. Please try again later.';
+      noEventsEl.textContent = '';
+      noEventsEl.appendChild(errP);
+    }
+  }
+
+  // --- Relative time ---
+  function relativeTime(date) {
+    var now = new Date();
+    var diffMs = now - date;
+    var diffSec = Math.floor(diffMs / 1000);
+    var diffMin = Math.floor(diffSec / 60);
+    var diffHr = Math.floor(diffMin / 60);
+    var diffDay = Math.floor(diffHr / 24);
+
+    if (diffSec < 60) return 'just now';
+    if (diffMin < 60) return diffMin + ' minute' + (diffMin !== 1 ? 's' : '') + ' ago';
+    if (diffHr < 24) return diffHr + ' hour' + (diffHr !== 1 ? 's' : '') + ' ago';
+    if (diffDay === 1) return 'yesterday';
+    if (diffDay < 30) return diffDay + ' day' + (diffDay !== 1 ? 's' : '') + ' ago';
+    return date.toLocaleDateString();
+  }
+
+  function updateLastUpdated() {
+    if (lastUpdated) {
+      lastUpdatedEl.textContent = relativeTime(lastUpdated);
+    } else {
+      lastUpdatedEl.textContent = 'unknown';
+    }
+  }
+
+  function checkStaleness() {
+    if (!lastUpdated) return;
+    var hoursOld = (new Date() - lastUpdated) / (1000 * 60 * 60);
+    if (hoursOld > 48) {
+      stalenessBanner.hidden = false;
+      stalenessMessage.textContent =
+        'Event data was last updated ' + relativeTime(lastUpdated) +
+        '. Some events may be outdated.';
+    }
+  }
+
+  // --- Populate dynamic filters ---
+  function populateLocationFilter() {
+    var locations = new Set();
+    allEvents.forEach(function (e) {
+      if (e.location) locations.add(e.location);
+    });
+    var sorted = Array.from(locations).sort();
+    // Keep the "All Locations" option, remove any others
+    while (filterLocation.options.length > 1) {
+      filterLocation.remove(1);
+    }
+    sorted.forEach(function (loc) {
+      var opt = document.createElement('option');
+      opt.value = loc;
+      opt.textContent = loc;
+      filterLocation.appendChild(opt);
+    });
+  }
+
+  // --- Filtering ---
+  function getSelectedStyles() {
+    var selected = [];
+    for (var i = 0; i < filterDanceStyle.options.length; i++) {
+      if (filterDanceStyle.options[i].selected) {
+        selected.push(filterDanceStyle.options[i].value);
+      }
+    }
+    return selected;
+  }
+
+  function todayStr() {
+    var d = new Date();
+    var y = d.getFullYear();
+    var m = String(d.getMonth() + 1).padStart(2, '0');
+    var day = String(d.getDate()).padStart(2, '0');
+    return y + '-' + m + '-' + day;
+  }
+
+  function dateInNextDays(dateStr, days) {
+    var today = new Date();
+    today.setHours(0, 0, 0, 0);
+    var target = new Date(dateStr + 'T00:00:00');
+    var end = new Date(today);
+    end.setDate(end.getDate() + days);
+    return target >= today && target <= end;
+  }
+
+  function applyFilters() {
+    var styles = getSelectedStyles();
+    var eventType = filterEventType.value;
+    var level = filterLevel.value;
+    var cost = filterCost.value;
+    var location = filterLocation.value;
+
+    filteredEvents = allEvents.filter(function (e) {
+      // Quick filter
+      if (activeQuickFilter === 'tonight') {
+        if (e.date !== todayStr()) return false;
+      } else if (activeQuickFilter === 'this-week') {
+        if (!dateInNextDays(e.date, 7)) return false;
+      }
+
+      // Dance style (multi-select, match any)
+      if (styles.length > 0) {
+        var eventStyles = e.danceStyles || [];
+        var hasMatch = styles.some(function (s) {
+          return eventStyles.indexOf(s) !== -1;
+        });
+        if (!hasMatch) return false;
+      }
+
+      // Event type
+      if (eventType !== 'all' && e.eventType !== eventType) return false;
+
+      // Level
+      if (level !== 'all' && e.level !== level) return false;
+
+      // Cost
+      if (cost === 'free' && (e.costValue !== 0 && e.costValue !== null)) return false;
+      if (cost === 'free' && e.costValue === null) return false;
+      if (cost === 'paid' && (e.costValue === 0 || e.costValue === null)) return false;
+
+      // Location
+      if (location !== 'all' && e.location !== location) return false;
+
+      return true;
+    });
+
+    // Sort by date, then startTime
+    filteredEvents.sort(function (a, b) {
+      if (a.date !== b.date) return a.date < b.date ? -1 : 1;
+      if (a.startTime && b.startTime) return a.startTime < b.startTime ? -1 : 1;
+      return 0;
+    });
+
+    writeFiltersToHash();
+    render();
+  }
+
+  // --- Hash-based filter state ---
+  function writeFiltersToHash() {
+    var params = new URLSearchParams();
+    var styles = getSelectedStyles();
+    if (styles.length > 0) params.set('styles', styles.join(','));
+    if (filterEventType.value !== 'all') params.set('type', filterEventType.value);
+    if (filterLevel.value !== 'all') params.set('level', filterLevel.value);
+    if (filterCost.value !== 'all') params.set('cost', filterCost.value);
+    if (filterLocation.value !== 'all') params.set('location', filterLocation.value);
+    if (activeQuickFilter) params.set('quick', activeQuickFilter);
+    if (currentView !== 'list') params.set('view', currentView);
+
+    var hash = params.toString();
+    if (hash) {
+      history.replaceState(null, '', '#' + hash);
+    } else {
+      history.replaceState(null, '', window.location.pathname);
+    }
+  }
+
+  function readFiltersFromHash() {
+    var hash = window.location.hash.slice(1);
+    if (!hash) return;
+    var params;
+    try {
+      params = new URLSearchParams(hash);
+    } catch (e) {
+      return;
+    }
+
+    // Styles
+    var stylesStr = params.get('styles');
+    if (stylesStr) {
+      var wantStyles = stylesStr.split(',');
+      for (var i = 0; i < filterDanceStyle.options.length; i++) {
+        filterDanceStyle.options[i].selected = wantStyles.indexOf(filterDanceStyle.options[i].value) !== -1;
+      }
+    }
+
+    // Event type
+    var type = params.get('type');
+    if (type) filterEventType.value = type;
+
+    // Level
+    var lvl = params.get('level');
+    if (lvl) filterLevel.value = lvl;
+
+    // Cost
+    var cst = params.get('cost');
+    if (cst) filterCost.value = cst;
+
+    // Location
+    var loc = params.get('location');
+    if (loc) filterLocation.value = loc;
+
+    // Quick filter
+    var quick = params.get('quick');
+    if (quick === 'tonight' || quick === 'this-week') {
+      activeQuickFilter = quick;
+      updateQuickFilterButtons();
+    }
+
+    // View
+    var view = params.get('view');
+    if (view === 'calendar') {
+      currentView = 'calendar';
+      updateViewToggle();
+    }
+  }
+
+  function updateQuickFilterButtons() {
+    var btns = document.querySelectorAll('.quick-filter-btn');
+    btns.forEach(function (btn) {
+      btn.classList.toggle('active', btn.getAttribute('data-quick') === activeQuickFilter);
+    });
+  }
+
+  function updateViewToggle() {
+    document.querySelectorAll('.view-btn').forEach(function (btn) {
+      btn.classList.toggle('active', btn.getAttribute('data-view') === currentView);
+    });
+    listView.hidden = currentView !== 'list';
+    calendarView.hidden = currentView !== 'calendar';
+  }
+
+  // --- Rendering ---
+  function render() {
+    if (currentView === 'list') {
+      renderListView();
+    } else {
+      renderCalendarView();
+    }
+  }
+
+  function formatDate(dateStr) {
+    var parts = dateStr.split('-');
+    var d = new Date(parseInt(parts[0]), parseInt(parts[1]) - 1, parseInt(parts[2]));
+    var options = { weekday: 'short', month: 'short', day: 'numeric' };
+    return d.toLocaleDateString('en-US', options);
+  }
+
+  function formatTime(timeStr) {
+    if (!timeStr) return '';
+    var parts = timeStr.split(':');
+    var h = parseInt(parts[0]);
+    var m = parts[1];
+    var ampm = h >= 12 ? 'PM' : 'AM';
+    if (h === 0) h = 12;
+    else if (h > 12) h -= 12;
+    return h + ':' + m + ' ' + ampm;
+  }
+
+  function createEventCard(event) {
+    var card = document.createElement('div');
+    card.className = 'event-card';
+    if (event.source) {
+      card.setAttribute('data-source', event.source);
+    }
+
+    // Header: title + event type badge
+    var header = document.createElement('div');
+    header.className = 'event-card-header';
+
+    var title = document.createElement('h3');
+    title.className = 'event-title';
+    title.textContent = event.title || 'Untitled Event';
+
+    header.appendChild(title);
+
+    if (event.eventType) {
+      var badge = document.createElement('span');
+      badge.className = 'event-type-badge badge-' + event.eventType;
+      badge.textContent = event.eventType;
+      header.appendChild(badge);
+    }
+
+    card.appendChild(header);
+
+    // Date & Time
+    var datetime = document.createElement('div');
+    datetime.className = 'event-datetime';
+    var dtText = event.date ? formatDate(event.date) : '';
+    if (event.startTime) {
+      dtText += ' \u00B7 ' + formatTime(event.startTime);
+      if (event.endTime) {
+        dtText += ' \u2013 ' + formatTime(event.endTime);
+      }
+    }
+    datetime.textContent = dtText;
+    card.appendChild(datetime);
+
+    // Location
+    if (event.location || event.address) {
+      var loc = document.createElement('div');
+      loc.className = 'event-location';
+
+      if (event.location) {
+        var locName = document.createElement('span');
+        locName.className = 'event-location-name';
+        locName.textContent = event.location;
+        loc.appendChild(locName);
+      }
+
+      if (event.address) {
+        var sep = document.createTextNode(' \u2014 ');
+        loc.appendChild(sep);
+        var addr = document.createElement('span');
+        addr.textContent = event.address;
+        loc.appendChild(addr);
+      }
+
+      card.appendChild(loc);
+    }
+
+    // Dance style pills
+    if (event.danceStyles && event.danceStyles.length > 0) {
+      var stylesDiv = document.createElement('div');
+      stylesDiv.className = 'event-styles';
+      event.danceStyles.forEach(function (style) {
+        var pill = document.createElement('span');
+        pill.className = 'style-pill style-' + style;
+        pill.textContent = styleNames[style] || style;
+        stylesDiv.appendChild(pill);
+      });
+      card.appendChild(stylesDiv);
+    }
+
+    // Description
+    if (event.description) {
+      var desc = document.createElement('div');
+      desc.className = 'event-description';
+      desc.textContent = event.description;
+      card.appendChild(desc);
+    }
+
+    // Meta: cost, level, recurring, status, registration
+    var meta = document.createElement('div');
+    meta.className = 'event-meta';
+
+    if (event.cost) {
+      var costEl = document.createElement('span');
+      costEl.className = 'event-cost';
+      costEl.textContent = event.cost;
+      meta.appendChild(costEl);
+    }
+
+    if (event.level) {
+      var levelEl = document.createElement('span');
+      levelEl.className = 'event-level';
+      levelEl.textContent = event.level.replace(/-/g, ' ');
+      meta.appendChild(levelEl);
+    }
+
+    if (event.recurring) {
+      var recurEl = document.createElement('span');
+      recurEl.className = 'event-recurring';
+      var recurText = 'Recurring';
+      if (event.recurringSchedule) {
+        recurText += ' (' + event.recurringSchedule.replace(/-/g, ' ') + ')';
+      }
+      recurEl.textContent = recurText;
+      meta.appendChild(recurEl);
+    }
+
+    if (event.status && event.status !== 'confirmed') {
+      var statusEl = document.createElement('span');
+      statusEl.className = 'event-status';
+      statusEl.textContent = event.status;
+      meta.appendChild(statusEl);
+    }
+
+    if (event.registrationStatus && event.registrationStatus !== 'unknown') {
+      var regEl = document.createElement('span');
+      regEl.className = 'event-registration';
+      regEl.textContent = event.registrationStatus;
+      meta.appendChild(regEl);
+    }
+
+    card.appendChild(meta);
+
+    // Link
+    if (event.url) {
+      var link = document.createElement('a');
+      link.className = 'event-link';
+      link.href = event.url;
+      link.rel = 'noopener noreferrer';
+      link.target = '_blank';
+      link.textContent = 'More info \u2192';
+      card.appendChild(link);
+    }
+
+    return card;
+  }
+
+  function renderListView() {
+    eventsContainer.textContent = '';
+    if (filteredEvents.length === 0) {
+      noEventsEl.hidden = false;
+      noEventsEl.textContent = 'No events match your filters.';
+      return;
+    }
+    noEventsEl.hidden = true;
+    filteredEvents.forEach(function (event) {
+      eventsContainer.appendChild(createEventCard(event));
+    });
+  }
+
+  // --- Calendar View ---
+  function renderCalendarView() {
+    calGridBody.textContent = '';
+    calDayEvents.hidden = true;
+
+    var monthNames = [
+      'January', 'February', 'March', 'April', 'May', 'June',
+      'July', 'August', 'September', 'October', 'November', 'December'
+    ];
+    calMonthLabel.textContent = monthNames[calendarMonth] + ' ' + calendarYear;
+
+    var firstDay = new Date(calendarYear, calendarMonth, 1);
+    var startDow = firstDay.getDay();
+    var daysInMonth = new Date(calendarYear, calendarMonth + 1, 0).getDate();
+
+    // Previous month padding
+    var prevMonthDays = new Date(calendarYear, calendarMonth, 0).getDate();
+    for (var p = startDow - 1; p >= 0; p--) {
+      var pDay = prevMonthDays - p;
+      var pCell = createCalCell(pDay, true, null);
+      calGridBody.appendChild(pCell);
+    }
+
+    // Current month days
+    var todayString = todayStr();
+    for (var d = 1; d <= daysInMonth; d++) {
+      var dateStr = calendarYear + '-' +
+        String(calendarMonth + 1).padStart(2, '0') + '-' +
+        String(d).padStart(2, '0');
+      var isToday = dateStr === todayString;
+      var dayEvents = filteredEvents.filter(function (e) {
+        return e.date === dateStr;
+      });
+      var cell = createCalCell(d, false, dayEvents);
+      if (isToday) cell.classList.add('today');
+      if (dateStr === selectedCalDay) cell.classList.add('selected');
+      cell.setAttribute('data-date', dateStr);
+      cell.addEventListener('click', function () {
+        var dt = this.getAttribute('data-date');
+        selectedCalDay = dt;
+        renderCalendarView();
+        showCalDayEvents(dt);
+      });
+      calGridBody.appendChild(cell);
+    }
+
+    // Next month padding
+    var totalCells = startDow + daysInMonth;
+    var remaining = totalCells % 7 === 0 ? 0 : 7 - (totalCells % 7);
+    for (var n = 1; n <= remaining; n++) {
+      var nCell = createCalCell(n, true, null);
+      calGridBody.appendChild(nCell);
+    }
+
+    // If a day was selected, show its events
+    if (selectedCalDay) {
+      showCalDayEvents(selectedCalDay);
+    }
+  }
+
+  function createCalCell(day, otherMonth, events) {
+    var cell = document.createElement('div');
+    cell.className = 'cal-day';
+    if (otherMonth) cell.classList.add('other-month');
+
+    var num = document.createElement('div');
+    num.className = 'cal-day-number';
+    num.textContent = day;
+    cell.appendChild(num);
+
+    if (events && events.length > 0) {
+      var dots = document.createElement('div');
+      dots.className = 'cal-day-dots';
+      var count = Math.min(events.length, 5);
+      for (var i = 0; i < count; i++) {
+        var dot = document.createElement('div');
+        dot.className = 'cal-dot';
+        dots.appendChild(dot);
+      }
+      cell.appendChild(dots);
+    }
+
+    return cell;
+  }
+
+  function showCalDayEvents(dateStr) {
+    var dayEvents = filteredEvents.filter(function (e) {
+      return e.date === dateStr;
+    });
+    calDayEventsList.textContent = '';
+    if (dayEvents.length === 0) {
+      calDayEvents.hidden = true;
+      return;
+    }
+    calDayEvents.hidden = false;
+    calDayTitle.textContent = formatDate(dateStr) + ' (' + dayEvents.length + ' event' + (dayEvents.length !== 1 ? 's' : '') + ')';
+    dayEvents.forEach(function (event) {
+      calDayEventsList.appendChild(createEventCard(event));
+    });
+  }
+
+  // --- Event Bindings ---
+  function bindEvents() {
+    themeToggle.addEventListener('click', toggleTheme);
+
+    // Filters
+    filterDanceStyle.addEventListener('change', function () {
+      activeQuickFilter = null;
+      updateQuickFilterButtons();
+      applyFilters();
+    });
+    filterEventType.addEventListener('change', function () {
+      activeQuickFilter = null;
+      updateQuickFilterButtons();
+      applyFilters();
+    });
+    filterLevel.addEventListener('change', function () {
+      activeQuickFilter = null;
+      updateQuickFilterButtons();
+      applyFilters();
+    });
+    filterCost.addEventListener('change', function () {
+      activeQuickFilter = null;
+      updateQuickFilterButtons();
+      applyFilters();
+    });
+    filterLocation.addEventListener('change', function () {
+      activeQuickFilter = null;
+      updateQuickFilterButtons();
+      applyFilters();
+    });
+
+    // Quick filters
+    document.querySelectorAll('.quick-filter-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var quick = this.getAttribute('data-quick');
+        if (activeQuickFilter === quick) {
+          activeQuickFilter = null;
+        } else {
+          activeQuickFilter = quick;
+        }
+        updateQuickFilterButtons();
+        applyFilters();
+      });
+    });
+
+    // View toggle
+    document.querySelectorAll('.view-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        currentView = this.getAttribute('data-view');
+        updateViewToggle();
+        writeFiltersToHash();
+        render();
+      });
+    });
+
+    // Calendar navigation
+    document.getElementById('cal-prev').addEventListener('click', function () {
+      calendarMonth--;
+      if (calendarMonth < 0) {
+        calendarMonth = 11;
+        calendarYear--;
+      }
+      selectedCalDay = null;
+      renderCalendarView();
+    });
+
+    document.getElementById('cal-next').addEventListener('click', function () {
+      calendarMonth++;
+      if (calendarMonth > 11) {
+        calendarMonth = 0;
+        calendarYear++;
+      }
+      selectedCalDay = null;
+      renderCalendarView();
+    });
+
+    // Hash change
+    window.addEventListener('hashchange', function () {
+      readFiltersFromHash();
+      applyFilters();
+    });
+  }
+
+  // --- Boot ---
+  document.addEventListener('DOMContentLoaded', init);
+})();
