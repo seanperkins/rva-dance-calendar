@@ -1,0 +1,130 @@
+[
+  {
+    "id": "dancespace",
+    "name": "The Dance Space",
+    "startUrl": "https://sites.google.com/view/thedancespace",
+    "navigation": [
+      {"action": "goto", "url": "https://sites.google.com/view/thedancespace"}
+    ],
+    "pageType": "list",
+    "eventLinkSelector": null,
+    "extractor": "dancespace.js",
+    "allowedDomains": ["sites.google.com"],
+    "defaultLocation": "The Dance Space",
+    "defaultAddress": "6004 West Broad St, Richmond, VA 23230",
+    "bestEffort": false,
+    "lastLearned": null
+  },
+  {
+    "id": "rvaswing",
+    "name": "RVA Swing",
+    "startUrl": "https://rvaswing.blogspot.com/",
+    "navigation": [
+      {"action": "goto", "url": "https://rvaswing.blogspot.com/"}
+    ],
+    "pageType": "list",
+    "eventLinkSelector": null,
+    "extractor": "rvaswing.js",
+    "allowedDomains": ["rvaswing.blogspot.com"],
+    "defaultLocation": null,
+    "defaultAddress": null,
+    "bestEffort": false,
+    "lastLearned": null
+  },
+  {
+    "id": "rvadance",
+    "name": "RVA Dance Studio / Salsa with Boris",
+    "startUrl": "https://www.rvadance.net/events",
+    "navigation": [
+      {"action": "goto", "url": "https://www.rvadance.net/events"}
+    ],
+    "pageType": "list",
+    "eventLinkSelector": null,
+    "extractor": "rvadance.js",
+    "allowedDomains": ["rvadance.net"],
+    "defaultLocation": "RVA Dance Studio",
+    "defaultAddress": null,
+    "bestEffort": false,
+    "lastLearned": null
+  },
+  {
+    "id": "tadams",
+    "name": "TADAMS — Contra Dance",
+    "startUrl": "https://tadamsva.org/dances/",
+    "navigation": [
+      {"action": "goto", "url": "https://tadamsva.org/dances/"}
+    ],
+    "pageType": "list",
+    "eventLinkSelector": null,
+    "extractor": "tadams.js",
+    "allowedDomains": ["tadamsva.org"],
+    "defaultLocation": null,
+    "defaultAddress": null,
+    "bestEffort": false,
+    "lastLearned": null
+  },
+  {
+    "id": "westendballroom",
+    "name": "West End Latin & Ballroom Dance Club",
+    "startUrl": "https://www.westendballroom.org/",
+    "navigation": [
+      {"action": "goto", "url": "https://www.westendballroom.org/"}
+    ],
+    "pageType": "list",
+    "eventLinkSelector": null,
+    "extractor": "westendballroom.js",
+    "allowedDomains": ["westendballroom.org"],
+    "defaultLocation": null,
+    "defaultAddress": null,
+    "bestEffort": false,
+    "lastLearned": null
+  },
+  {
+    "id": "eventbrite",
+    "name": "Eventbrite — Richmond Dance Events",
+    "startUrl": "https://www.eventbrite.com/d/va--richmond/dance-classes/",
+    "navigation": [
+      {"action": "goto", "url": "https://www.eventbrite.com/d/va--richmond/dance-classes/"}
+    ],
+    "pageType": "list",
+    "eventLinkSelector": null,
+    "extractor": "eventbrite.js",
+    "allowedDomains": ["eventbrite.com"],
+    "defaultLocation": null,
+    "defaultAddress": null,
+    "bestEffort": true,
+    "lastLearned": null
+  },
+  {
+    "id": "arthurmurray",
+    "name": "Arthur Murray Richmond",
+    "startUrl": "https://arthurmurrayrichmond.com/",
+    "navigation": [
+      {"action": "goto", "url": "https://arthurmurrayrichmond.com/"}
+    ],
+    "pageType": "list",
+    "eventLinkSelector": null,
+    "extractor": "arthurmurray.js",
+    "allowedDomains": ["arthurmurrayrichmond.com"],
+    "defaultLocation": "Arthur Murray Richmond",
+    "defaultAddress": "3983 Deep Rock Rd, Richmond, VA 23233",
+    "bestEffort": false,
+    "lastLearned": null
+  },
+  {
+    "id": "rigbysjig",
+    "name": "Rigby's Jig",
+    "startUrl": "https://rigbysjig.com/",
+    "navigation": [
+      {"action": "goto", "url": "https://rigbysjig.com/"}
+    ],
+    "pageType": "list",
+    "eventLinkSelector": null,
+    "extractor": "rigbysjig.js",
+    "allowedDomains": ["rigbysjig.com"],
+    "defaultLocation": null,
+    "defaultAddress": null,
+    "bestEffort": false,
+    "lastLearned": null
+  }
+]
