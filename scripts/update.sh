@@ -4,7 +4,7 @@ set -euo pipefail
 # =============================================================================
 # update.sh — Main orchestrator for the RVA Dance Calendar pipeline
 #
-# Scrapes all sources via Claude CLI + Playwright MCP, validates each source,
+# Scrapes all sources via Playwright + JS extractors (scrape.py), validates,
 # merges into events.json, and commits/pushes to git.
 # =============================================================================
 
@@ -19,8 +19,6 @@ LOG_DIR="$HOME/.local/log"
 LOG_FILE="$LOG_DIR/rva-dance-calendar.log"
 SCRAPE_LOG="$PROJECT_ROOT/scrape.log"
 STALE_LOCK_SECONDS=3600  # 1 hour
-
-SOURCES=(dancespace rvaswing rvadance tadams westendballroom eventbrite arthurmurray rigbysjig)
 
 # ─── PATH Setup ──────────────────────────────────────────────────────────────
 
@@ -38,14 +36,23 @@ log() {
 
 # ─── Dependency Check ────────────────────────────────────────────────────────
 
-for cmd in jq python3 claude; do
+for cmd in jq python3; do
   if ! command -v "$cmd" &>/dev/null; then
     log "ERROR: Required command '$cmd' not found in PATH"
     exit 1
   fi
 done
 
-log "All dependencies found (jq, python3, claude)"
+if ! python3 -c "import playwright" 2>/dev/null; then
+  log "ERROR: playwright Python package not installed (pip install playwright)"
+  exit 1
+fi
+
+if ! command -v claude &>/dev/null; then
+  log "WARNING: 'claude' CLI not found — self-healing repair will not work"
+fi
+
+log "All dependencies found"
 
 # ─── Lockfile ────────────────────────────────────────────────────────────────
 
@@ -86,52 +93,18 @@ log "Lock acquired"
 
 mkdir -p "$SOURCES_DIR"
 
-# ─── Per-Source Scraping ─────────────────────────────────────────────────────
+# ─── Scraping via Playwright + JS extractors ─────────────────────────────
 
-log "Starting scrape of ${#SOURCES[@]} sources"
+log "Starting scrape via scrape.py"
 
 cd "$PROJECT_ROOT"
 
-for source in "${SOURCES[@]}"; do
-  log "Scraping source: $source"
-  tmp_file="$SOURCES_DIR/${source}.tmp.json"
-  final_file="$SOURCES_DIR/${source}.json"
+scrape_exit=0
+python3 "$SCRIPT_DIR/scrape.py" 2>>"$SCRAPE_LOG" || scrape_exit=$?
 
-  # Invoke Claude CLI for this source
-  scrape_exit=0
-  claude --print \
-    -p "Scrape ONLY the $source source. $(cat "$SCRIPT_DIR/scrape-prompt.md")" \
-    --allowedTools "mcp__playwright__*" \
-    > "$tmp_file" 2>>"$SCRAPE_LOG" || scrape_exit=$?
-
-  if [[ "$scrape_exit" -ne 0 ]]; then
-    if [[ "$source" == "eventbrite" ]]; then
-      log "WARNING: Eventbrite scrape failed (exit $scrape_exit) — best-effort, continuing"
-    else
-      log "WARNING: Scrape failed for $source (exit $scrape_exit) — keeping previous version"
-    fi
-    rm -f "$tmp_file"
-    continue
-  fi
-
-  # Validate the scraped output
-  validate_exit=0
-  "$SCRIPT_DIR/validate.sh" "$tmp_file" || validate_exit=$?
-
-  if [[ "$validate_exit" -ne 0 ]]; then
-    if [[ "$source" == "eventbrite" ]]; then
-      log "WARNING: Eventbrite validation failed — best-effort, continuing"
-    else
-      log "WARNING: Validation failed for $source — keeping previous version"
-    fi
-    rm -f "$tmp_file"
-    continue
-  fi
-
-  # Validation passed — promote tmp to final
-  mv "$tmp_file" "$final_file"
-  log "Source $source updated successfully"
-done
+if [[ "$scrape_exit" -ne 0 ]]; then
+  log "WARNING: scrape.py exited with code $scrape_exit (some sources may have failed)"
+fi
 
 log "Scraping complete"
 
