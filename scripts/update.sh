@@ -173,6 +173,12 @@ if ! python3 "$SCRIPT_DIR/generate_ics.py"; then
   log "WARNING: generate_ics.py failed — ICS feed will be stale"
 fi
 
+log "Generating feed.rss..."
+
+if ! python3 "$SCRIPT_DIR/generate_rss.py"; then
+  log "WARNING: generate_rss.py failed — RSS feed will be stale"
+fi
+
 # ─── Git Commit and Push ────────────────────────────────────────────────────
 
 log "Committing changes..."

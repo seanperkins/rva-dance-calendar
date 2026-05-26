@@ -6,6 +6,8 @@ A filterable calendar of social dance events around Richmond, Virginia.
 
 **Subscribe (ICS feed):** https://seanperkins.github.io/rva-dance-calendar/data/calendar.ics — works with Apple Calendar, Google Calendar, Outlook, and Fantastical. The site has Subscribe / Copy URL buttons at the top, plus a picker for filtered feeds (Latin, Swing, Ballroom, Contra, plus per-style feeds like Salsa or Lindy Hop). See `scripts/generate_ics.py` for the full list — add a row to `FEEDS` to introduce a new bundle.
 
+**RSS feed:** https://seanperkins.github.io/rva-dance-calendar/data/feed.rss — one item per upcoming event, sorted by date. Useful for feed readers (NetNewsWire, Feedly, Miniflux, etc.).
+
 The site aggregates events from venue websites and event aggregators across the
 Richmond metro area into a single feed. The frontend is zero-build vanilla
 HTML, CSS, and JavaScript served from GitHub Pages.

@@ -1,0 +1,341 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>RVA Dance Calendar</title>
+  <link>https://seanperkins.github.io/rva-dance-calendar/</link>
+  <description>Social dance events in Richmond, VA — salsa, bachata, swing, ballroom, contra, and more. Items are sorted by event date.</description>
+  <atom:link href="https://seanperkins.github.io/rva-dance-calendar/data/feed.rss" rel="self" type="application/rss+xml" />
+  <language>en-us</language>
+  <lastBuildDate>Tue, 26 May 2026 16:48:52 +0000</lastBuildDate>
+  <generator>scripts/generate_rss.py</generator>
+  <item>
+    <title>Wednesday Latin Dance Classes</title>
+    <link>https://www.westendballroom.org/wed-latin</link>
+    <guid isPermaLink="false">2026-05-27-1930-westendballroom-wednesdaylatindanceclass-c41882@rvadance</guid>
+    <pubDate>Wed, 27 May 2026 19:30:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Wednesday, May 27, 2026 · 7:30pm</p><p><strong>Where:</strong> West End Ballroom, 2300 John Rolfe Pkwy, Richmond, VA 23233</p><p><strong>What:</strong> Class • Salsa, Ballroom</p><p><strong>Cost:</strong> See website</p><p>Recurring weekly dance event at West End Ballroom. Wednesday Latin Dance Classes.</p>]]></description>
+    <category>salsa</category>
+    <category>ballroom</category>
+    <category>class</category>
+  </item>
+  <item>
+    <title>Wednesday Swing Dance Classes</title>
+    <link>https://www.westendballroom.org/wed-swing</link>
+    <guid isPermaLink="false">2026-05-27-1930-westendballroom-wednesdayswingdanceclass-8f5d4d@rvadance</guid>
+    <pubDate>Wed, 27 May 2026 19:30:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Wednesday, May 27, 2026 · 7:30pm</p><p><strong>Where:</strong> West End Ballroom, 2300 John Rolfe Pkwy, Richmond, VA 23233</p><p><strong>What:</strong> Class • East Coast Swing, Lindy Hop</p><p><strong>Cost:</strong> See website</p><p>Recurring weekly dance event at West End Ballroom. Wednesday Swing Dance Classes.</p>]]></description>
+    <category>east-coast-swing</category>
+    <category>lindy-hop</category>
+    <category>class</category>
+  </item>
+  <item>
+    <title>$5 Dance Party</title>
+    <link>https://rigbysjig.com/pages/calendar.php</link>
+    <guid isPermaLink="false">2026-05-28-1930-rigbysjig-5danceparty-4ae00a@rvadance</guid>
+    <pubDate>Thu, 28 May 2026 19:30:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Thursday, May 28, 2026 · 7:30pm – 9pm</p><p><strong>Where:</strong> Rigby&#x27;s Jig Dance Studio, 2880 Mountain Road, Glen Allen, Virginia 23060</p><p><strong>What:</strong> Social • Other</p><p><strong>Cost:</strong> $5</p><p>$5 Dance Party every Thursday 7:30 to 9pm at Rigby&#x27;s Jig Dance Studio</p>]]></description>
+    <category>other</category>
+    <category>social</category>
+  </item>
+  <item>
+    <title>Friday Class &amp; Practice</title>
+    <link>https://www.westendballroom.org/fri-730pm-class-a-practice</link>
+    <guid isPermaLink="false">2026-05-29-1930-westendballroom-fridayclasspractice-d90d7c@rvadance</guid>
+    <pubDate>Fri, 29 May 2026 19:30:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Friday, May 29, 2026 · 7:30pm</p><p><strong>Where:</strong> West End Ballroom, 2300 John Rolfe Pkwy, Richmond, VA 23233</p><p><strong>What:</strong> Class • Ballroom, Salsa, East Coast Swing</p><p><strong>Cost:</strong> See website</p><p>Recurring weekly dance event at West End Ballroom. Friday Class &amp; Practice.</p>]]></description>
+    <category>ballroom</category>
+    <category>salsa</category>
+    <category>east-coast-swing</category>
+    <category>class</category>
+  </item>
+  <item>
+    <title>Sunday Social Dances</title>
+    <link>https://www.westendballroom.org/sun-social-dances</link>
+    <guid isPermaLink="false">2026-05-31-1930-westendballroom-sundaysocialdances-68bd54@rvadance</guid>
+    <pubDate>Sun, 31 May 2026 19:30:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Sunday, May 31, 2026 · 7:30pm</p><p><strong>Where:</strong> West End Ballroom, 2300 John Rolfe Pkwy, Richmond, VA 23233</p><p><strong>What:</strong> Social • Ballroom, Salsa, East Coast Swing</p><p><strong>Cost:</strong> See website</p><p>Recurring weekly dance event at West End Ballroom. Sunday Social Dances.</p>]]></description>
+    <category>ballroom</category>
+    <category>salsa</category>
+    <category>east-coast-swing</category>
+    <category>social</category>
+  </item>
+  <item>
+    <title>Sunday Beginner Ballroom Dance Class</title>
+    <link>https://www.westendballroom.org/sun-730-serious-students</link>
+    <guid isPermaLink="false">2026-05-31-1930-westendballroom-sundaybeginnerballroomda-ba19aa@rvadance</guid>
+    <pubDate>Sun, 31 May 2026 19:30:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Sunday, May 31, 2026 · 7:30pm</p><p><strong>Where:</strong> West End Ballroom, 2300 John Rolfe Pkwy, Richmond, VA 23233</p><p><strong>What:</strong> Class • Ballroom, Salsa, East Coast Swing • Beginner</p><p><strong>Cost:</strong> $10 per person</p><p>Recurring weekly dance event at West End Ballroom. Sunday Beginner Ballroom Dance Class.</p>]]></description>
+    <category>ballroom</category>
+    <category>salsa</category>
+    <category>east-coast-swing</category>
+    <category>class</category>
+  </item>
+  <item>
+    <title>Wednesday Latin Dance Classes</title>
+    <link>https://www.westendballroom.org/wed-latin</link>
+    <guid isPermaLink="false">2026-06-03-1930-westendballroom-wednesdaylatindanceclass-c41882@rvadance</guid>
+    <pubDate>Wed, 03 Jun 2026 19:30:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Wednesday, June 3, 2026 · 7:30pm</p><p><strong>Where:</strong> West End Ballroom, 2300 John Rolfe Pkwy, Richmond, VA 23233</p><p><strong>What:</strong> Class • Salsa, Ballroom</p><p><strong>Cost:</strong> See website</p><p>Recurring weekly dance event at West End Ballroom. Wednesday Latin Dance Classes.</p>]]></description>
+    <category>salsa</category>
+    <category>ballroom</category>
+    <category>class</category>
+  </item>
+  <item>
+    <title>Wednesday Swing Dance Classes</title>
+    <link>https://www.westendballroom.org/wed-swing</link>
+    <guid isPermaLink="false">2026-06-03-1930-westendballroom-wednesdayswingdanceclass-8f5d4d@rvadance</guid>
+    <pubDate>Wed, 03 Jun 2026 19:30:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Wednesday, June 3, 2026 · 7:30pm</p><p><strong>Where:</strong> West End Ballroom, 2300 John Rolfe Pkwy, Richmond, VA 23233</p><p><strong>What:</strong> Class • East Coast Swing, Lindy Hop</p><p><strong>Cost:</strong> See website</p><p>Recurring weekly dance event at West End Ballroom. Wednesday Swing Dance Classes.</p>]]></description>
+    <category>east-coast-swing</category>
+    <category>lindy-hop</category>
+    <category>class</category>
+  </item>
+  <item>
+    <title>$5 Dance Party</title>
+    <link>https://rigbysjig.com/pages/calendar.php</link>
+    <guid isPermaLink="false">2026-06-04-1930-rigbysjig-5danceparty-4ae00a@rvadance</guid>
+    <pubDate>Thu, 04 Jun 2026 19:30:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Thursday, June 4, 2026 · 7:30pm – 9pm</p><p><strong>Where:</strong> Rigby&#x27;s Jig Dance Studio, 2880 Mountain Road, Glen Allen, Virginia 23060</p><p><strong>What:</strong> Social • Other</p><p><strong>Cost:</strong> $5</p><p>$5 Dance Party every Thursday 7:30 to 9pm at Rigby&#x27;s Jig Dance Studio</p>]]></description>
+    <category>other</category>
+    <category>social</category>
+  </item>
+  <item>
+    <title>Friday Class &amp; Practice</title>
+    <link>https://www.westendballroom.org/fri-730pm-class-a-practice</link>
+    <guid isPermaLink="false">2026-06-05-1930-westendballroom-fridayclasspractice-d90d7c@rvadance</guid>
+    <pubDate>Fri, 05 Jun 2026 19:30:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Friday, June 5, 2026 · 7:30pm</p><p><strong>Where:</strong> West End Ballroom, 2300 John Rolfe Pkwy, Richmond, VA 23233</p><p><strong>What:</strong> Class • Ballroom, Salsa, East Coast Swing</p><p><strong>Cost:</strong> See website</p><p>Recurring weekly dance event at West End Ballroom. Friday Class &amp; Practice.</p>]]></description>
+    <category>ballroom</category>
+    <category>salsa</category>
+    <category>east-coast-swing</category>
+    <category>class</category>
+  </item>
+  <item>
+    <title>Williamsburg/Norge Contra Dance, Saturday, 6/6/2026</title>
+    <link>https://tadamsva.org/dance/williamsburg-norge-contra-dance-saturday-6-6-2026/</link>
+    <guid isPermaLink="false">2026-06-06-1930-tadams-williamsburgnorgecontrad-060fda@rvadance</guid>
+    <pubDate>Sat, 06 Jun 2026 19:30:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Saturday, June 6, 2026 · 7:30pm – 10:30pm</p><p><strong>Where:</strong> Our Saviour&amp;#8217;s Lutheran Church, 7479 Richmond Road, Williamsburg, Virginia, 23188</p><p><strong>What:</strong> Social • Contra</p><p><strong>Cost:</strong> $10</p><p>&amp;lt;p&amp;gt;CHECK THE WILLIAMSBURG CONTRA DANCE WEBSITE FOR LOCATION CONFIRMATION First Saturdays, every month September-June to music by the Friends of Appalachian Music. Each evening traditionally ends with the Virginia Reel! Role Terms are Caller\&#x27;s Choice. This evening\&#x27;s contra dances will be taught and called by Ben Allbrandt (Norfolk).&amp;lt;/p&amp;gt;\n</p>]]></description>
+    <category>contra</category>
+    <category>social</category>
+  </item>
+  <item>
+    <title>Sunday Social Dances</title>
+    <link>https://www.westendballroom.org/sun-social-dances</link>
+    <guid isPermaLink="false">2026-06-07-1930-westendballroom-sundaysocialdances-68bd54@rvadance</guid>
+    <pubDate>Sun, 07 Jun 2026 19:30:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Sunday, June 7, 2026 · 7:30pm</p><p><strong>Where:</strong> West End Ballroom, 2300 John Rolfe Pkwy, Richmond, VA 23233</p><p><strong>What:</strong> Social • Ballroom, Salsa, East Coast Swing</p><p><strong>Cost:</strong> See website</p><p>Recurring weekly dance event at West End Ballroom. Sunday Social Dances.</p>]]></description>
+    <category>ballroom</category>
+    <category>salsa</category>
+    <category>east-coast-swing</category>
+    <category>social</category>
+  </item>
+  <item>
+    <title>Sunday Beginner Ballroom Dance Class</title>
+    <link>https://www.westendballroom.org/sun-730-serious-students</link>
+    <guid isPermaLink="false">2026-06-07-1930-westendballroom-sundaybeginnerballroomda-ba19aa@rvadance</guid>
+    <pubDate>Sun, 07 Jun 2026 19:30:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Sunday, June 7, 2026 · 7:30pm</p><p><strong>Where:</strong> West End Ballroom, 2300 John Rolfe Pkwy, Richmond, VA 23233</p><p><strong>What:</strong> Class • Ballroom, Salsa, East Coast Swing • Beginner</p><p><strong>Cost:</strong> $10 per person</p><p>Recurring weekly dance event at West End Ballroom. Sunday Beginner Ballroom Dance Class.</p>]]></description>
+    <category>ballroom</category>
+    <category>salsa</category>
+    <category>east-coast-swing</category>
+    <category>class</category>
+  </item>
+  <item>
+    <title>Wednesday Latin Dance Classes</title>
+    <link>https://www.westendballroom.org/wed-latin</link>
+    <guid isPermaLink="false">2026-06-10-1930-westendballroom-wednesdaylatindanceclass-c41882@rvadance</guid>
+    <pubDate>Wed, 10 Jun 2026 19:30:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Wednesday, June 10, 2026 · 7:30pm</p><p><strong>Where:</strong> West End Ballroom, 2300 John Rolfe Pkwy, Richmond, VA 23233</p><p><strong>What:</strong> Class • Salsa, Ballroom</p><p><strong>Cost:</strong> See website</p><p>Recurring weekly dance event at West End Ballroom. Wednesday Latin Dance Classes.</p>]]></description>
+    <category>salsa</category>
+    <category>ballroom</category>
+    <category>class</category>
+  </item>
+  <item>
+    <title>Wednesday Swing Dance Classes</title>
+    <link>https://www.westendballroom.org/wed-swing</link>
+    <guid isPermaLink="false">2026-06-10-1930-westendballroom-wednesdayswingdanceclass-8f5d4d@rvadance</guid>
+    <pubDate>Wed, 10 Jun 2026 19:30:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Wednesday, June 10, 2026 · 7:30pm</p><p><strong>Where:</strong> West End Ballroom, 2300 John Rolfe Pkwy, Richmond, VA 23233</p><p><strong>What:</strong> Class • East Coast Swing, Lindy Hop</p><p><strong>Cost:</strong> See website</p><p>Recurring weekly dance event at West End Ballroom. Wednesday Swing Dance Classes.</p>]]></description>
+    <category>east-coast-swing</category>
+    <category>lindy-hop</category>
+    <category>class</category>
+  </item>
+  <item>
+    <title>$5 Dance Party</title>
+    <link>https://rigbysjig.com/pages/calendar.php</link>
+    <guid isPermaLink="false">2026-06-11-1930-rigbysjig-5danceparty-4ae00a@rvadance</guid>
+    <pubDate>Thu, 11 Jun 2026 19:30:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Thursday, June 11, 2026 · 7:30pm – 9pm</p><p><strong>Where:</strong> Rigby&#x27;s Jig Dance Studio, 2880 Mountain Road, Glen Allen, Virginia 23060</p><p><strong>What:</strong> Social • Other</p><p><strong>Cost:</strong> $5</p><p>$5 Dance Party every Thursday 7:30 to 9pm at Rigby&#x27;s Jig Dance Studio</p>]]></description>
+    <category>other</category>
+    <category>social</category>
+  </item>
+  <item>
+    <title>Friday Class &amp; Practice</title>
+    <link>https://www.westendballroom.org/fri-730pm-class-a-practice</link>
+    <guid isPermaLink="false">2026-06-12-1930-westendballroom-fridayclasspractice-d90d7c@rvadance</guid>
+    <pubDate>Fri, 12 Jun 2026 19:30:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Friday, June 12, 2026 · 7:30pm</p><p><strong>Where:</strong> West End Ballroom, 2300 John Rolfe Pkwy, Richmond, VA 23233</p><p><strong>What:</strong> Class • Ballroom, Salsa, East Coast Swing</p><p><strong>Cost:</strong> See website</p><p>Recurring weekly dance event at West End Ballroom. Friday Class &amp; Practice.</p>]]></description>
+    <category>ballroom</category>
+    <category>salsa</category>
+    <category>east-coast-swing</category>
+    <category>class</category>
+  </item>
+  <item>
+    <title>Sunday Contra Dance (LGRA), 6/14/2026 with Rhythmajigs &amp;amp; Greg Frock</title>
+    <link>https://tadamsva.org/dance/sunday-contra-dance-lgra-5-14-2026/</link>
+    <guid isPermaLink="false">2026-06-14-1430-tadams-sundaycontradancelgra614-b089c4@rvadance</guid>
+    <pubDate>Sun, 14 Jun 2026 14:30:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Sunday, June 14, 2026 · 2:30pm – 5:30pm</p><p><strong>Where:</strong> Lewis Ginter Recreation Association, 3421 Hawthorne Ave, Richmond, VA, 23222</p><p><strong>What:</strong> Social • Contra</p><p><strong>Cost:</strong> $10 members/students, $15 non-members, 14 &amp; under free</p><p>&amp;lt;p&amp;gt;Location: Lewis Ginter Recreation Association Music: Rhythmajigs with Jack Maus on piano, Michael Giordano on fiddle, and Pattie Reum on flute and whistles (Charlottesville, VA) Caller: Greg Frock (Baltimore, MD) Admission: $10 members/students, $15 non-members, 14 &amp; under free. Beginner Lesson: Arrive early at 1:45pm to learn or review basic steps. Role Terms: Larks and Robins Please note: [&amp;hellip;]&amp;lt;/p&amp;gt;\n</p>]]></description>
+    <category>contra</category>
+    <category>social</category>
+  </item>
+  <item>
+    <title>Sunday Contra Dance (LGRA), 9/13/2026</title>
+    <link>https://tadamsva.org/dance/sunday-contra-dance-lgra-9-13-2026/</link>
+    <guid isPermaLink="false">2026-06-14-1430-tadams-sundaycontradancelgra913-b31a83@rvadance</guid>
+    <pubDate>Sun, 14 Jun 2026 14:30:00 +0000</pubDate>
+    <description><![CDATA[<p><em>[Projected from recurring schedule — confirm with venue.]</em></p><p><strong>When:</strong> Sunday, June 14, 2026 · 2:30pm – 5:30pm</p><p><strong>Where:</strong> Lewis Ginter Recreation Association, 3421 Hawthorne Ave, Richmond, VA, 23222</p><p><strong>What:</strong> Social • Contra</p><p><strong>Cost:</strong> $10 members/students, $15 non-members, 14 &amp; under free</p><p>&amp;lt;p&amp;gt;Location: Lewis Ginter Recreation Association Music: The McKenzies with Marcia McKenzie on piano, guitar, whistles, and Woody McKenzie on fiddle (Roanoke, VA) Caller: TBA Admission: $10 members/students, $15 non-members, 14 &amp; under free. Beginner Lesson: Arrive early at 1:45pm to learn or review basic steps. Role Terms: Larks and Robins&amp;lt;/p&amp;gt;\n</p>]]></description>
+    <category>contra</category>
+    <category>social</category>
+  </item>
+  <item>
+    <title>Sunday Social Dances</title>
+    <link>https://www.westendballroom.org/sun-social-dances</link>
+    <guid isPermaLink="false">2026-06-14-1930-westendballroom-sundaysocialdances-68bd54@rvadance</guid>
+    <pubDate>Sun, 14 Jun 2026 19:30:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Sunday, June 14, 2026 · 7:30pm</p><p><strong>Where:</strong> West End Ballroom, 2300 John Rolfe Pkwy, Richmond, VA 23233</p><p><strong>What:</strong> Social • Ballroom, Salsa, East Coast Swing</p><p><strong>Cost:</strong> See website</p><p>Recurring weekly dance event at West End Ballroom. Sunday Social Dances.</p>]]></description>
+    <category>ballroom</category>
+    <category>salsa</category>
+    <category>east-coast-swing</category>
+    <category>social</category>
+  </item>
+  <item>
+    <title>Sunday Beginner Ballroom Dance Class</title>
+    <link>https://www.westendballroom.org/sun-730-serious-students</link>
+    <guid isPermaLink="false">2026-06-14-1930-westendballroom-sundaybeginnerballroomda-ba19aa@rvadance</guid>
+    <pubDate>Sun, 14 Jun 2026 19:30:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Sunday, June 14, 2026 · 7:30pm</p><p><strong>Where:</strong> West End Ballroom, 2300 John Rolfe Pkwy, Richmond, VA 23233</p><p><strong>What:</strong> Class • Ballroom, Salsa, East Coast Swing • Beginner</p><p><strong>Cost:</strong> $10 per person</p><p>Recurring weekly dance event at West End Ballroom. Sunday Beginner Ballroom Dance Class.</p>]]></description>
+    <category>ballroom</category>
+    <category>salsa</category>
+    <category>east-coast-swing</category>
+    <category>class</category>
+  </item>
+  <item>
+    <title>Wednesday Latin Dance Classes</title>
+    <link>https://www.westendballroom.org/wed-latin</link>
+    <guid isPermaLink="false">2026-06-17-1930-westendballroom-wednesdaylatindanceclass-c41882@rvadance</guid>
+    <pubDate>Wed, 17 Jun 2026 19:30:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Wednesday, June 17, 2026 · 7:30pm</p><p><strong>Where:</strong> West End Ballroom, 2300 John Rolfe Pkwy, Richmond, VA 23233</p><p><strong>What:</strong> Class • Salsa, Ballroom</p><p><strong>Cost:</strong> See website</p><p>Recurring weekly dance event at West End Ballroom. Wednesday Latin Dance Classes.</p>]]></description>
+    <category>salsa</category>
+    <category>ballroom</category>
+    <category>class</category>
+  </item>
+  <item>
+    <title>Wednesday Swing Dance Classes</title>
+    <link>https://www.westendballroom.org/wed-swing</link>
+    <guid isPermaLink="false">2026-06-17-1930-westendballroom-wednesdayswingdanceclass-8f5d4d@rvadance</guid>
+    <pubDate>Wed, 17 Jun 2026 19:30:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Wednesday, June 17, 2026 · 7:30pm</p><p><strong>Where:</strong> West End Ballroom, 2300 John Rolfe Pkwy, Richmond, VA 23233</p><p><strong>What:</strong> Class • East Coast Swing, Lindy Hop</p><p><strong>Cost:</strong> See website</p><p>Recurring weekly dance event at West End Ballroom. Wednesday Swing Dance Classes.</p>]]></description>
+    <category>east-coast-swing</category>
+    <category>lindy-hop</category>
+    <category>class</category>
+  </item>
+  <item>
+    <title>$5 Dance Party</title>
+    <link>https://rigbysjig.com/pages/calendar.php</link>
+    <guid isPermaLink="false">2026-06-18-1930-rigbysjig-5danceparty-4ae00a@rvadance</guid>
+    <pubDate>Thu, 18 Jun 2026 19:30:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Thursday, June 18, 2026 · 7:30pm – 9pm</p><p><strong>Where:</strong> Rigby&#x27;s Jig Dance Studio, 2880 Mountain Road, Glen Allen, Virginia 23060</p><p><strong>What:</strong> Social • Other</p><p><strong>Cost:</strong> $5</p><p>$5 Dance Party every Thursday 7:30 to 9pm at Rigby&#x27;s Jig Dance Studio</p>]]></description>
+    <category>other</category>
+    <category>social</category>
+  </item>
+  <item>
+    <title>Friday Class &amp; Practice</title>
+    <link>https://www.westendballroom.org/fri-730pm-class-a-practice</link>
+    <guid isPermaLink="false">2026-06-19-1930-westendballroom-fridayclasspractice-d90d7c@rvadance</guid>
+    <pubDate>Fri, 19 Jun 2026 19:30:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Friday, June 19, 2026 · 7:30pm</p><p><strong>Where:</strong> West End Ballroom, 2300 John Rolfe Pkwy, Richmond, VA 23233</p><p><strong>What:</strong> Class • Ballroom, Salsa, East Coast Swing</p><p><strong>Cost:</strong> See website</p><p>Recurring weekly dance event at West End Ballroom. Friday Class &amp; Practice.</p>]]></description>
+    <category>ballroom</category>
+    <category>salsa</category>
+    <category>east-coast-swing</category>
+    <category>class</category>
+  </item>
+  <item>
+    <title>Sunday Social Dances</title>
+    <link>https://www.westendballroom.org/sun-social-dances</link>
+    <guid isPermaLink="false">2026-06-21-1930-westendballroom-sundaysocialdances-68bd54@rvadance</guid>
+    <pubDate>Sun, 21 Jun 2026 19:30:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Sunday, June 21, 2026 · 7:30pm</p><p><strong>Where:</strong> West End Ballroom, 2300 John Rolfe Pkwy, Richmond, VA 23233</p><p><strong>What:</strong> Social • Ballroom, Salsa, East Coast Swing</p><p><strong>Cost:</strong> See website</p><p>Recurring weekly dance event at West End Ballroom. Sunday Social Dances.</p>]]></description>
+    <category>ballroom</category>
+    <category>salsa</category>
+    <category>east-coast-swing</category>
+    <category>social</category>
+  </item>
+  <item>
+    <title>Sunday Beginner Ballroom Dance Class</title>
+    <link>https://www.westendballroom.org/sun-730-serious-students</link>
+    <guid isPermaLink="false">2026-06-21-1930-westendballroom-sundaybeginnerballroomda-ba19aa@rvadance</guid>
+    <pubDate>Sun, 21 Jun 2026 19:30:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Sunday, June 21, 2026 · 7:30pm</p><p><strong>Where:</strong> West End Ballroom, 2300 John Rolfe Pkwy, Richmond, VA 23233</p><p><strong>What:</strong> Class • Ballroom, Salsa, East Coast Swing • Beginner</p><p><strong>Cost:</strong> $10 per person</p><p>Recurring weekly dance event at West End Ballroom. Sunday Beginner Ballroom Dance Class.</p>]]></description>
+    <category>ballroom</category>
+    <category>salsa</category>
+    <category>east-coast-swing</category>
+    <category>class</category>
+  </item>
+  <item>
+    <title>Saturday Contra Dance (WEB), 6/27/2026 with Gaye Fifer &amp;amp; Audiotones</title>
+    <link>https://tadamsva.org/dance/saturday-contra-dance-web-6-27-2026/</link>
+    <guid isPermaLink="false">2026-06-27-1930-tadams-saturdaycontradanceweb62-d6a29b@rvadance</guid>
+    <pubDate>Sat, 27 Jun 2026 19:30:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Saturday, June 27, 2026 · 7:30pm – 10:30pm</p><p><strong>Where:</strong> West End Ballroom, 2300 John Rolfe Parkway, Henrico, VA, 23233</p><p><strong>What:</strong> Social • Contra</p><p><strong>Cost:</strong> $10 members/students, $15 non-members, 14 &amp; under free</p><p>&amp;lt;p&amp;gt;Location: West End Ballroom Music: Audiotones with Bruce Young on fiddle &amp; Henry Koretsky on guitar (Pennsylvania) Caller: Gaye Fifer!!! Admission: $10 members/students, $15 non-members, 14 &amp; under free. Beginner’s Workshop: Arrive early at 6:45pm to learn or review basic steps. Role Terms: Larks and Robins&amp;lt;/p&amp;gt;\n</p>]]></description>
+    <category>contra</category>
+    <category>social</category>
+  </item>
+  <item>
+    <title>No 4th SATURDAY DANCE, 7/25/2026</title>
+    <link>https://tadamsva.org/dance/no-4th-saturday-dance-7-25-2026/</link>
+    <guid isPermaLink="false">2026-07-25-0000-tadams-no4thsaturdaydance725202-de24cd@rvadance</guid>
+    <pubDate>Sat, 25 Jul 2026 00:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Saturday, July 25, 2026 · 12am – 11:59pm</p><p><strong>Where:</strong> West End Ballroom, 2300 John Rolfe Parkway, Henrico, VA, 23233</p><p><strong>What:</strong> Social • Contra</p><p><strong>Cost:</strong> Unknown</p><p>&amp;lt;p&amp;gt;There will be no 4th Saturday dance this month. Please join us instead on Friday, July 31st for a specially scheduled dance with an awesome touring band and caller! Schedule notes: There is no regularly scheduled WEB 4th Saturday evening or LGRA 2nd Sunday afternoon dance this month. 2nd Sunday afternoon dances at LGRA will [&amp;hellip;]&amp;lt;/p&amp;gt;\n</p>]]></description>
+    <category>contra</category>
+    <category>social</category>
+  </item>
+  <item>
+    <title>Friday Contra Dance (WEB), 7/31/2026 with Adina Gordon &amp;amp; music by Oliver Scanlon &amp;amp; Alex Fortier</title>
+    <link>https://tadamsva.org/dance/saturday-contra-dance-web-6-27-2025/</link>
+    <guid isPermaLink="false">2026-07-31-1930-tadams-fridaycontradanceweb7312-3aadde@rvadance</guid>
+    <pubDate>Fri, 31 Jul 2026 19:30:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Friday, July 31, 2026 · 7:30pm – 10:30pm</p><p><strong>Where:</strong> West End Ballroom, 2300 John Rolfe Parkway, Henrico, VA, 23233</p><p><strong>What:</strong> Social • Contra</p><p><strong>Cost:</strong> $10 members/students, $15 non-members, 14 &amp; under free</p><p>&amp;lt;p&amp;gt;SPECIAL 5th FRIDAY Dance- One time only! Location: West End Ballroom Music: Oliver Scanlon &amp; Alex Fortier (Touring!) Caller: Adina Gordon (Touring!) Admission: $10 members/students, $15 non-members, 14 &amp; under free. Beginner’s Workshop: Arrive early at 6:45pm to learn or review basic steps. Role Terms: Larks and Robins Schedule notes: There is no regularly scheduled WEB 4th Saturday [&amp;hellip;]&amp;lt;/p&amp;gt;\n</p>]]></description>
+    <category>contra</category>
+    <category>social</category>
+  </item>
+  <item>
+    <title>Saturday Contra Dance (WEB), 8/22/2026 with Petrichord &amp;amp; Virginia Varland</title>
+    <link>https://tadamsva.org/dance/saturday-contra-dance-web-8-22-2025/</link>
+    <guid isPermaLink="false">2026-08-22-1930-tadams-saturdaycontradanceweb82-a961f1@rvadance</guid>
+    <pubDate>Sat, 22 Aug 2026 19:30:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Saturday, August 22, 2026 · 7:30pm – 10:30pm</p><p><strong>Where:</strong> West End Ballroom, 2300 John Rolfe Parkway, Henrico, VA, 23233</p><p><strong>What:</strong> Social • Contra</p><p><strong>Cost:</strong> $10 members/students, $15 non-members, 14 &amp; under free</p><p>&amp;lt;p&amp;gt;Location: West End Ballroom Music: Petrichord with Colleen Holroyd on fiddle and feet, Sophie Chang on cello, and Bobby LaRose on piano and mandolin (Washington, DC) Caller: Virginia Varland O\&#x27;Neill (Richmond, VA) Admission: $10 members/students, $15 non-members, 14 &amp; under free. Beginner’s Workshop: Arrive early at 6:45pm to learn or review basic steps. Role Terms: Larks and Robins [&amp;hellip;]&amp;lt;/p&amp;gt;\n</p>]]></description>
+    <category>contra</category>
+    <category>social</category>
+  </item>
+  <item>
+    <title>Sunday Contra Dance (LGRA), 9/13/2026</title>
+    <link>https://tadamsva.org/dance/sunday-contra-dance-lgra-9-13-2026/</link>
+    <guid isPermaLink="false">2026-09-13-1430-tadams-sundaycontradancelgra913-b31a83@rvadance</guid>
+    <pubDate>Sun, 13 Sep 2026 14:30:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Sunday, September 13, 2026 · 2:30pm – 5:30pm</p><p><strong>Where:</strong> Lewis Ginter Recreation Association, 3421 Hawthorne Ave, Richmond, VA, 23222</p><p><strong>What:</strong> Social • Contra</p><p><strong>Cost:</strong> $10 members/students, $15 non-members, 14 &amp; under free</p><p>&amp;lt;p&amp;gt;Location: Lewis Ginter Recreation Association Music: The McKenzies with Marcia McKenzie on piano, guitar, whistles, and Woody McKenzie on fiddle (Roanoke, VA) Caller: TBA Admission: $10 members/students, $15 non-members, 14 &amp; under free. Beginner Lesson: Arrive early at 1:45pm to learn or review basic steps. Role Terms: Larks and Robins&amp;lt;/p&amp;gt;\n</p>]]></description>
+    <category>contra</category>
+    <category>social</category>
+  </item>
+  <item>
+    <title>Saturday Contra Dance (WEB), 9/26/2026</title>
+    <link>https://tadamsva.org/dance/saturday-contra-dance-web-9-26-2025/</link>
+    <guid isPermaLink="false">2026-09-26-1930-tadams-saturdaycontradanceweb92-915a6c@rvadance</guid>
+    <pubDate>Sat, 26 Sep 2026 19:30:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Saturday, September 26, 2026 · 7:30pm – 10:30pm</p><p><strong>Where:</strong> West End Ballroom, 2300 John Rolfe Parkway, Henrico, VA, 23233</p><p><strong>What:</strong> Social • Contra</p><p><strong>Cost:</strong> $10 members/students, $15 non-members, 14 &amp; under free</p><p>&amp;lt;p&amp;gt;Location: West End Ballroom Music: TBD Caller: TBD Admission: $10 members/students, $15 non-members, 14 &amp; under free. Beginner’s Workshop: Arrive early at 6:45pm to learn or review basic steps. Role Terms: Larks and Robins&amp;lt;/p&amp;gt;\n</p>]]></description>
+    <category>contra</category>
+    <category>social</category>
+  </item>
+</channel>
+</rss>

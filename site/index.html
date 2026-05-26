@@ -7,6 +7,7 @@
   <meta name="description" content="Richmond, VA social dance events — salsa, swing, ballroom, contra, bachata, and more.">
   <link rel="icon" type="image/png" href="assets/logo.png">
   <link rel="apple-touch-icon" href="assets/logo.png">
+  <link rel="alternate" type="application/rss+xml" title="RVA Dance Calendar — RSS" href="data/feed.rss">
   <meta name="theme-color" content="#6c3fc5">
   <meta property="og:title" content="RVA Dance Calendar">
   <meta property="og:description" content="Social dance events in Richmond, VA — subscribe, filter, browse.">
@@ -56,6 +57,7 @@
           <button class="subscribe-btn secondary" id="copy-url-btn" type="button">Copy URL</button>
         </div>
         <p class="subscribe-howto"><strong>Subscribe</strong> works with Apple Calendar and Outlook. For Google Calendar, tap <strong>Copy URL</strong> and paste it into Settings &rarr; Add calendar &rarr; From URL.</p>
+        <p class="subscribe-rss">Prefer a feed reader? <a href="data/feed.rss">RSS feed</a> (one item per event, sorted by date).</p>
         <p class="subscribe-hint" id="subscribe-hint" aria-live="polite"></p>
       </div>
     </details>
@@ -168,8 +170,22 @@
   </main>
 
   <footer class="site-footer">
-    <p>Last updated: <span id="last-updated">loading...</span></p>
-    <p class="footer-note">RVA Dance Calendar aggregates public event listings from local venues.</p>
+    <div class="footer-inner">
+      <img class="footer-logo" src="assets/logo.png" alt="" width="36" height="36">
+      <p>Last updated: <span id="last-updated">loading...</span></p>
+      <p class="footer-note">RVA Dance Calendar aggregates public event listings from local venues. Always confirm date and time with the venue before heading out.</p>
+      <p class="footer-sources">
+        Sources:
+        <a href="https://sites.google.com/view/thedancespace" target="_blank" rel="noopener noreferrer">The Dance Space</a> &middot;
+        <a href="https://rvaswing.blogspot.com/" target="_blank" rel="noopener noreferrer">RVA Swing</a> &middot;
+        <a href="https://www.rvadance.net/" target="_blank" rel="noopener noreferrer">RVA Dance Studio</a> &middot;
+        <a href="https://tadamsva.org/" target="_blank" rel="noopener noreferrer">TADAMS</a> &middot;
+        <a href="https://www.westendballroom.org/" target="_blank" rel="noopener noreferrer">West End Ballroom</a> &middot;
+        <a href="https://arthurmurrayrichmond.com/" target="_blank" rel="noopener noreferrer">Arthur Murray Richmond</a> &middot;
+        <a href="https://rigbysjig.com/" target="_blank" rel="noopener noreferrer">Rigby's Jig</a> &middot;
+        <a href="https://www.eventbrite.com/d/va--richmond/dance-classes/" target="_blank" rel="noopener noreferrer">Eventbrite</a>
+      </p>
+    </div>
   </footer>
 
   <script src="app.js"></script>
