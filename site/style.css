@@ -447,6 +447,66 @@ a:hover {
   box-shadow: var(--shadow-md);
 }
 
+/* "Add to calendar" per-event control */
+.add-to-cal {
+  position: relative;
+}
+
+.add-to-cal-btn {
+  background: transparent;
+  color: var(--accent);
+  border: 1px solid var(--accent-light);
+  border-radius: var(--radius-sm);
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  cursor: pointer;
+  white-space: nowrap;
+  font-family: inherit;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.add-to-cal-btn:hover,
+.add-to-cal-btn[aria-expanded="true"] {
+  background: var(--accent-light);
+  border-color: var(--accent);
+}
+
+.add-to-cal-menu {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 0;
+  z-index: 5;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-md);
+  min-width: 220px;
+  padding: 4px;
+}
+
+.add-to-cal-menu a,
+.add-to-cal-menu button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: none;
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 0.85rem;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.add-to-cal-menu a:hover,
+.add-to-cal-menu button:hover {
+  background: var(--accent-light);
+  color: var(--accent);
+}
+
 /* Source color coding on left border */
 .event-card[data-source="dancespace"]      { border-left-color: var(--source-dancespace); }
 .event-card[data-source="rvaswing"]        { border-left-color: var(--source-rvaswing); }

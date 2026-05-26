@@ -155,6 +155,190 @@
     }
   }
 
+  // --- Per-event "Add to calendar" helpers ---
+  function escapeICS(s) {
+    if (!s) return '';
+    return s.replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\n/g, '\\n');
+  }
+
+  function foldICSLine(line) {
+    var max = 75;
+    if (line.length <= max) return line;
+    var out = line.slice(0, max);
+    var pos = max;
+    while (pos < line.length) {
+      out += '\r\n ' + line.slice(pos, pos + max - 1);
+      pos += max - 1;
+    }
+    return out;
+  }
+
+  function addHoursToTime(t, h) {
+    if (!t) return null;
+    var parts = t.split(':');
+    var hr = (parseInt(parts[0], 10) + h) % 24;
+    return String(hr).padStart(2, '0') + ':' + parts[1];
+  }
+
+  function eventUID(event) {
+    var titleSlug = (event.title || '').toLowerCase().replace(/[^a-z0-9]+/g, '').slice(0, 24);
+    var time = (event.startTime || '0000').replace(':', '');
+    var source = event.source || 'unknown';
+    return event.date + '-' + time + '-' + source + '-' + titleSlug + '@rvadance';
+  }
+
+  function buildSingleEventICS(event) {
+    var dateOnly = !event.startTime;
+    var fmtDate = function (d) { return d.replace(/-/g, ''); };
+    var lines = [
+      'BEGIN:VCALENDAR',
+      'VERSION:2.0',
+      'PRODID:-//RVA Dance Calendar//EN',
+      'CALSCALE:GREGORIAN',
+      'METHOD:PUBLISH',
+      'BEGIN:VEVENT',
+      'UID:' + eventUID(event),
+      'DTSTAMP:' + new Date().toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z'
+    ];
+
+    if (!dateOnly) {
+      var endTime = event.endTime || addHoursToTime(event.startTime, 2) || event.startTime;
+      lines.push('DTSTART:' + fmtDate(event.date) + 'T' + event.startTime.replace(':', '') + '00');
+      lines.push('DTEND:' + fmtDate(event.date) + 'T' + endTime.replace(':', '') + '00');
+    } else {
+      var endDate = new Date(event.date + 'T12:00:00');
+      endDate.setDate(endDate.getDate() + 1);
+      lines.push('DTSTART;VALUE=DATE:' + fmtDate(event.date));
+      lines.push('DTEND;VALUE=DATE:' + endDate.toISOString().split('T')[0].replace(/-/g, ''));
+    }
+
+    lines.push(foldICSLine('SUMMARY:' + escapeICS(event.title)));
+
+    var location = event.location || '';
+    if (event.address) location = location ? location + ', ' + event.address : event.address;
+    if (location) lines.push(foldICSLine('LOCATION:' + escapeICS(location)));
+
+    var descParts = [];
+    if (event.description) descParts.push(event.description);
+    if (event.cost) descParts.push('Cost: ' + event.cost);
+    if (event.url) descParts.push('More info: ' + event.url);
+    if (descParts.length) {
+      lines.push(foldICSLine('DESCRIPTION:' + descParts.map(escapeICS).join(escapeICS('\n\n'))));
+    }
+    if (event.url) lines.push('URL:' + event.url);
+    lines.push('STATUS:' + (event.status === 'projected' ? 'TENTATIVE' : 'CONFIRMED'));
+    lines.push('END:VEVENT');
+    lines.push('END:VCALENDAR');
+    return lines.join('\r\n') + '\r\n';
+  }
+
+  function buildGoogleCalUrl(event) {
+    var fmt = function (d, t) {
+      return d.replace(/-/g, '') + 'T' + (t ? t.replace(':', '') + '00' : '000000');
+    };
+
+    var start, end;
+    if (event.startTime) {
+      start = fmt(event.date, event.startTime);
+      var endTime = event.endTime || addHoursToTime(event.startTime, 2) || event.startTime;
+      end = fmt(event.date, endTime);
+    } else {
+      start = event.date.replace(/-/g, '');
+      var endDate = new Date(event.date + 'T12:00:00');
+      endDate.setDate(endDate.getDate() + 1);
+      end = endDate.toISOString().split('T')[0].replace(/-/g, '');
+    }
+
+    var location = event.location || '';
+    if (event.address) location = location ? location + ', ' + event.address : event.address;
+    var details = [
+      event.description,
+      event.cost ? 'Cost: ' + event.cost : '',
+      event.url ? 'More info: ' + event.url : ''
+    ].filter(Boolean).join('\n\n');
+
+    var params = new URLSearchParams({
+      action: 'TEMPLATE',
+      text: event.title || 'Event',
+      dates: start + '/' + end,
+      details: details,
+      location: location,
+      ctz: 'America/New_York'
+    });
+    return 'https://calendar.google.com/calendar/render?' + params.toString();
+  }
+
+  function downloadEventICS(event) {
+    var ics = buildSingleEventICS(event);
+    var blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var slug = (event.title || 'event').toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 50);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = event.date + '-' + slug + '.ics';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }
+
+  function closeAllAddToCalMenus() {
+    document.querySelectorAll('.add-to-cal-menu').forEach(function (m) { m.hidden = true; });
+    document.querySelectorAll('.add-to-cal-btn').forEach(function (b) { b.setAttribute('aria-expanded', 'false'); });
+  }
+
+  function buildAddToCalendarUI(event) {
+    var wrapper = document.createElement('div');
+    wrapper.className = 'add-to-cal';
+
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'add-to-cal-btn';
+    btn.setAttribute('aria-label', 'Add this event to your calendar');
+    btn.setAttribute('aria-haspopup', 'true');
+    btn.setAttribute('aria-expanded', 'false');
+    btn.textContent = '+ Calendar';
+
+    var menu = document.createElement('div');
+    menu.className = 'add-to-cal-menu';
+    menu.setAttribute('role', 'menu');
+    menu.hidden = true;
+
+    var gcal = document.createElement('a');
+    gcal.href = buildGoogleCalUrl(event);
+    gcal.target = '_blank';
+    gcal.rel = 'noopener noreferrer';
+    gcal.setAttribute('role', 'menuitem');
+    gcal.textContent = 'Google Calendar';
+    gcal.addEventListener('click', closeAllAddToCalMenus);
+
+    var dlBtn = document.createElement('button');
+    dlBtn.type = 'button';
+    dlBtn.setAttribute('role', 'menuitem');
+    dlBtn.textContent = 'Download .ics (Apple, Outlook)';
+    dlBtn.addEventListener('click', function () {
+      downloadEventICS(event);
+      closeAllAddToCalMenus();
+    });
+
+    menu.appendChild(gcal);
+    menu.appendChild(dlBtn);
+
+    btn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var wasOpen = !menu.hidden;
+      closeAllAddToCalMenus();
+      if (!wasOpen) {
+        menu.hidden = false;
+        btn.setAttribute('aria-expanded', 'true');
+      }
+    });
+
+    wrapper.appendChild(btn);
+    wrapper.appendChild(menu);
+    return wrapper;
+  }
+
   // --- Data Loading ---
   async function loadEvents() {
     try {
@@ -454,6 +638,10 @@
       header.appendChild(badge);
     }
 
+    if (event.date) {
+      header.appendChild(buildAddToCalendarUI(event));
+    }
+
     card.appendChild(header);
 
     // Date & Time
@@ -689,6 +877,12 @@
   // --- Event Bindings ---
   function bindEvents() {
     themeToggle.addEventListener('click', toggleTheme);
+
+    // Close any open "Add to calendar" menu on outside click or Escape.
+    document.addEventListener('click', closeAllAddToCalMenus);
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeAllAddToCalMenus();
+    });
 
     // Filters
     filterDanceStyle.addEventListener('change', function () {
