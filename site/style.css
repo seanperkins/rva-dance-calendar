@@ -194,7 +194,7 @@ a:hover {
 
 /* --- Main Content --- */
 .main-content {
-  max-width: 1200px;
+  max-width: 820px;
   margin: 0 auto;
   padding: 16px 16px 40px;
   width: 100%;
@@ -426,11 +426,9 @@ a:hover {
 
 /* --- Event Cards --- */
 .events-container {
-  display: grid;
-  grid-template-columns: 1fr;
+  display: flex;
+  flex-direction: column;
   gap: 12px;
-  max-width: 800px;
-  margin: 0 auto;
 }
 
 .event-card {
@@ -519,148 +517,118 @@ a:hover {
 
 .event-card-header {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
   gap: 10px;
-  margin-bottom: 8px;
+  margin-bottom: 6px;
+}
+
+.event-date {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
 }
 
 .event-title {
-  font-size: 1.05rem;
-  font-weight: 600;
-  color: var(--text-primary);
-  margin: 0;
-}
-
-.event-type-badge {
-  font-size: 0.7rem;
+  font-size: 1.2rem;
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-  padding: 3px 8px;
-  border-radius: 4px;
-  color: #fff;
-  white-space: nowrap;
-  flex-shrink: 0;
-}
-
-.event-type-badge.badge-class       { background: var(--badge-class); }
-.event-type-badge.badge-social      { background: var(--badge-social); }
-.event-type-badge.badge-workshop    { background: var(--badge-workshop); }
-.event-type-badge.badge-performance { background: var(--badge-performance); }
-
-.event-datetime {
-  font-size: 0.875rem;
-  color: var(--text-secondary);
-  margin-bottom: 6px;
-  font-weight: 500;
-}
-
-.event-location {
-  font-size: 0.875rem;
-  color: var(--text-secondary);
-  margin-bottom: 6px;
-}
-
-.event-location-name {
-  font-weight: 600;
   color: var(--text-primary);
+  line-height: 1.3;
+  margin: 0 0 8px;
 }
 
-.event-description {
-  font-size: 0.85rem;
-  color: var(--text-secondary);
-  margin-bottom: 8px;
-  line-height: 1.4;
+.event-title a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.event-title a:hover {
+  color: var(--accent);
+}
+
+.event-title a::after {
+  content: " \2197";
+  font-size: 0.75em;
+  opacity: 0.45;
+}
+
+.event-title a:hover::after {
+  opacity: 1;
 }
 
 .event-meta {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
+  gap: 4px 14px;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
   margin-bottom: 8px;
 }
 
-.event-cost {
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: var(--text-primary);
-}
+.event-time::before     { content: "\1F550\00A0\00A0"; }
+.event-location::before { content: "\1F4CD\00A0\00A0"; }
+.event-cost::before     { content: "\1F3F7\00A0\00A0"; }
 
-.event-level {
-  font-size: 0.75rem;
+.event-description {
+  font-size: 0.88rem;
   color: var(--text-secondary);
-  background: var(--bg-filter);
-  padding: 2px 8px;
-  border-radius: 4px;
+  line-height: 1.5;
+  margin-bottom: 10px;
 }
 
-.event-recurring {
-  font-size: 0.75rem;
-  color: var(--accent);
-  font-weight: 500;
-}
-
-.event-status {
-  font-size: 0.7rem;
-  color: var(--text-muted);
-  font-style: italic;
-}
-
-.event-registration {
-  font-size: 0.7rem;
-  padding: 2px 6px;
-  border-radius: 3px;
-  background: var(--bg-filter);
-  color: var(--text-secondary);
-}
-
-/* Dance Style Pills */
-.event-styles {
+.event-tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px;
-  margin-bottom: 8px;
+  gap: 5px;
+  align-items: center;
 }
 
-.style-pill {
-  font-size: 0.7rem;
+.tag {
+  font-size: 0.68rem;
   font-weight: 600;
-  padding: 2px 8px;
+  padding: 3px 9px;
   border-radius: 12px;
-  color: #fff;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  background: var(--bg-filter);
+  color: var(--text-secondary);
 }
 
-.style-pill.style-salsa            { background: var(--style-salsa); }
-.style-pill.style-bachata          { background: var(--style-bachata); }
-.style-pill.style-kizomba          { background: var(--style-kizomba); }
-.style-pill.style-west-coast-swing { background: var(--style-west-coast-swing); }
-.style-pill.style-lindy-hop        { background: var(--style-lindy-hop); }
-.style-pill.style-east-coast-swing { background: var(--style-east-coast-swing); }
-.style-pill.style-ballroom         { background: var(--style-ballroom); }
-.style-pill.style-contra           { background: var(--style-contra); }
-.style-pill.style-two-step         { background: var(--style-two-step); color: #333; }
-.style-pill.style-tango            { background: var(--style-tango); }
-.style-pill.style-zouk             { background: var(--style-zouk); }
-.style-pill.style-hustle           { background: var(--style-hustle); }
-.style-pill.style-line-dancing     { background: var(--style-line-dancing); color: #333; }
-.style-pill.style-hip-hop          { background: var(--style-hip-hop); }
-.style-pill.style-blues            { background: var(--style-blues); }
-.style-pill.style-fusion           { background: var(--style-fusion); }
-.style-pill.style-carolina-shag    { background: var(--style-carolina-shag); }
-.style-pill.style-other            { background: var(--style-other); }
+.tag-type.badge-class       { background: var(--badge-class); color: #fff; }
+.tag-type.badge-social      { background: var(--badge-social); color: #fff; }
+.tag-type.badge-workshop    { background: var(--badge-workshop); color: #fff; }
+.tag-type.badge-performance { background: var(--badge-performance); color: #fff; }
 
-.event-link {
-  display: inline-block;
-  font-size: 0.85rem;
-  font-weight: 500;
-  color: var(--accent);
-  margin-top: 4px;
+.tag-style.style-salsa            { background: var(--style-salsa); color: #fff; }
+.tag-style.style-bachata          { background: var(--style-bachata); color: #fff; }
+.tag-style.style-kizomba          { background: var(--style-kizomba); color: #fff; }
+.tag-style.style-west-coast-swing { background: var(--style-west-coast-swing); color: #fff; }
+.tag-style.style-lindy-hop        { background: var(--style-lindy-hop); color: #fff; }
+.tag-style.style-east-coast-swing { background: var(--style-east-coast-swing); color: #fff; }
+.tag-style.style-ballroom         { background: var(--style-ballroom); color: #fff; }
+.tag-style.style-contra           { background: var(--style-contra); color: #fff; }
+.tag-style.style-two-step         { background: var(--style-two-step); color: #333; }
+.tag-style.style-tango            { background: var(--style-tango); color: #fff; }
+.tag-style.style-zouk             { background: var(--style-zouk); color: #fff; }
+.tag-style.style-hustle           { background: var(--style-hustle); color: #fff; }
+.tag-style.style-line-dancing     { background: var(--style-line-dancing); color: #333; }
+.tag-style.style-hip-hop          { background: var(--style-hip-hop); color: #fff; }
+.tag-style.style-blues            { background: var(--style-blues); color: #fff; }
+.tag-style.style-fusion           { background: var(--style-fusion); color: #fff; }
+.tag-style.style-carolina-shag    { background: var(--style-carolina-shag); color: #fff; }
+.tag-style.style-other            { background: var(--style-other); color: #fff; }
+
+.tag-recurring {
+  background: transparent;
+  border: 1px solid var(--border-light);
+  color: var(--text-muted);
 }
 
-.event-link:hover {
-  color: var(--accent-hover);
+.tag-status {
+  background: var(--staleness-bg);
+  color: var(--staleness-text);
 }
 
 /* --- No Events --- */

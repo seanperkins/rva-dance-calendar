@@ -621,77 +621,64 @@
       card.setAttribute('data-source', event.source);
     }
 
-    // Header: title + event type badge
+    // Header: date kicker on the left, "+ Calendar" on the right
     var header = document.createElement('div');
     header.className = 'event-card-header';
 
-    var title = document.createElement('h3');
-    title.className = 'event-title';
-    title.textContent = event.title || 'Untitled Event';
-
-    header.appendChild(title);
-
-    if (event.eventType) {
-      var badge = document.createElement('span');
-      badge.className = 'event-type-badge badge-' + event.eventType;
-      badge.textContent = event.eventType;
-      header.appendChild(badge);
-    }
-
     if (event.date) {
+      var dateEl = document.createElement('div');
+      dateEl.className = 'event-date';
+      dateEl.textContent = formatDate(event.date);
+      header.appendChild(dateEl);
+
       header.appendChild(buildAddToCalendarUI(event));
     }
 
     card.appendChild(header);
 
-    // Date & Time
-    var datetime = document.createElement('div');
-    datetime.className = 'event-datetime';
-    var dtText = event.date ? formatDate(event.date) : '';
+    // Title \u2014 links to source URL when available
+    var title = document.createElement('h3');
+    title.className = 'event-title';
+    if (event.url) {
+      var titleLink = document.createElement('a');
+      titleLink.href = event.url;
+      titleLink.target = '_blank';
+      titleLink.rel = 'noopener noreferrer';
+      titleLink.textContent = event.title || 'Untitled Event';
+      title.appendChild(titleLink);
+    } else {
+      title.textContent = event.title || 'Untitled Event';
+    }
+    card.appendChild(title);
+
+    // Inline meta row: time \u00B7 location \u00B7 cost
+    var meta = document.createElement('div');
+    meta.className = 'event-meta';
+
     if (event.startTime) {
-      dtText += ' \u00B7 ' + formatTime(event.startTime);
-      if (event.endTime) {
-        dtText += ' \u2013 ' + formatTime(event.endTime);
-      }
+      var timeEl = document.createElement('span');
+      timeEl.className = 'event-time';
+      var t = formatTime(event.startTime);
+      if (event.endTime) t += ' \u2013 ' + formatTime(event.endTime);
+      timeEl.textContent = t;
+      meta.appendChild(timeEl);
     }
-    datetime.textContent = dtText;
-    card.appendChild(datetime);
 
-    // Location
     if (event.location || event.address) {
-      var loc = document.createElement('div');
+      var loc = document.createElement('span');
       loc.className = 'event-location';
-
-      if (event.location) {
-        var locName = document.createElement('span');
-        locName.className = 'event-location-name';
-        locName.textContent = event.location;
-        loc.appendChild(locName);
-      }
-
-      if (event.address) {
-        var sep = document.createTextNode(' \u2014 ');
-        loc.appendChild(sep);
-        var addr = document.createElement('span');
-        addr.textContent = event.address;
-        loc.appendChild(addr);
-      }
-
-      card.appendChild(loc);
+      loc.textContent = event.location || event.address;
+      meta.appendChild(loc);
     }
 
-    // Dance style pills
-    if (event.danceStyles && event.danceStyles.length > 0) {
-      var stylesDiv = document.createElement('div');
-      stylesDiv.className = 'event-styles';
-      event.danceStyles.forEach(function (style) {
-        var pill = document.createElement('span');
-        pill.className = 'style-pill style-' + style;
-        pill.textContent = styleNames[style] || style;
-        stylesDiv.appendChild(pill);
-      });
-      card.appendChild(stylesDiv);
+    if (event.cost) {
+      var costEl = document.createElement('span');
+      costEl.className = 'event-cost';
+      costEl.textContent = event.cost;
+      meta.appendChild(costEl);
     }
+
+    if (meta.childElementCount > 0) card.appendChild(meta);
 
     // Description
     if (event.description) {
@@ -701,61 +688,59 @@
       card.appendChild(desc);
     }
 
-    // Meta: cost, level, recurring, status, registration
-    var meta = document.createElement('div');
-    meta.className = 'event-meta';
+    // Tag row: event type, dance styles, level, recurring, status, registration
+    var tags = document.createElement('div');
+    tags.className = 'event-tags';
 
-    if (event.cost) {
-      var costEl = document.createElement('span');
-      costEl.className = 'event-cost';
-      costEl.textContent = event.cost;
-      meta.appendChild(costEl);
+    if (event.eventType) {
+      var badge = document.createElement('span');
+      badge.className = 'tag tag-type badge-' + event.eventType;
+      badge.textContent = event.eventType;
+      tags.appendChild(badge);
     }
 
-    if (event.level) {
+    if (event.danceStyles && event.danceStyles.length > 0) {
+      event.danceStyles.forEach(function (style) {
+        var pill = document.createElement('span');
+        pill.className = 'tag tag-style style-' + style;
+        pill.textContent = styleNames[style] || style;
+        tags.appendChild(pill);
+      });
+    }
+
+    if (event.level && event.level !== 'all-levels') {
       var levelEl = document.createElement('span');
-      levelEl.className = 'event-level';
+      levelEl.className = 'tag tag-level';
       levelEl.textContent = event.level.replace(/-/g, ' ');
-      meta.appendChild(levelEl);
+      tags.appendChild(levelEl);
     }
 
     if (event.recurring) {
       var recurEl = document.createElement('span');
-      recurEl.className = 'event-recurring';
+      recurEl.className = 'tag tag-recurring';
       var recurText = 'Recurring';
       if (event.recurringSchedule) {
-        recurText += ' (' + event.recurringSchedule.replace(/-/g, ' ') + ')';
+        recurText += ' \u00B7 ' + event.recurringSchedule.replace(/-/g, ' ');
       }
       recurEl.textContent = recurText;
-      meta.appendChild(recurEl);
+      tags.appendChild(recurEl);
     }
 
     if (event.status && event.status !== 'confirmed') {
       var statusEl = document.createElement('span');
-      statusEl.className = 'event-status';
+      statusEl.className = 'tag tag-status';
       statusEl.textContent = event.status;
-      meta.appendChild(statusEl);
+      tags.appendChild(statusEl);
     }
 
     if (event.registrationStatus && event.registrationStatus !== 'unknown') {
       var regEl = document.createElement('span');
-      regEl.className = 'event-registration';
+      regEl.className = 'tag tag-registration';
       regEl.textContent = event.registrationStatus;
-      meta.appendChild(regEl);
+      tags.appendChild(regEl);
     }
 
-    card.appendChild(meta);
-
-    // Link
-    if (event.url) {
-      var link = document.createElement('a');
-      link.className = 'event-link';
-      link.href = event.url;
-      link.rel = 'noopener noreferrer';
-      link.target = '_blank';
-      link.textContent = 'More info \u2192';
-      card.appendChild(link);
-    }
+    if (tags.childElementCount > 0) card.appendChild(tags);
 
     return card;
   }
