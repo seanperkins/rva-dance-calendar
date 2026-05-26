@@ -22,6 +22,8 @@
   const noEventsEl = document.getElementById('no-events');
   const listView = document.getElementById('list-view');
   const calendarView = document.getElementById('calendar-view');
+  const mapView = document.getElementById('map-view');
+  const mapNote = document.getElementById('map-note');
   const calGridBody = document.getElementById('cal-grid-body');
   const calMonthLabel = document.getElementById('cal-month-label');
   const calDayEvents = document.getElementById('cal-day-events');
@@ -750,14 +752,17 @@
     });
     listView.hidden = currentView !== 'list';
     calendarView.hidden = currentView !== 'calendar';
+    if (mapView) mapView.hidden = currentView !== 'map';
   }
 
   // --- Rendering ---
   function render() {
     if (currentView === 'list') {
       renderListView();
-    } else {
+    } else if (currentView === 'calendar') {
       renderCalendarView();
+    } else if (currentView === 'map') {
+      renderMapView();
     }
   }
 
@@ -921,6 +926,175 @@
     filteredEvents.forEach(function (event) {
       eventsContainer.appendChild(createEventCard(event));
     });
+  }
+
+  // --- Map View ---
+  var leafletLoaded = false;
+  var leafletLoadPromise = null;
+  var mapInstance = null;
+  var mapMarkers = [];
+  var venueCoords = null;
+  var venueCoordsPromise = null;
+
+  function loadLeaflet() {
+    if (leafletLoaded) return Promise.resolve();
+    if (leafletLoadPromise) return leafletLoadPromise;
+    leafletLoadPromise = new Promise(function (resolve, reject) {
+      var s = document.createElement('script');
+      s.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+      s.integrity = 'sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=';
+      s.crossOrigin = '';
+      s.onload = function () { leafletLoaded = true; resolve(); };
+      s.onerror = function () { reject(new Error('Failed to load Leaflet')); };
+      document.head.appendChild(s);
+    });
+    return leafletLoadPromise;
+  }
+
+  function loadVenueCoords() {
+    if (venueCoords) return Promise.resolve(venueCoords);
+    if (venueCoordsPromise) return venueCoordsPromise;
+    venueCoordsPromise = fetch('data/venues.json')
+      .then(function (r) { return r.ok ? r.json() : {}; })
+      .then(function (data) { venueCoords = data || {}; return venueCoords; })
+      .catch(function () { venueCoords = {}; return venueCoords; });
+    return venueCoordsPromise;
+  }
+
+  function venueKey(event) {
+    // Normalize the address the same way geocode.py does.
+    var addr = event.address || '';
+    if (!addr) return null;
+    return addr.replace(/&#8217;/g, '’').trim().replace(/ {2}/g, ' ');
+  }
+
+  function groupEventsByVenue(events) {
+    var groups = {};
+    events.forEach(function (ev) {
+      var key = venueKey(ev);
+      if (!key) return;
+      if (!groups[key]) {
+        groups[key] = {
+          key: key,
+          address: ev.address,
+          location: ev.location,
+          events: []
+        };
+      }
+      groups[key].events.push(ev);
+    });
+    return Object.keys(groups).map(function (k) { return groups[k]; });
+  }
+
+  function renderMapView() {
+    // Both the venue coords file and Leaflet are needed.
+    Promise.all([loadLeaflet(), loadVenueCoords()])
+      .then(function () { drawMap(); })
+      .catch(function (err) {
+        mapNote.textContent = 'Could not load map: ' + err.message;
+      });
+  }
+
+  function drawMap() {
+    if (!window.L) return;
+
+    if (!mapInstance) {
+      mapInstance = L.map('map', { scrollWheelZoom: false }).setView([37.5407, -77.4360], 11);
+      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 19,
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+      }).addTo(mapInstance);
+    }
+
+    mapMarkers.forEach(function (m) { mapInstance.removeLayer(m); });
+    mapMarkers = [];
+
+    var groups = groupEventsByVenue(filteredEvents);
+    var missing = [];
+    var bounds = [];
+
+    groups.forEach(function (group) {
+      var coords = venueCoords[group.key];
+      if (!coords || coords.lat == null || coords.lng == null) {
+        missing.push(group);
+        return;
+      }
+      var marker = L.marker([coords.lat, coords.lng]).addTo(mapInstance);
+      marker.bindPopup(buildVenuePopup(group), { maxWidth: 320, autoPan: true });
+      marker.on('mouseover', function () { marker.openPopup(); });
+      mapMarkers.push(marker);
+      bounds.push([coords.lat, coords.lng]);
+    });
+
+    if (bounds.length === 1) {
+      mapInstance.setView(bounds[0], 13);
+    } else if (bounds.length > 1) {
+      mapInstance.fitBounds(bounds, { padding: [40, 40], maxZoom: 13 });
+    }
+
+    var msg = [];
+    if (groups.length === 0) {
+      msg.push('No mappable events match your filters.');
+    } else if (bounds.length === 0) {
+      msg.push('None of the matching events have geocoded venues yet.');
+    } else if (missing.length > 0) {
+      var names = missing.map(function (g) { return g.location || g.address; }).join(', ');
+      msg.push(missing.length + ' venue(s) not yet on the map: ' + names);
+    }
+    mapNote.textContent = msg.join(' ');
+
+    // Force a redraw — Leaflet sizes itself based on the container at init
+    // time, so if the view was hidden when we initialized, tiles can show
+    // up cropped until invalidateSize() kicks in.
+    setTimeout(function () { mapInstance.invalidateSize(); }, 0);
+  }
+
+  function buildVenuePopup(group) {
+    var root = document.createElement('div');
+    root.className = 'map-popup';
+
+    var heading = document.createElement('h4');
+    heading.className = 'map-popup-title';
+    heading.textContent = group.location || group.address;
+    root.appendChild(heading);
+
+    if (group.address && group.location) {
+      var addr = document.createElement('div');
+      addr.className = 'map-popup-address';
+      addr.textContent = group.address;
+      root.appendChild(addr);
+    }
+
+    var list = document.createElement('ul');
+    list.className = 'map-popup-events';
+    group.events
+      .slice()
+      .sort(function (a, b) { return a.date < b.date ? -1 : (a.date > b.date ? 1 : 0); })
+      .slice(0, 6)
+      .forEach(function (ev) {
+        var li = document.createElement('li');
+        var when = document.createElement('span');
+        when.className = 'map-popup-when';
+        when.textContent = formatDate(ev.date) + (ev.startTime ? ' · ' + formatTime(ev.startTime) : '');
+        var title = ev.url
+          ? Object.assign(document.createElement('a'), {
+              href: ev.url, target: '_blank', rel: 'noopener noreferrer', textContent: ev.title
+            })
+          : Object.assign(document.createElement('span'), { textContent: ev.title });
+        li.appendChild(when);
+        li.appendChild(document.createTextNode(' — '));
+        li.appendChild(title);
+        list.appendChild(li);
+      });
+    root.appendChild(list);
+
+    if (group.events.length > 6) {
+      var more = document.createElement('div');
+      more.className = 'map-popup-more';
+      more.textContent = '+ ' + (group.events.length - 6) + ' more';
+      root.appendChild(more);
+    }
+    return root;
   }
 
   // --- Calendar View ---

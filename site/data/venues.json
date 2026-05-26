@@ -1,0 +1,32 @@
+{
+  "2300 John Rolfe Pkwy, Richmond, VA 23233": {
+    "location": "West End Ballroom",
+    "address": "2300 John Rolfe Pkwy, Richmond, VA 23233",
+    "lat": 37.6250704,
+    "lng": -77.6182722
+  },
+  "2880 Mountain Road, Glen Allen, Virginia 23060": {
+    "location": "Rigby's Jig Dance Studio",
+    "address": "2880 Mountain Road, Glen Allen, Virginia 23060",
+    "lat": 37.6673662,
+    "lng": -77.5016524
+  },
+  "7479 Richmond Road, Williamsburg, Virginia, 23188": {
+    "location": "Our Saviour&#8217;s Lutheran Church",
+    "address": "7479 Richmond Road, Williamsburg, Virginia, 23188",
+    "lat": 37.3091432,
+    "lng": -76.7308638
+  },
+  "3421 Hawthorne Ave, Richmond, VA, 23222": {
+    "location": "Lewis Ginter Recreation Association",
+    "address": "3421 Hawthorne Ave, Richmond, VA, 23222",
+    "lat": 37.578884,
+    "lng": -77.4442066
+  },
+  "2300 John Rolfe Parkway, Henrico, VA, 23233": {
+    "location": "West End Ballroom",
+    "address": "2300 John Rolfe Parkway, Henrico, VA, 23233",
+    "lat": 37.6250704,
+    "lng": -77.6182722
+  }
+}

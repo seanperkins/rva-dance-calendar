@@ -167,6 +167,12 @@ log "Regression check passed"
 
 # ─── ICS Feed ────────────────────────────────────────────────────────────────
 
+log "Geocoding any new venues..."
+
+if ! python3 "$SCRIPT_DIR/geocode.py"; then
+  log "WARNING: geocode.py failed — map view may miss new venues"
+fi
+
 log "Generating calendar.ics..."
 
 if ! python3 "$SCRIPT_DIR/generate_ics.py"; then

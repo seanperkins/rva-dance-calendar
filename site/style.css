@@ -864,6 +864,80 @@ a:hover {
   border-radius: var(--radius-md);
 }
 
+/* --- Map View --- */
+.map-view {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.map-canvas {
+  height: 540px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  background: var(--bg-secondary);
+}
+
+.map-note {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin: 0;
+  min-height: 1.2em;
+  text-align: center;
+}
+
+.map-popup-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0 0 4px;
+}
+
+.map-popup-address {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+.map-popup-events {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  line-height: 1.55;
+}
+
+.map-popup-events li {
+  padding: 2px 0;
+}
+
+.map-popup-when {
+  color: var(--accent);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.map-popup-events a {
+  color: var(--text-primary);
+  text-decoration: none;
+}
+
+.map-popup-events a:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+.map-popup-more {
+  margin-top: 6px;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+/* Leaflet's default link color clashes a bit — match accent. */
+.leaflet-container a { color: var(--accent); }
+
 /* --- Calendar View --- */
 .calendar-view {
   padding: 0;
