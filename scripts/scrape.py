@@ -79,6 +79,41 @@ def strip_markdown_fences(text):
     return text.strip()
 
 
+def validate_js_body(body):
+    """
+    Wrap body as `(defaults) => { ... }` and ask Node to parse it.
+    Returns (ok, error_message). If `node` is missing we return (True, "")
+    so we don't block on environments without Node — page.evaluate will
+    still surface the syntax error there.
+    """
+    if not body or not body.strip():
+        return False, "Empty extractor body"
+
+    wrapped = f"(defaults) => {{\n{body}\n}}\n"
+    import tempfile
+    with tempfile.NamedTemporaryFile("w", suffix=".js", delete=False) as f:
+        f.write(wrapped)
+        tmp_path = f.name
+    try:
+        result = subprocess.run(
+            ["node", "--check", tmp_path],
+            capture_output=True, text=True, timeout=10,
+        )
+    except FileNotFoundError:
+        return True, ""  # node not installed — skip the check
+    except subprocess.TimeoutExpired:
+        return False, "node --check timed out"
+    finally:
+        try:
+            os.remove(tmp_path)
+        except OSError:
+            pass
+
+    if result.returncode == 0:
+        return True, ""
+    return False, (result.stderr or result.stdout).strip()
+
+
 def update_last_learned(source_id):
     """Update the lastLearned timestamp for a source in sources.json."""
     with open(SOURCES_JSON, "r") as f:
@@ -304,7 +339,26 @@ and must return an array of event objects.
 
     new_js = strip_markdown_fences(result.stdout.strip())
 
-    # Write updated extractor
+    # Guard against Sonnet returning prose instead of JS. If we wrote prose
+    # to the .js file, the next run would blow up before it could even try
+    # to repair (and we lose the previous working extractor forever).
+    ok, syntax_error = validate_js_body(new_js)
+    if not ok:
+        preview = new_js[:120].replace("\n", " ")
+        log(f"  Repair round {round_num}: Sonnet output is not valid JS — discarding")
+        log(f"    preview: {preview!r}")
+        log(f"    node:    {syntax_error}")
+        # Retry with the SAME current_js, telling Sonnet what went wrong.
+        next_error = (
+            f"Your previous response was not valid JavaScript "
+            f"(node --check error: {syntax_error}). "
+            "Respond with ONLY JavaScript code — no prose, no markdown, no headings. "
+            "The response must start with a JS statement like `const events = [];`."
+        )
+        return repair_extractor(browser, source, page_html, current_js, next_error,
+                                round_num + 1, max_rounds)
+
+    # Write updated extractor (only after syntax validation passes)
     extractor_path = os.path.join(EXTRACTORS_DIR, source["extractor"])
     with open(extractor_path, "w") as f:
         f.write(new_js)

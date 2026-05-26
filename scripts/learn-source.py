@@ -7,6 +7,7 @@ import os
 import re
 import subprocess
 import sys
+import tempfile
 from urllib.parse import urlparse
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -63,7 +64,40 @@ def parse_args():
     parser.add_argument("--default-address", default=None, help="Default street address")
     parser.add_argument("--best-effort", action="store_true", help="Mark source as best-effort")
     parser.add_argument("--allowed-domains", default=None, help="Comma-separated allowed domains (auto-detected if omitted)")
+    parser.add_argument("--skip-verify", action="store_true", help="Skip verification step after writing extractor")
     return parser.parse_args()
+
+
+def validate_js_body(body):
+    """
+    Wrap body as `(defaults) => { ... }` and parse with node --check.
+    Returns (ok, error_message). If node is missing, returns (True, "").
+    """
+    if not body or not body.strip():
+        return False, "Empty extractor body"
+
+    wrapped = f"(defaults) => {{\n{body}\n}}\n"
+    with tempfile.NamedTemporaryFile("w", suffix=".js", delete=False) as f:
+        f.write(wrapped)
+        tmp_path = f.name
+    try:
+        result = subprocess.run(
+            ["node", "--check", tmp_path],
+            capture_output=True, text=True, timeout=10,
+        )
+    except FileNotFoundError:
+        return True, ""
+    except subprocess.TimeoutExpired:
+        return False, "node --check timed out"
+    finally:
+        try:
+            os.remove(tmp_path)
+        except OSError:
+            pass
+
+    if result.returncode == 0:
+        return True, ""
+    return False, (result.stderr or result.stdout).strip()
 
 
 def detect_domains(url):
@@ -86,7 +120,12 @@ def visit_page(url, source_id):
         page = browser.new_page()
         page.set_default_timeout(30000)
 
-        page.goto(url, wait_until="networkidle")
+        try:
+            page.goto(url, wait_until="networkidle")
+        except Exception:
+            # Fallback to domcontentloaded if networkidle times out
+            print("  networkidle timed out, retrying with domcontentloaded ...")
+            page.goto(url, wait_until="domcontentloaded")
 
         html = page.content()
         links = page.evaluate("""() => {
@@ -106,8 +145,8 @@ def visit_page(url, source_id):
 
 def build_prompt(html, links):
     """Build the analysis prompt for Claude."""
-    # Truncate HTML to ~50k chars
-    max_html = 50000
+    # Truncate HTML to ~30k chars to keep Claude CLI responsive
+    max_html = 30000
     if len(html) > max_html:
         html = html[:max_html] + "\n<!-- truncated -->"
 
@@ -175,39 +214,64 @@ click into individual event pages.
 RESPOND WITH ONLY THE JSON OBJECT. No markdown fences, no explanation."""
 
 
-def call_claude(prompt):
-    """Send the prompt to Claude CLI and parse the JSON response."""
-    print("  Analyzing page with Claude Sonnet ...")
-    result = subprocess.run(
-        ["claude", "--print", "--model", "sonnet", "-p", prompt],
-        capture_output=True, text=True, timeout=120
-    )
-    if result.returncode != 0:
-        print(f"  ERROR: Claude CLI failed (exit {result.returncode})", file=sys.stderr)
-        if result.stderr:
-            print(f"  {result.stderr[:500]}", file=sys.stderr)
-        sys.exit(1)
+def call_claude(prompt, timeout=300, max_retries=2):
+    """
+    Send the prompt to Claude CLI and parse the JSON response. Retries up to
+    `max_retries` times if the response isn't a parseable JSON object — Sonnet
+    sometimes prefixes prose ("Here's the JSON:") that breaks json.loads.
+    """
+    attempt_prompt = prompt
+    last_error = None
 
-    response = result.stdout.strip()
+    for attempt in range(max_retries + 1):
+        print(f"  Analyzing page with Claude Sonnet (attempt {attempt + 1})...")
+        try:
+            result = subprocess.run(
+                ["claude", "--print", "--model", "sonnet", "-p", attempt_prompt],
+                capture_output=True, text=True, timeout=timeout,
+            )
+        except subprocess.TimeoutExpired:
+            last_error = f"Claude CLI timed out after {timeout}s"
+            print(f"  WARNING: {last_error}", file=sys.stderr)
+            continue
 
-    # Strip markdown fences if present
-    response = re.sub(r'^```(?:json)?\s*\n?', '', response)
-    response = re.sub(r'\n?```\s*$', '', response)
+        if result.returncode != 0:
+            last_error = f"Claude CLI failed (exit {result.returncode}): {result.stderr[:500]}"
+            print(f"  WARNING: {last_error}", file=sys.stderr)
+            continue
 
-    try:
-        data = json.loads(response)
-    except json.JSONDecodeError as e:
-        print(f"  ERROR: Failed to parse Claude response as JSON: {e}", file=sys.stderr)
-        print(f"  Response (first 500 chars): {response[:500]}", file=sys.stderr)
-        sys.exit(1)
+        response = result.stdout.strip()
+        response = re.sub(r'^```(?:json)?\s*\n?', '', response)
+        response = re.sub(r'\n?```\s*$', '', response)
 
-    # Validate expected keys
-    for key in ("navigation", "pageType", "extractor"):
-        if key not in data:
-            print(f"  ERROR: Claude response missing '{key}' field", file=sys.stderr)
-            sys.exit(1)
+        try:
+            data = json.loads(response)
+        except json.JSONDecodeError as e:
+            last_error = f"Response was not valid JSON: {e}"
+            print(f"  WARNING: {last_error}", file=sys.stderr)
+            print(f"  Response (first 300 chars): {response[:300]}", file=sys.stderr)
+            # Re-prompt: tell Sonnet to strip its prose
+            attempt_prompt = prompt + (
+                f"\n\nYour previous response was not parseable JSON ({e}). "
+                "Respond with ONLY the JSON object — no prefix text, no markdown "
+                "fences, no trailing commentary. The first character must be `{`."
+            )
+            continue
 
-    return data
+        missing = [k for k in ("navigation", "pageType", "extractor") if k not in data]
+        if missing:
+            last_error = f"Response missing required fields: {missing}"
+            print(f"  WARNING: {last_error}", file=sys.stderr)
+            attempt_prompt = prompt + (
+                f"\n\nYour previous response was missing required fields: {missing}. "
+                "Include ALL of: navigation, pageType, eventLinkSelector, extractor."
+            )
+            continue
+
+        return data
+
+    print(f"  ERROR: Claude call failed after {max_retries + 1} attempts: {last_error}", file=sys.stderr)
+    sys.exit(1)
 
 
 def write_extractor(source_id, js_code):
@@ -279,7 +343,7 @@ def verify_extractor(source_id):
     print(f"  Verifying extractor with scrape.py --source {source_id} ...")
     result = subprocess.run(
         [sys.executable, scrape_py, "--source", source_id],
-        capture_output=True, text=True, timeout=60
+        capture_output=True, text=True, timeout=120
     )
 
     if result.stdout:
@@ -317,16 +381,40 @@ def main():
     # Step 1: Visit the page
     html, links, screenshot_path = visit_page(args.url, args.source_id)
 
-    # Step 2: Analyze with Claude
+    # Step 2: Analyze with Claude. Re-call up to MAX_RETRIES times if the
+    # returned extractor isn't valid JavaScript — better to retry than to
+    # overwrite a working extractor with prose.
     prompt = build_prompt(html, links)
     analysis = call_claude(prompt)
+
+    MAX_RETRIES = 2
+    for attempt in range(MAX_RETRIES + 1):
+        ok, syntax_error = validate_js_body(analysis["extractor"])
+        if ok:
+            break
+        if attempt == MAX_RETRIES:
+            print("  ERROR: Could not get valid JS from Claude after retries", file=sys.stderr)
+            sys.exit(1)
+        preview = analysis["extractor"][:120].replace("\n", " ")
+        print(f"  Returned extractor is not valid JS (attempt {attempt + 1}): {syntax_error}")
+        print(f"    preview: {preview!r}")
+        retry_prompt = prompt + (
+            f"\n\nYour previous response contained invalid JavaScript "
+            f"(node --check: {syntax_error}). "
+            "Respond with ONLY the JSON object. The `extractor` field must be "
+            "raw JavaScript code that starts with a statement like `const events = [];` — "
+            "no prose, no markdown, no headings."
+        )
+        analysis = call_claude(retry_prompt)
 
     # Step 3: Write outputs
     write_extractor(args.source_id, analysis["extractor"])
     update_sources_json(args, analysis)
 
     # Step 4: Verify
-    if not verify_extractor(args.source_id):
+    if args.skip_verify:
+        print("  Skipping verification (--skip-verify)")
+    elif not verify_extractor(args.source_id):
         # Retry once with error context
         print("  Retrying analysis ...")
         prompt_retry = prompt + "\n\nThe previous extractor failed verification. Please try a different approach. Be more careful with selectors and date parsing."

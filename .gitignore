@@ -1,1 +1,7 @@
 __pycache__/
+.venv/
+.DS_Store
+.claude/
+scrape.log
+*.tmp.json
+site/data/events.json.prev
