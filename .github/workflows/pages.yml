@@ -17,6 +17,11 @@ concurrency:
   group: pages
   cancel-in-progress: false
 
+env:
+  # Opt the bundled JS actions onto Node 24 ahead of the June 2026 default
+  # flip, so we don't see deprecation warnings on every run.
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: 'true'
+
 jobs:
   deploy:
     environment:
