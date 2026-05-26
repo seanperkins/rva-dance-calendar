@@ -98,7 +98,13 @@
       if (!resp.ok) throw new Error('Failed to load events');
       var data = await resp.json();
       lastUpdated = data.lastUpdated ? new Date(data.lastUpdated) : null;
-      allEvents = Array.isArray(data.events) ? data.events : [];
+      var rawEvents = Array.isArray(data.events) ? data.events : [];
+      // Defense in depth: never show events whose date has already passed.
+      // merge.py already prunes, but the deployed events.json only refreshes
+      // when the pipeline pushes, so without this clients viewing a stale
+      // file would still see past dates.
+      var today = todayStr();
+      allEvents = rawEvents.filter(function (e) { return e.date && e.date >= today; });
       updateLastUpdated();
       checkStaleness();
       populateLocationFilter();
