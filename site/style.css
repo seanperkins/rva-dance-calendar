@@ -163,13 +163,7 @@ a:hover {
   width: 44px;
   height: 44px;
   display: block;
-  border-radius: var(--radius-sm);
-  background: #faf6f1;
   flex-shrink: 0;
-}
-
-[data-theme="dark"] .site-logo {
-  background: transparent;
 }
 
 .site-title {
