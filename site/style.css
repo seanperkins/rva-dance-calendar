@@ -871,6 +871,12 @@ a:hover {
   gap: 8px;
 }
 
+/* The hidden HTML attribute should win — author display:flex above would
+   otherwise leak the empty map container into list/calendar views. */
+.map-view[hidden] {
+  display: none;
+}
+
 .map-canvas {
   height: 540px;
   border: 1px solid var(--border-color);
