@@ -2,129 +2,169 @@
   {
     "id": "dancespace",
     "name": "The Dance Space",
-    "startUrl": "https://sites.google.com/view/thedancespace",
+    "startUrl": "https://sites.google.com/view/thedancespace/calendar",
     "navigation": [
-      {"action": "goto", "url": "https://sites.google.com/view/thedancespace"}
+      {
+        "action": "goto",
+        "url": "https://sites.google.com/view/thedancespace/calendar"
+      }
     ],
     "pageType": "list",
     "eventLinkSelector": null,
     "extractor": "dancespace.js",
-    "allowedDomains": ["sites.google.com"],
+    "allowedDomains": [
+      "sites.google.com"
+    ],
     "defaultLocation": "The Dance Space",
     "defaultAddress": "6004 West Broad St, Richmond, VA 23230",
     "bestEffort": false,
-    "lastLearned": null
+    "lastLearned": "2026-05-26T10:38:35"
   },
   {
     "id": "rvaswing",
     "name": "RVA Swing",
     "startUrl": "https://rvaswing.blogspot.com/",
     "navigation": [
-      {"action": "goto", "url": "https://rvaswing.blogspot.com/"}
+      {
+        "action": "goto",
+        "url": "https://rvaswing.blogspot.com/"
+      }
     ],
     "pageType": "list",
     "eventLinkSelector": null,
     "extractor": "rvaswing.js",
-    "allowedDomains": ["rvaswing.blogspot.com"],
+    "allowedDomains": [
+      "rvaswing.blogspot.com"
+    ],
     "defaultLocation": null,
     "defaultAddress": null,
     "bestEffort": false,
-    "lastLearned": null
+    "lastLearned": "2026-05-26T10:56:38"
   },
   {
     "id": "rvadance",
-    "name": "RVA Dance Studio / Salsa with Boris",
+    "name": "RVA Dance Studio",
     "startUrl": "https://www.rvadance.net/events",
     "navigation": [
-      {"action": "goto", "url": "https://www.rvadance.net/events"}
+      {
+        "action": "goto",
+        "url": "https://www.rvadance.net/events"
+      }
     ],
     "pageType": "list",
     "eventLinkSelector": null,
     "extractor": "rvadance.js",
-    "allowedDomains": ["rvadance.net"],
+    "allowedDomains": [
+      "rvadance.net"
+    ],
     "defaultLocation": "RVA Dance Studio",
     "defaultAddress": null,
     "bestEffort": false,
-    "lastLearned": null
+    "lastLearned": "2026-05-26T11:02:56"
   },
   {
     "id": "tadams",
-    "name": "TADAMS — Contra Dance",
+    "name": "tadams",
     "startUrl": "https://tadamsva.org/dances/",
     "navigation": [
-      {"action": "goto", "url": "https://tadamsva.org/dances/"}
+      {
+        "action": "goto",
+        "url": "https://tadamsva.org/dances/"
+      }
     ],
     "pageType": "list",
     "eventLinkSelector": null,
     "extractor": "tadams.js",
-    "allowedDomains": ["tadamsva.org"],
+    "allowedDomains": [
+      "tadamsva.org"
+    ],
     "defaultLocation": null,
     "defaultAddress": null,
     "bestEffort": false,
-    "lastLearned": null
+    "lastLearned": "2026-03-24"
   },
   {
     "id": "westendballroom",
-    "name": "West End Latin & Ballroom Dance Club",
+    "name": "West End Ballroom",
     "startUrl": "https://www.westendballroom.org/",
     "navigation": [
-      {"action": "goto", "url": "https://www.westendballroom.org/"}
+      {
+        "action": "goto",
+        "url": "https://www.westendballroom.org/"
+      }
     ],
     "pageType": "list",
     "eventLinkSelector": null,
     "extractor": "westendballroom.js",
-    "allowedDomains": ["westendballroom.org"],
+    "allowedDomains": [
+      "westendballroom.org"
+    ],
     "defaultLocation": null,
     "defaultAddress": null,
     "bestEffort": false,
-    "lastLearned": null
+    "lastLearned": "2026-03-24"
   },
   {
     "id": "eventbrite",
-    "name": "Eventbrite — Richmond Dance Events",
+    "name": "Eventbrite",
     "startUrl": "https://www.eventbrite.com/d/va--richmond/dance-classes/",
     "navigation": [
-      {"action": "goto", "url": "https://www.eventbrite.com/d/va--richmond/dance-classes/"}
+      {
+        "action": "goto",
+        "url": "https://www.eventbrite.com/d/va--richmond/dance-classes/"
+      }
     ],
-    "pageType": "list",
-    "eventLinkSelector": null,
+    "pageType": "detail",
+    "eventLinkSelector": "a[href*='eventbrite.com/e/']",
     "extractor": "eventbrite.js",
-    "allowedDomains": ["eventbrite.com"],
+    "allowedDomains": [
+      "eventbrite.com"
+    ],
     "defaultLocation": null,
     "defaultAddress": null,
     "bestEffort": true,
-    "lastLearned": null
+    "lastLearned": "2026-05-26T11:14:56"
   },
   {
     "id": "arthurmurray",
     "name": "Arthur Murray Richmond",
-    "startUrl": "https://arthurmurrayrichmond.com/",
+    "startUrl": "https://arthurmurrayrichmond.com/event-calendar/",
     "navigation": [
-      {"action": "goto", "url": "https://arthurmurrayrichmond.com/"}
+      {
+        "action": "goto",
+        "url": "https://arthurmurrayrichmond.com/event-calendar/"
+      }
     ],
     "pageType": "list",
     "eventLinkSelector": null,
     "extractor": "arthurmurray.js",
-    "allowedDomains": ["arthurmurrayrichmond.com"],
+    "allowedDomains": [
+      "arthurmurrayrichmond.com"
+    ],
     "defaultLocation": "Arthur Murray Richmond",
     "defaultAddress": "3983 Deep Rock Rd, Richmond, VA 23233",
     "bestEffort": false,
-    "lastLearned": null
+    "lastLearned": "2026-05-26T11:28:14"
   },
   {
     "id": "rigbysjig",
     "name": "Rigby's Jig",
     "startUrl": "https://rigbysjig.com/",
     "navigation": [
-      {"action": "goto", "url": "https://rigbysjig.com/"}
+      {
+        "action": "goto",
+        "url": "https://rigbysjig.com/pages/calendar.php"
+      }
     ],
     "pageType": "list",
     "eventLinkSelector": null,
     "extractor": "rigbysjig.js",
-    "allowedDomains": ["rigbysjig.com"],
+    "allowedDomains": [
+      "rigbysjig.com"
+    ],
     "defaultLocation": null,
     "defaultAddress": null,
     "bestEffort": false,
-    "lastLearned": null
+    "lastLearned": "2026-03-24"
   }
 ]
