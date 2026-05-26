@@ -36,31 +36,10 @@
     "allowedDomains": [
       "rvaswing.blogspot.com"
     ],
-    "defaultLocation": null,
-    "defaultAddress": null,
+    "defaultLocation": "RVA Swing",
+    "defaultAddress": "6114 Lakeside Ave Suite C, Henrico, VA 23228",
     "bestEffort": false,
-    "lastLearned": "2026-05-26T10:56:38"
-  },
-  {
-    "id": "rvadance",
-    "name": "RVA Dance Studio",
-    "startUrl": "https://www.rvadance.net/events",
-    "navigation": [
-      {
-        "action": "goto",
-        "url": "https://www.rvadance.net/events"
-      }
-    ],
-    "pageType": "list",
-    "eventLinkSelector": null,
-    "extractor": "rvadance.js",
-    "allowedDomains": [
-      "rvadance.net"
-    ],
-    "defaultLocation": "RVA Dance Studio",
-    "defaultAddress": null,
-    "bestEffort": false,
-    "lastLearned": "2026-05-26T11:02:56"
+    "lastLearned": "2026-05-26T14:55:18"
   },
   {
     "id": "tadams",
@@ -123,7 +102,7 @@
     "defaultLocation": null,
     "defaultAddress": null,
     "bestEffort": true,
-    "lastLearned": "2026-05-26T11:14:56"
+    "lastLearned": "2026-05-26T15:33:03"
   },
   {
     "id": "arthurmurray",
@@ -144,7 +123,7 @@
     "defaultLocation": "Arthur Murray Richmond",
     "defaultAddress": "3983 Deep Rock Rd, Richmond, VA 23233",
     "bestEffort": false,
-    "lastLearned": "2026-05-26T11:28:14"
+    "lastLearned": "2026-05-26"
   },
   {
     "id": "rigbysjig",
@@ -166,5 +145,89 @@
     "defaultAddress": null,
     "bestEffort": false,
     "lastLearned": "2026-03-24"
+  },
+  {
+    "id": "parkrva-salsa",
+    "name": "The Park RVA \u2014 Salsa",
+    "startUrl": "https://www.thepark.com/event/salsa-dancing/",
+    "navigation": [
+      {
+        "action": "goto",
+        "url": "https://www.thepark.com/event/salsa-dancing/"
+      }
+    ],
+    "pageType": "list",
+    "eventLinkSelector": null,
+    "extractor": "parkrva-salsa.js",
+    "allowedDomains": [
+      "thepark.com"
+    ],
+    "defaultLocation": "The Park RVA",
+    "defaultAddress": "1407 Cummings Drive, Richmond, VA 23220",
+    "bestEffort": false,
+    "lastLearned": "2026-05-26"
+  },
+  {
+    "id": "parkrva-line",
+    "name": "The Park RVA \u2014 Line Dancing",
+    "startUrl": "https://www.thepark.com/line-dancing/",
+    "navigation": [
+      {
+        "action": "goto",
+        "url": "https://www.thepark.com/line-dancing/"
+      }
+    ],
+    "pageType": "detail",
+    "eventLinkSelector": null,
+    "extractor": "parkrva-line.js",
+    "allowedDomains": [
+      "thepark.com"
+    ],
+    "defaultLocation": "The Park RVA",
+    "defaultAddress": "1407 Cummings Drive, Richmond, VA 23220",
+    "bestEffort": false,
+    "lastLearned": "2026-05-26"
+  },
+  {
+    "id": "rvadance-fridays",
+    "name": "RVA Dance Studio \u2014 Fridays at ALOFT",
+    "startUrl": "https://www.rvadance.net/fridays",
+    "navigation": [
+      {
+        "action": "goto",
+        "url": "https://www.rvadance.net/fridays"
+      }
+    ],
+    "pageType": "list",
+    "eventLinkSelector": null,
+    "extractor": "rvadance-fridays.js",
+    "allowedDomains": [
+      "rvadance.net"
+    ],
+    "defaultLocation": "ALOFT Richmond",
+    "defaultAddress": "3939 Duckling Drive, Glen Allen, VA 23060",
+    "bestEffort": false,
+    "lastLearned": "2026-05-26T15:15:13"
+  },
+  {
+    "id": "rvadance-saturdays",
+    "name": "RVA Dance Studio \u2014 Saturdays at ALOFT",
+    "startUrl": "https://www.rvadance.net/saturdays",
+    "navigation": [
+      {
+        "action": "goto",
+        "url": "https://www.rvadance.net/saturdays"
+      }
+    ],
+    "pageType": "list",
+    "eventLinkSelector": null,
+    "extractor": "rvadance-saturdays.js",
+    "allowedDomains": [
+      "rvadance.net"
+    ],
+    "defaultLocation": "ALOFT Richmond",
+    "defaultAddress": "3939 Duckling Drive, Glen Allen, VA 23060",
+    "bestEffort": false,
+    "lastLearned": "2026-05-26T15:46:34"
   }
 ]

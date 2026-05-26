@@ -1,0 +1,25 @@
+[
+  {
+    "source": "parkrva-line",
+    "sourceUrl": "https://www.thepark.com/line-dancing/",
+    "title": "Line Dancing",
+    "startTime": "22:00",
+    "endTime": null,
+    "location": "The Park RVA",
+    "address": "1407 Cummings Drive, Richmond, VA 23220",
+    "cost": "Free",
+    "costValue": 0,
+    "url": "https://www.thepark.com/line-dancing/",
+    "description": "UPCOMING DATES",
+    "danceStyles": [
+      "line-dancing"
+    ],
+    "eventType": "social",
+    "level": "all-levels",
+    "status": "confirmed",
+    "registrationStatus": "unknown",
+    "recurring": true,
+    "recurringSchedule": "every-wednesday",
+    "date": "2026-06-10"
+  }
+]

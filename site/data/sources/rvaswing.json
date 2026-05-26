@@ -1,0 +1,98 @@
+[
+  {
+    "source": "rvaswing",
+    "sourceUrl": "https://rvaswing.blogspot.com/",
+    "title": "Balboa 2: Deep Cuts & B-Sides",
+    "date": "2026-05-28",
+    "startTime": "20:15",
+    "endTime": null,
+    "location": "RVA Swing",
+    "address": "6114 Lakeside Ave Suite C, Henrico, VA 23228",
+    "cost": "See website",
+    "costValue": null,
+    "url": "https://rvaswing.blogspot.com/p/balboa-2.html",
+    "description": "Balboa 2: Deep Cuts & B-Sides 4 week intermediate series Thursdays at 8:15pm starting May 28th completion of Bal-Swing Basics & Intro to Swing: Balboa required Class Info & Registration",
+    "danceStyles": [
+      "east-coast-swing",
+      "lindy-hop"
+    ],
+    "eventType": "class",
+    "level": "intermediate",
+    "status": "confirmed",
+    "registrationStatus": "available",
+    "recurring": false,
+    "recurringSchedule": null
+  },
+  {
+    "source": "rvaswing",
+    "sourceUrl": "https://rvaswing.blogspot.com/",
+    "title": "Lindy 3: Improver Topics",
+    "date": "2026-06-02",
+    "startTime": "19:00",
+    "endTime": null,
+    "location": "RVA Swing",
+    "address": "6114 Lakeside Ave Suite C, Henrico, VA 23228",
+    "cost": "See website",
+    "costValue": null,
+    "url": "https://rvaswing.blogspot.com/p/intermediate-classes_3.html",
+    "description": "Lindy 3: Improver Topics just added! 4 week Intermediate series Tuesdays at 7pm starting June 2nd completion of Lindy 2A, 2B and 2C required Class Info & Registration",
+    "danceStyles": [
+      "lindy-hop",
+      "east-coast-swing"
+    ],
+    "eventType": "class",
+    "level": "intermediate",
+    "status": "confirmed",
+    "registrationStatus": "available",
+    "recurring": false,
+    "recurringSchedule": null
+  },
+  {
+    "source": "rvaswing",
+    "sourceUrl": "https://rvaswing.blogspot.com/",
+    "title": "Lindy 2C: Putting It All Together",
+    "date": "2026-06-10",
+    "startTime": "20:00",
+    "endTime": "22:00",
+    "location": "RVA Swing",
+    "address": "6114 Lakeside Ave Suite C, Henrico, VA 23228",
+    "cost": "sliding scale $5/$8/$10",
+    "costValue": 5,
+    "url": "https://rvaswing.blogspot.com/p/lindy-2c.html",
+    "description": "Lindy 2C: Putting It All Together just added! 4 week continuing-level series Wednesdays at 8:15pm starting June 10th completion of Lindy 2A & 2B required Class Info & Registration RVA Swing Special EventsJumpin' at the Lakesideour monthly social danceSaturday May 30thbeginner lesson at 7pm sha",
+    "danceStyles": [
+      "lindy-hop",
+      "east-coast-swing"
+    ],
+    "eventType": "class",
+    "level": "all-levels",
+    "status": "confirmed",
+    "registrationStatus": "available",
+    "recurring": false,
+    "recurringSchedule": null
+  },
+  {
+    "source": "rvaswing",
+    "sourceUrl": "https://rvaswing.blogspot.com/",
+    "title": "Jumpin' at the Lakeside",
+    "date": "2026-05-30",
+    "startTime": "20:00",
+    "endTime": "22:00",
+    "location": "RVA Swing",
+    "address": "6114 Lakeside Ave Suite C, Henrico, VA 23228",
+    "cost": "sliding scale $5/$8/$10",
+    "costValue": 5,
+    "url": "https://rvaswing.blogspot.com/2025/09/upcoming-events.html",
+    "description": "Jumpin' at the Lakeside our monthly social dance Saturday May 30th beginner lesson at 7pm sharp DJ'd social dancing from 8pm - 10pm sliding scale $5/$8/$10 at the door Next dance socials: June 20th, July 18th Classes & Events from our renters renters set their own prices and policies and han",
+    "danceStyles": [
+      "lindy-hop",
+      "east-coast-swing"
+    ],
+    "eventType": "class",
+    "level": "all-levels",
+    "status": "confirmed",
+    "registrationStatus": "available",
+    "recurring": false,
+    "recurringSchedule": null
+  }
+]

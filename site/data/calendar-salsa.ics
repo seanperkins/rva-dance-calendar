@@ -8,7 +8,7 @@ X-WR-CALDESC:Social dance events in Richmond, VA
 X-WR-TIMEZONE:America/New_York
 BEGIN:VEVENT
 UID:2026-05-27-1930-westendballroom-wednesdaylatindanceclass-c41882@rvadance
-DTSTAMP:20260526T171753Z
+DTSTAMP:20260526T194929Z
 DTSTART:20260527T193000
 DTEND:20260527T213000
 SUMMARY:Wednesday Latin Dance Classes
@@ -21,7 +21,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-05-29-1930-westendballroom-fridayclasspractice-d90d7c@rvadance
-DTSTAMP:20260526T171753Z
+DTSTAMP:20260526T194929Z
 DTSTART:20260529T193000
 DTEND:20260529T213000
 SUMMARY:Friday Class & Practice
@@ -34,8 +34,38 @@ URL:https://www.westendballroom.org/fri-730pm-class-a-practice
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
+UID:2026-05-29-2030-rvadance-fridays-rvadancestudiollc-0c3d8c@rvadance
+DTSTAMP:20260526T194929Z
+DTSTART:20260529T203000
+DTEND:20260529T000000
+SUMMARY:RVA Dance Studio LLC
+LOCATION:ALOFT Richmond\, 3939 Duckling Drive\, Glen Allen\, VA 23060
+DESCRIPTION:• Fridays 8:30pm-12am\n• Playing Bachata\, Salsa\, Merengue and
+  Kizomba\n• Smooth dance floor\n• Ambient lighting set up\n• Intro Lesson 
+ 8:30-9pm Tickets:\nat the door\n$5 cash\n$5.99 credit/debit card © 2022 RV
+ A Dance Studio LLC by Salsa with Boris.\n\nSocial • Salsa\n\nCost: $5\n\nM
+ ore info: https://www.rvadance.net/fridays
+URL:https://www.rvadance.net/fridays
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-05-30-2030-rvadance-saturdays-rvadancestudiollc-0c3d8c@rvadance
+DTSTAMP:20260526T194929Z
+DTSTART:20260530T203000
+DTEND:20260530T000000
+SUMMARY:RVA Dance Studio LLC
+LOCATION:ALOFT Richmond\, 3939 Duckling Drive\, Glen Allen\, VA 23060
+DESCRIPTION:• Saturdays 8:30pm-12am\n• Playing Salsa\, Bachata\, Merengue a
+ nd Kizomba\n• Smooth dance floor\n• Ambient lighting set up\n• Intro Lesso
+ n 8:30-9pm Tickets:\nat the door\n$5 cash\n$5.99 credit/debit card 3939 Du
+ ckling Dr\, Glen Allen\, VA 23060\n\nSocial • Salsa\n\nCost: $5\n\nMore in
+ fo: https://www.rvadance.net/saturdays
+URL:https://www.rvadance.net/saturdays
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
 UID:2026-05-31-1930-westendballroom-sundaysocialdances-68bd54@rvadance
-DTSTAMP:20260526T171753Z
+DTSTAMP:20260526T194929Z
 DTSTART:20260531T193000
 DTEND:20260531T213000
 SUMMARY:Sunday Social Dances
@@ -48,7 +78,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-05-31-1930-westendballroom-sundaybeginnerballroomda-ba19aa@rvadance
-DTSTAMP:20260526T171753Z
+DTSTAMP:20260526T194929Z
 DTSTART:20260531T193000
 DTEND:20260531T213000
 SUMMARY:Sunday Beginner Ballroom Dance Class
@@ -61,8 +91,22 @@ URL:https://www.westendballroom.org/sun-730-serious-students
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
+UID:2026-06-03-1900-parkrva-salsa-salsadancing-7f97d7@rvadance
+DTSTAMP:20260526T194929Z
+DTSTART:20260603T190000
+DTEND:20260603T220000
+SUMMARY:Salsa Dancing
+LOCATION:The Park RVA\, 1407 Cummings Drive\, Richmond\, VA 23220
+DESCRIPTION:Salsa dancing social with DJ Inferno every other Wednesday 7–10
+ PM at The Park RVA Beer Garden.\n\nSocial • Salsa\n\nCost: See Eventbrite\
+ n\nMore info: https://www.eventbrite.com/e/salsa-dancing-at-the-park-rva-t
+ ickets-1989300894526?aff=oddtdtcreator
+URL:https://www.eventbrite.com/e/salsa-dancing-at-the-park-rva-tickets-1989300894526?aff=oddtdtcreator
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
 UID:2026-06-03-1930-westendballroom-wednesdaylatindanceclass-c41882@rvadance
-DTSTAMP:20260526T171753Z
+DTSTAMP:20260526T194929Z
 DTSTART:20260603T193000
 DTEND:20260603T213000
 SUMMARY:Wednesday Latin Dance Classes
@@ -75,7 +119,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-06-05-1930-westendballroom-fridayclasspractice-d90d7c@rvadance
-DTSTAMP:20260526T171753Z
+DTSTAMP:20260526T194929Z
 DTSTART:20260605T193000
 DTEND:20260605T213000
 SUMMARY:Friday Class & Practice
@@ -88,8 +132,38 @@ URL:https://www.westendballroom.org/fri-730pm-class-a-practice
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
+UID:2026-06-05-2030-rvadance-fridays-rvadancestudiollc-0c3d8c@rvadance
+DTSTAMP:20260526T194929Z
+DTSTART:20260605T203000
+DTEND:20260605T000000
+SUMMARY:RVA Dance Studio LLC
+LOCATION:ALOFT Richmond\, 3939 Duckling Drive\, Glen Allen\, VA 23060
+DESCRIPTION:• Fridays 8:30pm-12am\n• Playing Bachata\, Salsa\, Merengue and
+  Kizomba\n• Smooth dance floor\n• Ambient lighting set up\n• Intro Lesson 
+ 8:30-9pm Tickets:\nat the door\n$5 cash\n$5.99 credit/debit card © 2022 RV
+ A Dance Studio LLC by Salsa with Boris.\n\nSocial • Salsa\n\nCost: $5\n\nM
+ ore info: https://www.rvadance.net/fridays
+URL:https://www.rvadance.net/fridays
+STATUS:TENTATIVE
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-06-06-2030-rvadance-saturdays-rvadancestudiollc-0c3d8c@rvadance
+DTSTAMP:20260526T194929Z
+DTSTART:20260606T203000
+DTEND:20260606T000000
+SUMMARY:RVA Dance Studio LLC
+LOCATION:ALOFT Richmond\, 3939 Duckling Drive\, Glen Allen\, VA 23060
+DESCRIPTION:• Saturdays 8:30pm-12am\n• Playing Salsa\, Bachata\, Merengue a
+ nd Kizomba\n• Smooth dance floor\n• Ambient lighting set up\n• Intro Lesso
+ n 8:30-9pm Tickets:\nat the door\n$5 cash\n$5.99 credit/debit card 3939 Du
+ ckling Dr\, Glen Allen\, VA 23060\n\nSocial • Salsa\n\nCost: $5\n\nMore in
+ fo: https://www.rvadance.net/saturdays
+URL:https://www.rvadance.net/saturdays
+STATUS:TENTATIVE
+END:VEVENT
+BEGIN:VEVENT
 UID:2026-06-07-1930-westendballroom-sundaysocialdances-68bd54@rvadance
-DTSTAMP:20260526T171753Z
+DTSTAMP:20260526T194929Z
 DTSTART:20260607T193000
 DTEND:20260607T213000
 SUMMARY:Sunday Social Dances
@@ -102,7 +176,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-06-07-1930-westendballroom-sundaybeginnerballroomda-ba19aa@rvadance
-DTSTAMP:20260526T171753Z
+DTSTAMP:20260526T194929Z
 DTSTART:20260607T193000
 DTEND:20260607T213000
 SUMMARY:Sunday Beginner Ballroom Dance Class
@@ -116,7 +190,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-06-10-1930-westendballroom-wednesdaylatindanceclass-c41882@rvadance
-DTSTAMP:20260526T171753Z
+DTSTAMP:20260526T194929Z
 DTSTART:20260610T193000
 DTEND:20260610T213000
 SUMMARY:Wednesday Latin Dance Classes
@@ -129,7 +203,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-06-12-1930-westendballroom-fridayclasspractice-d90d7c@rvadance
-DTSTAMP:20260526T171753Z
+DTSTAMP:20260526T194929Z
 DTSTART:20260612T193000
 DTEND:20260612T213000
 SUMMARY:Friday Class & Practice
@@ -142,8 +216,38 @@ URL:https://www.westendballroom.org/fri-730pm-class-a-practice
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
+UID:2026-06-12-2030-rvadance-fridays-rvadancestudiollc-0c3d8c@rvadance
+DTSTAMP:20260526T194929Z
+DTSTART:20260612T203000
+DTEND:20260612T000000
+SUMMARY:RVA Dance Studio LLC
+LOCATION:ALOFT Richmond\, 3939 Duckling Drive\, Glen Allen\, VA 23060
+DESCRIPTION:• Fridays 8:30pm-12am\n• Playing Bachata\, Salsa\, Merengue and
+  Kizomba\n• Smooth dance floor\n• Ambient lighting set up\n• Intro Lesson 
+ 8:30-9pm Tickets:\nat the door\n$5 cash\n$5.99 credit/debit card © 2022 RV
+ A Dance Studio LLC by Salsa with Boris.\n\nSocial • Salsa\n\nCost: $5\n\nM
+ ore info: https://www.rvadance.net/fridays
+URL:https://www.rvadance.net/fridays
+STATUS:TENTATIVE
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-06-13-2030-rvadance-saturdays-rvadancestudiollc-0c3d8c@rvadance
+DTSTAMP:20260526T194929Z
+DTSTART:20260613T203000
+DTEND:20260613T000000
+SUMMARY:RVA Dance Studio LLC
+LOCATION:ALOFT Richmond\, 3939 Duckling Drive\, Glen Allen\, VA 23060
+DESCRIPTION:• Saturdays 8:30pm-12am\n• Playing Salsa\, Bachata\, Merengue a
+ nd Kizomba\n• Smooth dance floor\n• Ambient lighting set up\n• Intro Lesso
+ n 8:30-9pm Tickets:\nat the door\n$5 cash\n$5.99 credit/debit card 3939 Du
+ ckling Dr\, Glen Allen\, VA 23060\n\nSocial • Salsa\n\nCost: $5\n\nMore in
+ fo: https://www.rvadance.net/saturdays
+URL:https://www.rvadance.net/saturdays
+STATUS:TENTATIVE
+END:VEVENT
+BEGIN:VEVENT
 UID:2026-06-14-1930-westendballroom-sundaysocialdances-68bd54@rvadance
-DTSTAMP:20260526T171753Z
+DTSTAMP:20260526T194929Z
 DTSTART:20260614T193000
 DTEND:20260614T213000
 SUMMARY:Sunday Social Dances
@@ -156,7 +260,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-06-14-1930-westendballroom-sundaybeginnerballroomda-ba19aa@rvadance
-DTSTAMP:20260526T171753Z
+DTSTAMP:20260526T194929Z
 DTSTART:20260614T193000
 DTEND:20260614T213000
 SUMMARY:Sunday Beginner Ballroom Dance Class
@@ -169,8 +273,22 @@ URL:https://www.westendballroom.org/sun-730-serious-students
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
+UID:2026-06-17-1900-parkrva-salsa-salsadancing-7f97d7@rvadance
+DTSTAMP:20260526T194929Z
+DTSTART:20260617T190000
+DTEND:20260617T220000
+SUMMARY:Salsa Dancing
+LOCATION:The Park RVA\, 1407 Cummings Drive\, Richmond\, VA 23220
+DESCRIPTION:Salsa dancing social with DJ Inferno every other Wednesday 7–10
+ PM at The Park RVA Beer Garden.\n\nSocial • Salsa\n\nCost: See Eventbrite\
+ n\nMore info: https://www.eventbrite.com/e/salsa-dancing-at-the-park-rva-t
+ ickets-1989300894526?aff=oddtdtcreator
+URL:https://www.eventbrite.com/e/salsa-dancing-at-the-park-rva-tickets-1989300894526?aff=oddtdtcreator
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
 UID:2026-06-17-1930-westendballroom-wednesdaylatindanceclass-c41882@rvadance
-DTSTAMP:20260526T171753Z
+DTSTAMP:20260526T194929Z
 DTSTART:20260617T193000
 DTEND:20260617T213000
 SUMMARY:Wednesday Latin Dance Classes
@@ -183,7 +301,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-06-19-1930-westendballroom-fridayclasspractice-d90d7c@rvadance
-DTSTAMP:20260526T171753Z
+DTSTAMP:20260526T194929Z
 DTSTART:20260619T193000
 DTEND:20260619T213000
 SUMMARY:Friday Class & Practice
@@ -196,8 +314,38 @@ URL:https://www.westendballroom.org/fri-730pm-class-a-practice
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
+UID:2026-06-19-2030-rvadance-fridays-rvadancestudiollc-0c3d8c@rvadance
+DTSTAMP:20260526T194929Z
+DTSTART:20260619T203000
+DTEND:20260619T000000
+SUMMARY:RVA Dance Studio LLC
+LOCATION:ALOFT Richmond\, 3939 Duckling Drive\, Glen Allen\, VA 23060
+DESCRIPTION:• Fridays 8:30pm-12am\n• Playing Bachata\, Salsa\, Merengue and
+  Kizomba\n• Smooth dance floor\n• Ambient lighting set up\n• Intro Lesson 
+ 8:30-9pm Tickets:\nat the door\n$5 cash\n$5.99 credit/debit card © 2022 RV
+ A Dance Studio LLC by Salsa with Boris.\n\nSocial • Salsa\n\nCost: $5\n\nM
+ ore info: https://www.rvadance.net/fridays
+URL:https://www.rvadance.net/fridays
+STATUS:TENTATIVE
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-06-20-2030-rvadance-saturdays-rvadancestudiollc-0c3d8c@rvadance
+DTSTAMP:20260526T194929Z
+DTSTART:20260620T203000
+DTEND:20260620T000000
+SUMMARY:RVA Dance Studio LLC
+LOCATION:ALOFT Richmond\, 3939 Duckling Drive\, Glen Allen\, VA 23060
+DESCRIPTION:• Saturdays 8:30pm-12am\n• Playing Salsa\, Bachata\, Merengue a
+ nd Kizomba\n• Smooth dance floor\n• Ambient lighting set up\n• Intro Lesso
+ n 8:30-9pm Tickets:\nat the door\n$5 cash\n$5.99 credit/debit card 3939 Du
+ ckling Dr\, Glen Allen\, VA 23060\n\nSocial • Salsa\n\nCost: $5\n\nMore in
+ fo: https://www.rvadance.net/saturdays
+URL:https://www.rvadance.net/saturdays
+STATUS:TENTATIVE
+END:VEVENT
+BEGIN:VEVENT
 UID:2026-06-21-1930-westendballroom-sundaysocialdances-68bd54@rvadance
-DTSTAMP:20260526T171753Z
+DTSTAMP:20260526T194929Z
 DTSTART:20260621T193000
 DTEND:20260621T213000
 SUMMARY:Sunday Social Dances
@@ -210,7 +358,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-06-21-1930-westendballroom-sundaybeginnerballroomda-ba19aa@rvadance
-DTSTAMP:20260526T171753Z
+DTSTAMP:20260526T194929Z
 DTSTART:20260621T193000
 DTEND:20260621T213000
 SUMMARY:Sunday Beginner Ballroom Dance Class

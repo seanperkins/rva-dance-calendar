@@ -33,7 +33,7 @@ function parseDate(str) {
 
 function getEventTitle(div) {
   if (div.querySelector(':scope > div')) return null;
-  const text = div.textContent.replace(/ /g, ' ').trim().replace(/\s+/g, ' ');
+  const text = div.textContent.replace(/\u00a0/g, ' ').trim().replace(/\s+/g, ' ');
   if (!text || text.length < 3 || text.length > 100) return null;
 
   let isTitleSize = false;
@@ -60,14 +60,19 @@ function getEventTitle(div) {
   return text.replace(/\s*just added!?\s*/gi, '').trim();
 }
 
-// Extract location/address from sidebar, fall back to known studio address
 let pageLocation = 'RVA Swing';
 let pageAddress = '6114 Lakeside Ave Suite C, Henrico, VA 23228';
 const contactWidget = document.querySelector('#Text3 .widget-content');
 if (contactWidget) {
-  const lines = contactWidget.innerHTML.replace(/<br\s*\/?>/gi, '\n').replace(/<[^>]+>/g, '').split('\n').map(l => l.replace(/ /g, ' ').trim()).filter(Boolean);
+  const lines = contactWidget.innerHTML
+    .replace(/<br\s*\/?>/gi, '\n')
+    .replace(/<\/div>/gi, '\n')
+    .replace(/<[^>]+>/g, '')
+    .split('\n')
+    .map(l => l.replace(/\u00a0/g, ' ').trim())
+    .filter(Boolean);
   for (let i = 0; i < lines.length; i++) {
-    if (/\d+\s+\w/.test(lines[i]) && /VA|Virginia/i.test(lines[i])) {
+    if (/\d{5}/.test(lines[i]) && /\d+\s+\w/.test(lines[i]) && /VA|Virginia/i.test(lines[i])) {
       pageAddress = lines[i];
       if (i > 0 && lines[i-1].length > 2 && lines[i-1].length < 60) pageLocation = lines[i-1];
       break;
@@ -81,8 +86,8 @@ const address = defaults.defaultAddress || pageAddress;
 const postBody = document.querySelector('.post-body');
 if (!postBody) return events;
 
-const postTitleEl = document.querySelector('h3.post-title a, h3.post-title');
-const postUrl = postTitleEl?.href || defaults.sourceUrl;
+const postTitleEl = document.querySelector('h3.post-title a');
+const postUrl = postTitleEl ? postTitleEl.href : defaults.sourceUrl;
 
 const allDivs = Array.from(postBody.querySelectorAll('div'));
 const sections = [];
@@ -101,7 +106,7 @@ if (cur) sections.push(cur);
 
 for (const section of sections) {
   try {
-    const sectionText = section.divs.map(d => d.textContent).join('\n').replace(/ /g, ' ');
+    const sectionText = section.divs.map(d => d.textContent).join('\n').replace(/\u00a0/g, ' ');
 
     let date = null;
     const startM = sectionText.match(/starting\s+(?:(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)\s+)?(January|February|March|April|May|June|July|August|September|October|November|December)\s+\d{1,2}(?:st|nd|rd|th)?/i);
@@ -112,7 +117,7 @@ for (const section of sections) {
     }
     if (!date) continue;
 
-    const timePat = /(\d{1,2}(?::\d{2})?\s*(?:am|pm))\s*[-–to]+\s*(\d{1,2}(?::\d{2})?\s*(?:am|pm))/i;
+    const timePat = /(\d{1,2}(?::\d{2})?\s*(?:am|pm))\s*[-\u2013to]+\s*(\d{1,2}(?::\d{2})?\s*(?:am|pm))/i;
     const timeMatch = sectionText.match(timePat);
     let startTime = timeMatch ? parseTime(timeMatch[1]) : null;
     const endTime = timeMatch ? parseTime(timeMatch[2]) : null;
@@ -123,11 +128,11 @@ for (const section of sections) {
 
     let cost = 'See website';
     let costValue = null;
-    const costNums = [...sectionText.matchAll(/\$(\d+(?:\.\d{2})?)/g)].map(m => parseFloat(m[1]));
+    const costNums = Array.from(sectionText.matchAll(/\$(\d+(?:\.\d{2})?)/g)).map(function(m) { return parseFloat(m[1]); });
     if (costNums.length > 0) {
-      costValue = Math.min(...costNums);
-      const unique = [...new Set(costNums)].sort((a, b) => a - b);
-      cost = unique.length > 1 ? `sliding scale $${unique.join('/$')}` : `$${unique[0]}`;
+      costValue = Math.min.apply(null, costNums);
+      const unique = Array.from(new Set(costNums)).sort(function(a, b) { return a - b; });
+      cost = unique.length > 1 ? 'sliding scale $' + unique.join('/$') : '$' + unique[0];
     } else if (/\bfree\b/i.test(sectionText)) {
       cost = 'Free'; costValue = 0;
     }
@@ -138,7 +143,6 @@ for (const section of sections) {
 
     const fullText = section.title + ' ' + sectionText;
     const danceStyles = [];
-    // balboa is not a valid enum value; use east-coast-swing as the closest valid style
     if (/balboa/i.test(fullText)) danceStyles.push('east-coast-swing');
     if (/lindy/i.test(fullText)) danceStyles.push('lindy-hop');
     if (!danceStyles.includes('lindy-hop') && /swing/i.test(fullText)) danceStyles.push('lindy-hop');
@@ -150,43 +154,43 @@ for (const section of sections) {
     else if (/\b(?:intermediate|improver)\b/i.test(section.title + ' ' + sectionText.slice(0, 150))) level = 'intermediate';
     else if (/\badvanced\b/i.test(section.title)) level = 'advanced';
 
-    // Only use links from the allowed domain to avoid picking up external renter links
-    let eventUrl = postUrl;
-    for (const d of section.divs) {
-      const link = d.querySelector('a[href]');
+    let eventUrl = postUrl || defaults.sourceUrl;
+    for (let di = 0; di < section.divs.length; di++) {
+      const link = section.divs[di].querySelector('a[href]');
       if (link && link.href && /rvaswing\.blogspot\.com/i.test(link.href)) {
         eventUrl = link.href;
         break;
       }
     }
+    if (!eventUrl) eventUrl = defaults.sourceUrl;
 
     const recurring = /every\s+(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday)|\bweekly\b/i.test(sectionText);
     let recurringSchedule = null;
     if (recurring) {
       const dayM = sectionText.match(/every\s+(monday|tuesday|wednesday|thursday|friday|saturday|sunday)/i);
-      if (dayM) recurringSchedule = `every-${dayM[1].toLowerCase()}`;
+      if (dayM) recurringSchedule = 'every-' + dayM[1].toLowerCase();
     }
 
     events.push({
       source: defaults.source,
       sourceUrl: defaults.sourceUrl,
       title: section.title,
-      date,
-      startTime,
-      endTime,
-      location,
-      address,
-      cost,
-      costValue,
+      date: date,
+      startTime: startTime,
+      endTime: endTime,
+      location: location,
+      address: address,
+      cost: cost,
+      costValue: costValue,
       url: eventUrl,
       description: sectionText.slice(0, 300).trim().replace(/\s+/g, ' '),
-      danceStyles,
-      eventType,
-      level,
+      danceStyles: danceStyles,
+      eventType: eventType,
+      level: level,
       status: 'confirmed',
       registrationStatus: 'available',
-      recurring,
-      recurringSchedule
+      recurring: recurring,
+      recurringSchedule: recurringSchedule
     });
   } catch(e) {
     // skip malformed section

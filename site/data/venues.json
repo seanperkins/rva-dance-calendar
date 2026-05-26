@@ -28,5 +28,23 @@
     "address": "2300 John Rolfe Parkway, Henrico, VA, 23233",
     "lat": 37.6250704,
     "lng": -77.6182722
+  },
+  "1407 Cummings Drive, Richmond, VA 23220": {
+    "location": "The Park RVA",
+    "address": "1407 Cummings Drive, Richmond, VA 23220",
+    "lat": 37.568191,
+    "lng": -77.4548488
+  },
+  "6114 Lakeside Ave Suite C, Henrico, VA 23228": {
+    "location": "RVA Swing",
+    "address": "6114 Lakeside Ave Suite C, Henrico, VA 23228",
+    "lat": 37.61503,
+    "lng": -77.4706052
+  },
+  "3939 Duckling Drive, Glen Allen, VA 23060": {
+    "location": "ALOFT Richmond",
+    "address": "3939 Duckling Drive, Glen Allen, VA 23060",
+    "lat": 37.6470894,
+    "lng": -77.6013298
   }
 }

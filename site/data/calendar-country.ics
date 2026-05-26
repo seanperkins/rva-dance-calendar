@@ -6,4 +6,52 @@ METHOD:PUBLISH
 X-WR-CALNAME:RVA Dance — Country (Two-Step + Line + Carolina Shag)
 X-WR-CALDESC:Social dance events in Richmond, VA
 X-WR-TIMEZONE:America/New_York
+BEGIN:VEVENT
+UID:2026-05-27-2200-parkrva-line-linedancing-a4bb29@rvadance
+DTSTAMP:20260526T194929Z
+DTSTART:20260527T220000
+DTEND:20260527T000000
+SUMMARY:Line Dancing
+LOCATION:The Park RVA\, 1407 Cummings Drive\, Richmond\, VA 23220
+DESCRIPTION:UPCOMING DATES\n\nSocial • Line Dancing\n\nCost: Free\n\nMore i
+ nfo: https://www.thepark.com/line-dancing/
+URL:https://www.thepark.com/line-dancing/
+STATUS:TENTATIVE
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-06-03-2200-parkrva-line-linedancing-a4bb29@rvadance
+DTSTAMP:20260526T194929Z
+DTSTART:20260603T220000
+DTEND:20260603T000000
+SUMMARY:Line Dancing
+LOCATION:The Park RVA\, 1407 Cummings Drive\, Richmond\, VA 23220
+DESCRIPTION:UPCOMING DATES\n\nSocial • Line Dancing\n\nCost: Free\n\nMore i
+ nfo: https://www.thepark.com/line-dancing/
+URL:https://www.thepark.com/line-dancing/
+STATUS:TENTATIVE
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-06-10-2200-parkrva-line-linedancing-a4bb29@rvadance
+DTSTAMP:20260526T194929Z
+DTSTART:20260610T220000
+DTEND:20260610T000000
+SUMMARY:Line Dancing
+LOCATION:The Park RVA\, 1407 Cummings Drive\, Richmond\, VA 23220
+DESCRIPTION:UPCOMING DATES\n\nSocial • Line Dancing\n\nCost: Free\n\nMore i
+ nfo: https://www.thepark.com/line-dancing/
+URL:https://www.thepark.com/line-dancing/
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-06-17-2200-parkrva-line-linedancing-a4bb29@rvadance
+DTSTAMP:20260526T194929Z
+DTSTART:20260617T220000
+DTEND:20260617T000000
+SUMMARY:Line Dancing
+LOCATION:The Park RVA\, 1407 Cummings Drive\, Richmond\, VA 23220
+DESCRIPTION:UPCOMING DATES\n\nSocial • Line Dancing\n\nCost: Free\n\nMore i
+ nfo: https://www.thepark.com/line-dancing/
+URL:https://www.thepark.com/line-dancing/
+STATUS:TENTATIVE
+END:VEVENT
 END:VCALENDAR

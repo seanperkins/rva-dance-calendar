@@ -1,0 +1,25 @@
+[
+  {
+    "source": "rvadance-fridays",
+    "sourceUrl": "https://www.rvadance.net/fridays",
+    "title": "RVA Dance Studio LLC",
+    "date": "2026-05-29",
+    "startTime": "20:30",
+    "endTime": "00:00",
+    "location": "ALOFT Richmond",
+    "address": "3939 Duckling Drive, Glen Allen, VA 23060",
+    "cost": "$5",
+    "costValue": 5,
+    "url": "https://www.rvadance.net/fridays",
+    "description": "\u2022 Fridays 8:30pm-12am\n\u2022 Playing Bachata, Salsa, Merengue and Kizomba\n\u2022 Smooth dance floor\n\u2022 Ambient lighting set up\n\u2022 Intro Lesson 8:30-9pm Tickets:\nat the door\n$5 cash\n$5.99 credit/debit card \u00a9 2022 RVA Dance Studio LLC by Salsa with Boris.",
+    "danceStyles": [
+      "salsa"
+    ],
+    "eventType": "social",
+    "level": "all-levels",
+    "status": "confirmed",
+    "registrationStatus": "unknown",
+    "recurring": true,
+    "recurringSchedule": "every-friday"
+  }
+]

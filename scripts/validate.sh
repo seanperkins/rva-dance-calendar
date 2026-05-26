@@ -80,14 +80,20 @@ declare -A DOMAIN_ALLOWLIST
 DOMAIN_ALLOWLIST[dancespace]="sites.google.com"
 DOMAIN_ALLOWLIST[rvaswing]="rvaswing.blogspot.com"
 DOMAIN_ALLOWLIST[rvadance]="rvadance.net"
+DOMAIN_ALLOWLIST[rvadance-fridays]="rvadance.net"
+DOMAIN_ALLOWLIST[rvadance-saturdays]="rvadance.net"
 DOMAIN_ALLOWLIST[tadams]="tadamsva.org"
 DOMAIN_ALLOWLIST[westendballroom]="westendballroom.org"
 DOMAIN_ALLOWLIST[eventbrite]="eventbrite.com"
 DOMAIN_ALLOWLIST[arthurmurray]="arthurmurrayrichmond.com"
 DOMAIN_ALLOWLIST[rigbysjig]="rigbysjig.com"
+DOMAIN_ALLOWLIST[parkrva-salsa]="thepark.com"
+DOMAIN_ALLOWLIST[parkrva-line]="thepark.com"
 
-# Known venue names (for address validation fallback)
-KNOWN_VENUES="The Dance Space|RVA Dance Studio|Lewis Ginter Recreation Center|Ginter Hall|Arthur Murray Richmond|West End Ballroom|Rigby's Jig"
+# Known venue names (for address validation fallback). When neither a
+# Richmond-area ZIP (230xx-233xx) nor one of these names appears in the
+# address, the event is rejected.
+KNOWN_VENUES="The Dance Space|RVA Dance Studio|Lewis Ginter Recreation Center|Ginter Hall|Arthur Murray Richmond|West End Ballroom|Rigby's Jig|The Park|ALOFT Richmond|ALOFT"
 
 # Helper: check if a value is in a space-separated list
 in_list() {

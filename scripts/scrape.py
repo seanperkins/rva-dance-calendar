@@ -138,12 +138,27 @@ def load_sources():
 
 # ─── Navigation ──────────────────────────────────────────────────────────────
 
+def goto_with_fallback(page, url, timeout=None):
+    """page.goto with a networkidle → domcontentloaded fallback.
+
+    Some pages keep long-polling connections open so networkidle never
+    settles within our timeout. domcontentloaded is good enough for an
+    extractor that reads the rendered DOM, so we degrade rather than fail.
+    """
+    t = timeout or NAV_TIMEOUT
+    try:
+        page.goto(url, wait_until="networkidle", timeout=t)
+    except PlaywrightTimeout:
+        log(f"  networkidle timed out for {url}, retrying with domcontentloaded")
+        page.goto(url, wait_until="domcontentloaded", timeout=t)
+
+
 def execute_navigation(page, steps):
     """Execute a sequence of navigation steps on the page."""
     for step in steps:
         action = step["action"]
         if action == "goto":
-            page.goto(step["url"], wait_until="networkidle", timeout=NAV_TIMEOUT)
+            goto_with_fallback(page, step["url"])
         elif action == "click":
             page.click(step["selector"], timeout=NAV_TIMEOUT)
         elif action == "scroll":
@@ -185,7 +200,7 @@ def scrape_detail(page, source, extractor_body, defaults):
 
     for link in links:
         try:
-            page.goto(link, wait_until="networkidle", timeout=NAV_TIMEOUT)
+            goto_with_fallback(page, link)
             detail_defaults = {**defaults, "sourceUrl": link}
             events = run_extractor(page, extractor_body, detail_defaults)
             if isinstance(events, list):
@@ -485,8 +500,18 @@ def scrape_source(browser, source):
 
 
 def self_heal_or_fail(browser, source, current_js, page_html, error_output):
-    """Attempt repair if page HTML is available, otherwise fail."""
+    """Attempt repair if page HTML is available, otherwise fail.
+
+    Skip the repair loop for best-effort sources when the failure is
+    just "0 events" — those sources frequently legitimately have no
+    matching events (e.g. Eventbrite filtered to Richmond metro), and
+    we don't want to burn 10+ minutes of Sonnet calls each run trying
+    to "fix" a working extractor.
+    """
     if not page_html:
+        return False
+    if source.get("bestEffort") and "0 events" in (error_output or ""):
+        log(f"  Skipping repair for best-effort source with 0 events")
         return False
     return repair_extractor(browser, source, page_html, current_js, error_output)
 

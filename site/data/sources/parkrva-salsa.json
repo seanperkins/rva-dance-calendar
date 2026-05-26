@@ -1,0 +1,71 @@
+[
+  {
+    "source": "parkrva-salsa",
+    "sourceUrl": "https://www.thepark.com/event/salsa-dancing/",
+    "title": "Salsa Dancing",
+    "date": "2026-05-20",
+    "startTime": "19:00",
+    "endTime": "22:00",
+    "location": "The Park RVA",
+    "address": "1407 Cummings Drive, Richmond, VA 23220",
+    "cost": "See Eventbrite",
+    "costValue": null,
+    "url": "https://www.eventbrite.com/e/salsa-dancing-at-the-park-rva-tickets-1989300894526?aff=oddtdtcreator",
+    "description": "Salsa dancing social with DJ Inferno every other Wednesday 7\u201310PM at The Park RVA Beer Garden.",
+    "danceStyles": [
+      "salsa"
+    ],
+    "eventType": "social",
+    "level": "all-levels",
+    "status": "confirmed",
+    "registrationStatus": "available",
+    "recurring": true,
+    "recurringSchedule": "every-other-wednesday"
+  },
+  {
+    "source": "parkrva-salsa",
+    "sourceUrl": "https://www.thepark.com/event/salsa-dancing/",
+    "title": "Salsa Dancing",
+    "date": "2026-06-03",
+    "startTime": "19:00",
+    "endTime": "22:00",
+    "location": "The Park RVA",
+    "address": "1407 Cummings Drive, Richmond, VA 23220",
+    "cost": "See Eventbrite",
+    "costValue": null,
+    "url": "https://www.eventbrite.com/e/salsa-dancing-at-the-park-rva-tickets-1989300894526?aff=oddtdtcreator",
+    "description": "Salsa dancing social with DJ Inferno every other Wednesday 7\u201310PM at The Park RVA Beer Garden.",
+    "danceStyles": [
+      "salsa"
+    ],
+    "eventType": "social",
+    "level": "all-levels",
+    "status": "confirmed",
+    "registrationStatus": "available",
+    "recurring": true,
+    "recurringSchedule": "every-other-wednesday"
+  },
+  {
+    "source": "parkrva-salsa",
+    "sourceUrl": "https://www.thepark.com/event/salsa-dancing/",
+    "title": "Salsa Dancing",
+    "date": "2026-06-17",
+    "startTime": "19:00",
+    "endTime": "22:00",
+    "location": "The Park RVA",
+    "address": "1407 Cummings Drive, Richmond, VA 23220",
+    "cost": "See Eventbrite",
+    "costValue": null,
+    "url": "https://www.eventbrite.com/e/salsa-dancing-at-the-park-rva-tickets-1989300894526?aff=oddtdtcreator",
+    "description": "Salsa dancing social with DJ Inferno every other Wednesday 7\u201310PM at The Park RVA Beer Garden.",
+    "danceStyles": [
+      "salsa"
+    ],
+    "eventType": "social",
+    "level": "all-levels",
+    "status": "confirmed",
+    "registrationStatus": "available",
+    "recurring": true,
+    "recurringSchedule": "every-other-wednesday"
+  }
+]

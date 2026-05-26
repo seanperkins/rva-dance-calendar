@@ -6,7 +6,7 @@
   <description>Social dance events in Richmond, VA — salsa, bachata, swing, ballroom, contra, and more. Items are sorted by event date.</description>
   <atom:link href="https://seanperkins.github.io/rva-dance-calendar/data/feed.rss" rel="self" type="application/rss+xml" />
   <language>en-us</language>
-  <lastBuildDate>Tue, 26 May 2026 16:48:52 +0000</lastBuildDate>
+  <lastBuildDate>Tue, 26 May 2026 19:49:24 +0000</lastBuildDate>
   <generator>scripts/generate_rss.py</generator>
   <item>
     <title>Wednesday Latin Dance Classes</title>
@@ -29,6 +29,15 @@
     <category>class</category>
   </item>
   <item>
+    <title>Line Dancing</title>
+    <link>https://www.thepark.com/line-dancing/</link>
+    <guid isPermaLink="false">2026-05-27-2200-parkrva-line-linedancing-a4bb29@rvadance</guid>
+    <pubDate>Wed, 27 May 2026 22:00:00 +0000</pubDate>
+    <description><![CDATA[<p><em>[Projected from recurring schedule — confirm with venue.]</em></p><p><strong>When:</strong> Wednesday, May 27, 2026 · 10pm</p><p><strong>Where:</strong> The Park RVA, 1407 Cummings Drive, Richmond, VA 23220</p><p><strong>What:</strong> Social • Line Dancing</p><p><strong>Cost:</strong> Free</p><p>UPCOMING DATES</p>]]></description>
+    <category>line-dancing</category>
+    <category>social</category>
+  </item>
+  <item>
     <title>$5 Dance Party</title>
     <link>https://rigbysjig.com/pages/calendar.php</link>
     <guid isPermaLink="false">2026-05-28-1930-rigbysjig-5danceparty-4ae00a@rvadance</guid>
@@ -36,6 +45,16 @@
     <description><![CDATA[<p><strong>When:</strong> Thursday, May 28, 2026 · 7:30pm – 9pm</p><p><strong>Where:</strong> Rigby&#x27;s Jig Dance Studio, 2880 Mountain Road, Glen Allen, Virginia 23060</p><p><strong>What:</strong> Social • Other</p><p><strong>Cost:</strong> $5</p><p>$5 Dance Party every Thursday 7:30 to 9pm at Rigby&#x27;s Jig Dance Studio</p>]]></description>
     <category>other</category>
     <category>social</category>
+  </item>
+  <item>
+    <title>Balboa 2: Deep Cuts &amp; B-Sides</title>
+    <link>https://rvaswing.blogspot.com/p/balboa-2.html</link>
+    <guid isPermaLink="false">2026-05-28-2015-rvaswing-balboa2deepcutsbsides-4e3167@rvadance</guid>
+    <pubDate>Thu, 28 May 2026 20:15:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Thursday, May 28, 2026 · 8:15pm</p><p><strong>Where:</strong> RVA Swing, 6114 Lakeside Ave Suite C, Henrico, VA 23228</p><p><strong>What:</strong> Class • East Coast Swing, Lindy Hop • Intermediate</p><p><strong>Cost:</strong> See website</p><p>Balboa 2: Deep Cuts &amp; B-Sides 4 week intermediate series Thursdays at 8:15pm starting May 28th completion of Bal-Swing Basics &amp; Intro to Swing: Balboa required Class Info &amp; Registration</p>]]></description>
+    <category>east-coast-swing</category>
+    <category>lindy-hop</category>
+    <category>class</category>
   </item>
   <item>
     <title>Friday Class &amp; Practice</title>
@@ -47,6 +66,48 @@
     <category>salsa</category>
     <category>east-coast-swing</category>
     <category>class</category>
+  </item>
+  <item>
+    <title>RVA Dance Studio LLC</title>
+    <link>https://www.rvadance.net/fridays</link>
+    <guid isPermaLink="false">2026-05-29-2030-rvadance-fridays-rvadancestudiollc-0c3d8c@rvadance</guid>
+    <pubDate>Fri, 29 May 2026 20:30:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Friday, May 29, 2026 · 8:30pm – 12am</p><p><strong>Where:</strong> ALOFT Richmond, 3939 Duckling Drive, Glen Allen, VA 23060</p><p><strong>What:</strong> Social • Salsa</p><p><strong>Cost:</strong> $5</p><p>• Fridays 8:30pm-12am
+• Playing Bachata, Salsa, Merengue and Kizomba
+• Smooth dance floor
+• Ambient lighting set up
+• Intro Lesson 8:30-9pm Tickets:
+at the door
+$5 cash
+$5.99 credit/debit card © 2022 RVA Dance Studio LLC by Salsa with Boris.</p>]]></description>
+    <category>salsa</category>
+    <category>social</category>
+  </item>
+  <item>
+    <title>Jumpin' at the Lakeside</title>
+    <link>https://rvaswing.blogspot.com/2025/09/upcoming-events.html</link>
+    <guid isPermaLink="false">2026-05-30-2000-rvaswing-jumpinatthelakeside-fd4ba8@rvadance</guid>
+    <pubDate>Sat, 30 May 2026 20:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Saturday, May 30, 2026 · 8pm – 10pm</p><p><strong>Where:</strong> RVA Swing, 6114 Lakeside Ave Suite C, Henrico, VA 23228</p><p><strong>What:</strong> Class • Lindy Hop, East Coast Swing</p><p><strong>Cost:</strong> sliding scale $5/$8/$10</p><p>Jumpin&#x27; at the Lakeside our monthly social dance Saturday May 30th beginner lesson at 7pm sharp DJ&#x27;d social dancing from 8pm - 10pm sliding scale $5/$8/$10 at the door Next dance socials: June 20th, July 18th Classes &amp; Events from our renters renters set their own prices and policies and han</p>]]></description>
+    <category>lindy-hop</category>
+    <category>east-coast-swing</category>
+    <category>class</category>
+  </item>
+  <item>
+    <title>RVA Dance Studio LLC</title>
+    <link>https://www.rvadance.net/saturdays</link>
+    <guid isPermaLink="false">2026-05-30-2030-rvadance-saturdays-rvadancestudiollc-0c3d8c@rvadance</guid>
+    <pubDate>Sat, 30 May 2026 20:30:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Saturday, May 30, 2026 · 8:30pm – 12am</p><p><strong>Where:</strong> ALOFT Richmond, 3939 Duckling Drive, Glen Allen, VA 23060</p><p><strong>What:</strong> Social • Salsa</p><p><strong>Cost:</strong> $5</p><p>• Saturdays 8:30pm-12am
+• Playing Salsa, Bachata, Merengue and Kizomba
+• Smooth dance floor
+• Ambient lighting set up
+• Intro Lesson 8:30-9pm Tickets:
+at the door
+$5 cash
+$5.99 credit/debit card 3939 Duckling Dr, Glen Allen, VA 23060</p>]]></description>
+    <category>salsa</category>
+    <category>social</category>
   </item>
   <item>
     <title>Sunday Social Dances</title>
@@ -71,6 +132,25 @@
     <category>class</category>
   </item>
   <item>
+    <title>Lindy 3: Improver Topics</title>
+    <link>https://rvaswing.blogspot.com/p/intermediate-classes_3.html</link>
+    <guid isPermaLink="false">2026-06-02-1900-rvaswing-lindy3improvertopics-682bd6@rvadance</guid>
+    <pubDate>Tue, 02 Jun 2026 19:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Tuesday, June 2, 2026 · 7pm</p><p><strong>Where:</strong> RVA Swing, 6114 Lakeside Ave Suite C, Henrico, VA 23228</p><p><strong>What:</strong> Class • Lindy Hop, East Coast Swing • Intermediate</p><p><strong>Cost:</strong> See website</p><p>Lindy 3: Improver Topics just added! 4 week Intermediate series Tuesdays at 7pm starting June 2nd completion of Lindy 2A, 2B and 2C required Class Info &amp; Registration</p>]]></description>
+    <category>lindy-hop</category>
+    <category>east-coast-swing</category>
+    <category>class</category>
+  </item>
+  <item>
+    <title>Salsa Dancing</title>
+    <link>https://www.eventbrite.com/e/salsa-dancing-at-the-park-rva-tickets-1989300894526?aff=oddtdtcreator</link>
+    <guid isPermaLink="false">2026-06-03-1900-parkrva-salsa-salsadancing-7f97d7@rvadance</guid>
+    <pubDate>Wed, 03 Jun 2026 19:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Wednesday, June 3, 2026 · 7pm – 10pm</p><p><strong>Where:</strong> The Park RVA, 1407 Cummings Drive, Richmond, VA 23220</p><p><strong>What:</strong> Social • Salsa</p><p><strong>Cost:</strong> See Eventbrite</p><p>Salsa dancing social with DJ Inferno every other Wednesday 7–10PM at The Park RVA Beer Garden.</p>]]></description>
+    <category>salsa</category>
+    <category>social</category>
+  </item>
+  <item>
     <title>Wednesday Latin Dance Classes</title>
     <link>https://www.westendballroom.org/wed-latin</link>
     <guid isPermaLink="false">2026-06-03-1930-westendballroom-wednesdaylatindanceclass-c41882@rvadance</guid>
@@ -89,6 +169,15 @@
     <category>east-coast-swing</category>
     <category>lindy-hop</category>
     <category>class</category>
+  </item>
+  <item>
+    <title>Line Dancing</title>
+    <link>https://www.thepark.com/line-dancing/</link>
+    <guid isPermaLink="false">2026-06-03-2200-parkrva-line-linedancing-a4bb29@rvadance</guid>
+    <pubDate>Wed, 03 Jun 2026 22:00:00 +0000</pubDate>
+    <description><![CDATA[<p><em>[Projected from recurring schedule — confirm with venue.]</em></p><p><strong>When:</strong> Wednesday, June 3, 2026 · 10pm</p><p><strong>Where:</strong> The Park RVA, 1407 Cummings Drive, Richmond, VA 23220</p><p><strong>What:</strong> Social • Line Dancing</p><p><strong>Cost:</strong> Free</p><p>UPCOMING DATES</p>]]></description>
+    <category>line-dancing</category>
+    <category>social</category>
   </item>
   <item>
     <title>$5 Dance Party</title>
@@ -111,12 +200,44 @@
     <category>class</category>
   </item>
   <item>
+    <title>RVA Dance Studio LLC</title>
+    <link>https://www.rvadance.net/fridays</link>
+    <guid isPermaLink="false">2026-06-05-2030-rvadance-fridays-rvadancestudiollc-0c3d8c@rvadance</guid>
+    <pubDate>Fri, 05 Jun 2026 20:30:00 +0000</pubDate>
+    <description><![CDATA[<p><em>[Projected from recurring schedule — confirm with venue.]</em></p><p><strong>When:</strong> Friday, June 5, 2026 · 8:30pm – 12am</p><p><strong>Where:</strong> ALOFT Richmond, 3939 Duckling Drive, Glen Allen, VA 23060</p><p><strong>What:</strong> Social • Salsa</p><p><strong>Cost:</strong> $5</p><p>• Fridays 8:30pm-12am
+• Playing Bachata, Salsa, Merengue and Kizomba
+• Smooth dance floor
+• Ambient lighting set up
+• Intro Lesson 8:30-9pm Tickets:
+at the door
+$5 cash
+$5.99 credit/debit card © 2022 RVA Dance Studio LLC by Salsa with Boris.</p>]]></description>
+    <category>salsa</category>
+    <category>social</category>
+  </item>
+  <item>
     <title>Williamsburg/Norge Contra Dance, Saturday, 6/6/2026</title>
     <link>https://tadamsva.org/dance/williamsburg-norge-contra-dance-saturday-6-6-2026/</link>
     <guid isPermaLink="false">2026-06-06-1930-tadams-williamsburgnorgecontrad-060fda@rvadance</guid>
     <pubDate>Sat, 06 Jun 2026 19:30:00 +0000</pubDate>
     <description><![CDATA[<p><strong>When:</strong> Saturday, June 6, 2026 · 7:30pm – 10:30pm</p><p><strong>Where:</strong> Our Saviour&amp;#8217;s Lutheran Church, 7479 Richmond Road, Williamsburg, Virginia, 23188</p><p><strong>What:</strong> Social • Contra</p><p><strong>Cost:</strong> $10</p><p>&amp;lt;p&amp;gt;CHECK THE WILLIAMSBURG CONTRA DANCE WEBSITE FOR LOCATION CONFIRMATION First Saturdays, every month September-June to music by the Friends of Appalachian Music. Each evening traditionally ends with the Virginia Reel! Role Terms are Caller\&#x27;s Choice. This evening\&#x27;s contra dances will be taught and called by Ben Allbrandt (Norfolk).&amp;lt;/p&amp;gt;\n</p>]]></description>
     <category>contra</category>
+    <category>social</category>
+  </item>
+  <item>
+    <title>RVA Dance Studio LLC</title>
+    <link>https://www.rvadance.net/saturdays</link>
+    <guid isPermaLink="false">2026-06-06-2030-rvadance-saturdays-rvadancestudiollc-0c3d8c@rvadance</guid>
+    <pubDate>Sat, 06 Jun 2026 20:30:00 +0000</pubDate>
+    <description><![CDATA[<p><em>[Projected from recurring schedule — confirm with venue.]</em></p><p><strong>When:</strong> Saturday, June 6, 2026 · 8:30pm – 12am</p><p><strong>Where:</strong> ALOFT Richmond, 3939 Duckling Drive, Glen Allen, VA 23060</p><p><strong>What:</strong> Social • Salsa</p><p><strong>Cost:</strong> $5</p><p>• Saturdays 8:30pm-12am
+• Playing Salsa, Bachata, Merengue and Kizomba
+• Smooth dance floor
+• Ambient lighting set up
+• Intro Lesson 8:30-9pm Tickets:
+at the door
+$5 cash
+$5.99 credit/debit card 3939 Duckling Dr, Glen Allen, VA 23060</p>]]></description>
+    <category>salsa</category>
     <category>social</category>
   </item>
   <item>
@@ -162,6 +283,25 @@
     <category>class</category>
   </item>
   <item>
+    <title>Lindy 2C: Putting It All Together</title>
+    <link>https://rvaswing.blogspot.com/p/lindy-2c.html</link>
+    <guid isPermaLink="false">2026-06-10-2000-rvaswing-lindy2cputtingitalltoget-2152f5@rvadance</guid>
+    <pubDate>Wed, 10 Jun 2026 20:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Wednesday, June 10, 2026 · 8pm – 10pm</p><p><strong>Where:</strong> RVA Swing, 6114 Lakeside Ave Suite C, Henrico, VA 23228</p><p><strong>What:</strong> Class • Lindy Hop, East Coast Swing</p><p><strong>Cost:</strong> sliding scale $5/$8/$10</p><p>Lindy 2C: Putting It All Together just added! 4 week continuing-level series Wednesdays at 8:15pm starting June 10th completion of Lindy 2A &amp; 2B required Class Info &amp; Registration RVA Swing Special EventsJumpin&#x27; at the Lakesideour monthly social danceSaturday May 30thbeginner lesson at 7pm sha</p>]]></description>
+    <category>lindy-hop</category>
+    <category>east-coast-swing</category>
+    <category>class</category>
+  </item>
+  <item>
+    <title>Line Dancing</title>
+    <link>https://www.thepark.com/line-dancing/</link>
+    <guid isPermaLink="false">2026-06-10-2200-parkrva-line-linedancing-a4bb29@rvadance</guid>
+    <pubDate>Wed, 10 Jun 2026 22:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Wednesday, June 10, 2026 · 10pm</p><p><strong>Where:</strong> The Park RVA, 1407 Cummings Drive, Richmond, VA 23220</p><p><strong>What:</strong> Social • Line Dancing</p><p><strong>Cost:</strong> Free</p><p>UPCOMING DATES</p>]]></description>
+    <category>line-dancing</category>
+    <category>social</category>
+  </item>
+  <item>
     <title>$5 Dance Party</title>
     <link>https://rigbysjig.com/pages/calendar.php</link>
     <guid isPermaLink="false">2026-06-11-1930-rigbysjig-5danceparty-4ae00a@rvadance</guid>
@@ -180,6 +320,38 @@
     <category>salsa</category>
     <category>east-coast-swing</category>
     <category>class</category>
+  </item>
+  <item>
+    <title>RVA Dance Studio LLC</title>
+    <link>https://www.rvadance.net/fridays</link>
+    <guid isPermaLink="false">2026-06-12-2030-rvadance-fridays-rvadancestudiollc-0c3d8c@rvadance</guid>
+    <pubDate>Fri, 12 Jun 2026 20:30:00 +0000</pubDate>
+    <description><![CDATA[<p><em>[Projected from recurring schedule — confirm with venue.]</em></p><p><strong>When:</strong> Friday, June 12, 2026 · 8:30pm – 12am</p><p><strong>Where:</strong> ALOFT Richmond, 3939 Duckling Drive, Glen Allen, VA 23060</p><p><strong>What:</strong> Social • Salsa</p><p><strong>Cost:</strong> $5</p><p>• Fridays 8:30pm-12am
+• Playing Bachata, Salsa, Merengue and Kizomba
+• Smooth dance floor
+• Ambient lighting set up
+• Intro Lesson 8:30-9pm Tickets:
+at the door
+$5 cash
+$5.99 credit/debit card © 2022 RVA Dance Studio LLC by Salsa with Boris.</p>]]></description>
+    <category>salsa</category>
+    <category>social</category>
+  </item>
+  <item>
+    <title>RVA Dance Studio LLC</title>
+    <link>https://www.rvadance.net/saturdays</link>
+    <guid isPermaLink="false">2026-06-13-2030-rvadance-saturdays-rvadancestudiollc-0c3d8c@rvadance</guid>
+    <pubDate>Sat, 13 Jun 2026 20:30:00 +0000</pubDate>
+    <description><![CDATA[<p><em>[Projected from recurring schedule — confirm with venue.]</em></p><p><strong>When:</strong> Saturday, June 13, 2026 · 8:30pm – 12am</p><p><strong>Where:</strong> ALOFT Richmond, 3939 Duckling Drive, Glen Allen, VA 23060</p><p><strong>What:</strong> Social • Salsa</p><p><strong>Cost:</strong> $5</p><p>• Saturdays 8:30pm-12am
+• Playing Salsa, Bachata, Merengue and Kizomba
+• Smooth dance floor
+• Ambient lighting set up
+• Intro Lesson 8:30-9pm Tickets:
+at the door
+$5 cash
+$5.99 credit/debit card 3939 Duckling Dr, Glen Allen, VA 23060</p>]]></description>
+    <category>salsa</category>
+    <category>social</category>
   </item>
   <item>
     <title>Sunday Contra Dance (LGRA), 6/14/2026 with Rhythmajigs &amp;amp; Greg Frock</title>
@@ -222,6 +394,15 @@
     <category>class</category>
   </item>
   <item>
+    <title>Salsa Dancing</title>
+    <link>https://www.eventbrite.com/e/salsa-dancing-at-the-park-rva-tickets-1989300894526?aff=oddtdtcreator</link>
+    <guid isPermaLink="false">2026-06-17-1900-parkrva-salsa-salsadancing-7f97d7@rvadance</guid>
+    <pubDate>Wed, 17 Jun 2026 19:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Wednesday, June 17, 2026 · 7pm – 10pm</p><p><strong>Where:</strong> The Park RVA, 1407 Cummings Drive, Richmond, VA 23220</p><p><strong>What:</strong> Social • Salsa</p><p><strong>Cost:</strong> See Eventbrite</p><p>Salsa dancing social with DJ Inferno every other Wednesday 7–10PM at The Park RVA Beer Garden.</p>]]></description>
+    <category>salsa</category>
+    <category>social</category>
+  </item>
+  <item>
     <title>Wednesday Latin Dance Classes</title>
     <link>https://www.westendballroom.org/wed-latin</link>
     <guid isPermaLink="false">2026-06-17-1930-westendballroom-wednesdaylatindanceclass-c41882@rvadance</guid>
@@ -242,6 +423,15 @@
     <category>class</category>
   </item>
   <item>
+    <title>Line Dancing</title>
+    <link>https://www.thepark.com/line-dancing/</link>
+    <guid isPermaLink="false">2026-06-17-2200-parkrva-line-linedancing-a4bb29@rvadance</guid>
+    <pubDate>Wed, 17 Jun 2026 22:00:00 +0000</pubDate>
+    <description><![CDATA[<p><em>[Projected from recurring schedule — confirm with venue.]</em></p><p><strong>When:</strong> Wednesday, June 17, 2026 · 10pm</p><p><strong>Where:</strong> The Park RVA, 1407 Cummings Drive, Richmond, VA 23220</p><p><strong>What:</strong> Social • Line Dancing</p><p><strong>Cost:</strong> Free</p><p>UPCOMING DATES</p>]]></description>
+    <category>line-dancing</category>
+    <category>social</category>
+  </item>
+  <item>
     <title>$5 Dance Party</title>
     <link>https://rigbysjig.com/pages/calendar.php</link>
     <guid isPermaLink="false">2026-06-18-1930-rigbysjig-5danceparty-4ae00a@rvadance</guid>
@@ -260,6 +450,38 @@
     <category>salsa</category>
     <category>east-coast-swing</category>
     <category>class</category>
+  </item>
+  <item>
+    <title>RVA Dance Studio LLC</title>
+    <link>https://www.rvadance.net/fridays</link>
+    <guid isPermaLink="false">2026-06-19-2030-rvadance-fridays-rvadancestudiollc-0c3d8c@rvadance</guid>
+    <pubDate>Fri, 19 Jun 2026 20:30:00 +0000</pubDate>
+    <description><![CDATA[<p><em>[Projected from recurring schedule — confirm with venue.]</em></p><p><strong>When:</strong> Friday, June 19, 2026 · 8:30pm – 12am</p><p><strong>Where:</strong> ALOFT Richmond, 3939 Duckling Drive, Glen Allen, VA 23060</p><p><strong>What:</strong> Social • Salsa</p><p><strong>Cost:</strong> $5</p><p>• Fridays 8:30pm-12am
+• Playing Bachata, Salsa, Merengue and Kizomba
+• Smooth dance floor
+• Ambient lighting set up
+• Intro Lesson 8:30-9pm Tickets:
+at the door
+$5 cash
+$5.99 credit/debit card © 2022 RVA Dance Studio LLC by Salsa with Boris.</p>]]></description>
+    <category>salsa</category>
+    <category>social</category>
+  </item>
+  <item>
+    <title>RVA Dance Studio LLC</title>
+    <link>https://www.rvadance.net/saturdays</link>
+    <guid isPermaLink="false">2026-06-20-2030-rvadance-saturdays-rvadancestudiollc-0c3d8c@rvadance</guid>
+    <pubDate>Sat, 20 Jun 2026 20:30:00 +0000</pubDate>
+    <description><![CDATA[<p><em>[Projected from recurring schedule — confirm with venue.]</em></p><p><strong>When:</strong> Saturday, June 20, 2026 · 8:30pm – 12am</p><p><strong>Where:</strong> ALOFT Richmond, 3939 Duckling Drive, Glen Allen, VA 23060</p><p><strong>What:</strong> Social • Salsa</p><p><strong>Cost:</strong> $5</p><p>• Saturdays 8:30pm-12am
+• Playing Salsa, Bachata, Merengue and Kizomba
+• Smooth dance floor
+• Ambient lighting set up
+• Intro Lesson 8:30-9pm Tickets:
+at the door
+$5 cash
+$5.99 credit/debit card 3939 Duckling Dr, Glen Allen, VA 23060</p>]]></description>
+    <category>salsa</category>
+    <category>social</category>
   </item>
   <item>
     <title>Sunday Social Dances</title>

@@ -1,318 +1,283 @@
 const events = [];
-const sourceId = defaults.source || 'arthurmurray';
-const sourceUrl = defaults.sourceUrl || 'https://arthurmurrayrichmond.com/event-calendar/';
-const defaultLocation = defaults.defaultLocation || 'Arthur Murray Dance Studio Richmond';
-const defaultAddress = defaults.defaultAddress || '3983 Deep Rock Rd, Richmond, VA 23233';
+const defaultLoc = defaults.defaultLocation || 'Arthur Murray Dance Studio Richmond';
+const defaultAddr = defaults.defaultAddress || '3983 Deep Rock Rd, Richmond, VA 23233';
 
-function parseTime(str) {
-  if (!str) return null;
-  try {
-    const s = str.trim();
-    const m = s.match(/(\d{1,2}):(\d{2})\s*(am|pm)?/i);
-    if (!m) {
-      const m2 = s.match(/(\d{1,2})\s*(am|pm)/i);
-      if (!m2) return null;
-      let h = parseInt(m2[1]);
-      const ap = m2[2].toLowerCase();
-      if (ap === 'pm' && h !== 12) h += 12;
-      if (ap === 'am' && h === 12) h = 0;
-      return String(h).padStart(2,'0') + ':00';
-    }
-    let h = parseInt(m[1]);
-    const min = m[2];
-    const ap = m[3] ? m[3].toLowerCase() : null;
-    if (ap === 'pm' && h !== 12) h += 12;
-    if (ap === 'am' && h === 12) h = 0;
-    return String(h).padStart(2,'0') + ':' + min;
-  } catch(e) { return null; }
-}
+const parseTime24 = (t) => {
+  if (!t) return null;
+  const m = t.match(/(\d{1,2}):?(\d{2})?\s*(AM|PM)?/i);
+  if (!m) return null;
+  let h = parseInt(m[1]);
+  const min = m[2] || '00';
+  const ampm = (m[3] || '').toUpperCase();
+  if (ampm === 'PM' && h < 12) h += 12;
+  if (ampm === 'AM' && h === 12) h = 0;
+  return `${String(h).padStart(2,'0')}:${min}`;
+};
 
-function parseDate(str) {
-  if (!str) return null;
-  try {
-    const s = str.trim();
-    const iso = s.match(/^(\d{4})-(\d{2})-(\d{2})/);
-    if (iso) return iso[0];
-    const mdy = s.match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/);
-    if (mdy) {
-      const mo = String(parseInt(mdy[1])).padStart(2,'0');
-      const dy = String(parseInt(mdy[2])).padStart(2,'0');
-      return mdy[3] + '-' + mo + '-' + dy;
+const parseDateStr = (s) => {
+  if (!s) return '';
+  const iso = s.match(/(\d{4}-\d{2}-\d{2})/);
+  if (iso) return iso[1];
+  const mdy = s.match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+  if (mdy) return `${mdy[3]}-${String(mdy[1]).padStart(2,'0')}-${String(mdy[2]).padStart(2,'0')}`;
+  const monthMap = {january:'01',february:'02',march:'03',april:'04',may:'05',june:'06',july:'07',august:'08',september:'09',october:'10',november:'11',december:'12',jan:'01',feb:'02',mar:'03',apr:'04',jun:'06',jul:'07',aug:'08',sep:'09',oct:'10',nov:'11',dec:'12'};
+  const written = s.match(/([A-Za-z]+)\s+(\d{1,2}),?\s+(\d{4})/);
+  if (written) {
+    const mon = monthMap[written[1].toLowerCase()];
+    if (mon) return `${written[3]}-${mon}-${String(parseInt(written[2])).padStart(2,'0')}`;
+  }
+  const writtenNoYear = s.match(/([A-Za-z]+)\s+(\d{1,2})(?:st|nd|rd|th)?(?:\s*,|\s*$)/);
+  if (writtenNoYear) {
+    const mon = monthMap[writtenNoYear[1].toLowerCase()];
+    if (mon) {
+      const year = new Date().getFullYear();
+      return `${year}-${mon}-${String(parseInt(writtenNoYear[2])).padStart(2,'0')}`;
     }
-    const d = new Date(s);
-    if (!isNaN(d.getTime())) {
-      const y = d.getFullYear();
-      const mo = String(d.getMonth()+1).padStart(2,'0');
-      const dy = String(d.getDate()).padStart(2,'0');
-      return y + '-' + mo + '-' + dy;
-    }
-    return null;
-  } catch(e) { return null; }
-}
+  }
+  return '';
+};
 
-function inferDanceStyles(title, desc) {
-  const text = (title + ' ' + desc).toLowerCase();
+const guessDanceStyles = (text) => {
+  const t = text.toLowerCase();
   const styles = [];
-  if (/salsa/.test(text)) styles.push('salsa');
-  if (/bachata/.test(text)) styles.push('bachata');
-  if (/tango/.test(text)) styles.push('tango');
-  if (/swing|lindy|jive/.test(text)) styles.push('east-coast-swing');
-  if (/waltz|foxtrot|quickstep|viennese/.test(text)) styles.push('ballroom');
-  if (/cha.?cha/.test(text)) styles.push('ballroom');
-  if (/rumba/.test(text)) styles.push('ballroom');
-  if (/bolero|mambo|samba/.test(text)) styles.push('ballroom');
-  if (/hustle/.test(text)) styles.push('hustle');
-  if (/two.?step/.test(text)) styles.push('two-step');
-  if (/west.?coast/.test(text)) styles.push('west-coast-swing');
-  if (styles.length === 0) styles.push('ballroom');
-  return [...new Set(styles)];
-}
+  if (t.includes('salsa')) styles.push('salsa');
+  if (t.includes('bachata')) styles.push('bachata');
+  if (t.includes('west coast swing') || t.includes('wcs')) styles.push('west-coast-swing');
+  if (t.includes('lindy hop') || t.includes('lindy')) styles.push('lindy-hop');
+  if (t.includes('east coast swing') || t.includes('ecs')) styles.push('east-coast-swing');
+  if (t.includes('tango')) styles.push('tango');
+  if (t.includes('waltz') || t.includes('foxtrot') || t.includes('cha cha') || t.includes('rumba') || t.includes('ballroom') || t.includes('latin')) styles.push('ballroom');
+  if (t.includes('hustle')) styles.push('hustle');
+  if (t.includes('two-step') || t.includes('two step')) styles.push('two-step');
+  if (t.includes('swing') && !styles.includes('east-coast-swing') && !styles.includes('west-coast-swing') && !styles.includes('lindy-hop')) styles.push('east-coast-swing');
+  return styles.length > 0 ? [...new Set(styles)] : ['ballroom'];
+};
 
-function inferEventType(title, desc) {
-  const text = (title + ' ' + desc).toLowerCase();
-  if (/workshop/.test(text)) return 'workshop';
-  if (/performance|showcase|show/.test(text)) return 'performance';
-  if (/social|party|mixer|dance night/.test(text)) return 'social';
-  return 'class';
-}
+const guessEventType = (text) => {
+  const t = text.toLowerCase();
+  if (t.includes('workshop')) return 'workshop';
+  if (t.includes('class') || t.includes('lesson') || t.includes('instruction')) return 'class';
+  if (t.includes('social') || t.includes('party') || t.includes('dance night') || t.includes('milonga') || t.includes('practica')) return 'social';
+  if (t.includes('performance') || t.includes('showcase') || t.includes('competition')) return 'performance';
+  return 'social';
+};
 
-function inferLevel(title, desc) {
-  const text = (title + ' ' + desc).toLowerCase();
-  if (/beginner|intro|newcomer|new student/.test(text)) return 'beginner';
-  if (/intermediate/.test(text)) return 'intermediate';
-  if (/advanced/.test(text)) return 'advanced';
+const guessLevel = (text) => {
+  const t = text.toLowerCase();
+  if (t.includes('beginner') || t.includes('intro') || t.includes('new student')) return 'beginner';
+  if (t.includes('intermediate')) return 'intermediate';
+  if (t.includes('advanced')) return 'advanced';
   return 'all-levels';
-}
+};
 
-function parseCost(text) {
-  if (!text) return { cost: 'Contact for pricing', costValue: null };
-  const t = text.trim();
-  if (/free/i.test(t)) return { cost: 'Free', costValue: 0 };
-  const m = t.match(/\$(\d+(?:\.\d{2})?)/);
-  if (m) return { cost: t, costValue: parseFloat(m[1]) };
-  return { cost: t, costValue: null };
-}
-
-function makeEvent(title, date, startTime, endTime, url, description, costText) {
-  const { cost, costValue } = parseCost(costText);
-  return {
-    source: sourceId,
-    sourceUrl: url || sourceUrl,
-    title,
-    date,
-    startTime: startTime || '19:00',
-    endTime: endTime || null,
-    location: defaultLocation,
-    address: defaultAddress,
-    cost,
-    costValue,
-    url: url || sourceUrl,
-    description: description || '',
-    danceStyles: inferDanceStyles(title, description || ''),
-    eventType: inferEventType(title, description || ''),
-    level: inferLevel(title, description || ''),
-    status: 'confirmed',
-    registrationStatus: 'unknown',
-    recurring: false,
-    recurringSchedule: null
-  };
-}
-
-const DATE_RE = /\b(Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:tember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\s+\d{1,2},?\s+\d{4}/i;
-const TIME_RANGE_RE = /(\d{1,2}(?::\d{2})?\s*(?:am|pm))\s*[-–]\s*(\d{1,2}(?::\d{2})?\s*(?:am|pm))/i;
-const SINGLE_TIME_RE = /(\d{1,2}(?::\d{2})?\s*(?:am|pm))/i;
-
-function extractTimesFromText(text) {
-  let startTime = null, endTime = null;
-  const range = text.match(TIME_RANGE_RE);
-  if (range) {
-    startTime = parseTime(range[1]);
-    endTime = parseTime(range[2]);
-  } else {
-    const single = text.match(SINGLE_TIME_RE);
-    if (single) startTime = parseTime(single[1]);
-  }
-  return { startTime, endTime };
-}
-
-// Strategy 1: The Events Calendar (tribe_events)
-const tribeItems = document.querySelectorAll('article.type-tribe_events, .tribe-events-list article, .tribe-event');
-for (const item of tribeItems) {
+// Strategy 1: The Events Calendar plugin
+const tribeArticles = document.querySelectorAll('article.type-tribe_events, .tribe-events-list-event, .tribe-event-list-item');
+tribeArticles.forEach(article => {
   try {
-    const titleEl = item.querySelector('.tribe-event-url, .tribe-events-list-event-title a, h2 a, h3 a');
-    const title = titleEl ? titleEl.textContent.trim() : null;
-    if (!title) continue;
-    const url = titleEl ? titleEl.href : sourceUrl;
-    const dateEl = item.querySelector('abbr.tribe-events-abbr, time[datetime], .tribe-event-date-start');
-    const dateStr = dateEl ? (dateEl.getAttribute('datetime') || dateEl.getAttribute('title') || dateEl.textContent.trim()) : null;
-    const date = parseDate(dateStr);
-    if (!date) continue;
-    const scheduleEl = item.querySelector('.tribe-events-schedule, .tribe-event-schedule-details');
-    const scheduleText = scheduleEl ? scheduleEl.textContent.trim() : '';
-    const { startTime, endTime } = extractTimesFromText(scheduleText);
-    const descEl = item.querySelector('.tribe-events-list-event-description p, .tribe-event-description');
-    const description = descEl ? descEl.textContent.trim() : '';
-    const costEl = item.querySelector('.tribe-ticket-cost, .tribe-events-divider');
-    events.push(makeEvent(title, date, startTime || '19:00', endTime, url, description, costEl ? costEl.textContent.trim() : ''));
+    const titleEl = article.querySelector('.tribe-events-list-event-title a, .tribe-event-url, h2 a, h3 a, .entry-title a');
+    const title = titleEl?.textContent?.trim() || '';
+    if (!title) return;
+    const url = titleEl?.href || defaults.sourceUrl;
+    const scheduleEl = article.querySelector('.tribe-events-schedule abbr, .tribe-events-start-datetime, time[datetime]');
+    const dateAttr = scheduleEl?.getAttribute('datetime') || '';
+    const scheduleText = scheduleEl?.textContent?.trim() || article.querySelector('.tribe-events-schedule')?.textContent?.trim() || '';
+    const date = parseDateStr(dateAttr || scheduleText);
+    if (!date) return;
+    const times = scheduleText.match(/(\d{1,2}:?\d{0,2}\s*(?:AM|PM)?)/gi) || [];
+    const startTime = parseTime24(times[0]) || '19:00';
+    const endTime = times[1] ? parseTime24(times[1]) : null;
+    const costEl = article.querySelector('.tribe-events-cost');
+    const costText = costEl?.textContent?.trim() || '';
+    const isFree = costText.toLowerCase().includes('free') || costText === '$0.00';
+    const costMatch = costText.match(/\$(\d+(?:\.\d+)?)/);
+    const costValue = isFree ? 0 : (costMatch ? parseFloat(costMatch[1]) : null);
+    const descEl = article.querySelector('.tribe-events-list-event-description p, .tribe-events-content p');
+    const description = descEl?.textContent?.trim() || '';
+    const combined = title + ' ' + description;
+    events.push({
+      source: defaults.source,
+      sourceUrl: defaults.sourceUrl,
+      title,
+      date,
+      startTime,
+      endTime,
+      location: defaultLoc,
+      address: defaultAddr,
+      cost: costText || 'See website',
+      costValue,
+      url,
+      description,
+      danceStyles: guessDanceStyles(combined),
+      eventType: guessEventType(combined),
+      level: guessLevel(combined),
+      status: 'confirmed',
+      registrationStatus: 'unknown',
+      recurring: false,
+      recurringSchedule: null
+    });
   } catch(e) {}
+});
+
+// Strategy 2: Calendar table cells (The Events Calendar grid view)
+if (events.length === 0) {
+  const calCells = document.querySelectorAll('.tribe-events-calendar td');
+  calCells.forEach(cell => {
+    const dayLinks = cell.querySelectorAll('a[href]');
+    const dayNumEl = cell.querySelector('.tribe-events-calendar-day__cell-date, .tribe-events-day-number');
+    const dayNum = dayNumEl?.textContent?.trim();
+    dayLinks.forEach(link => {
+      try {
+        const title = link.textContent?.trim();
+        if (!title || title === dayNum) return;
+        events.push({
+          source: defaults.source,
+          sourceUrl: defaults.sourceUrl,
+          title,
+          date: '',
+          startTime: '19:00',
+          endTime: null,
+          location: defaultLoc,
+          address: defaultAddr,
+          cost: 'See website',
+          costValue: null,
+          url: link.href || defaults.sourceUrl,
+          description: '',
+          danceStyles: guessDanceStyles(title),
+          eventType: guessEventType(title),
+          level: guessLevel(title),
+          status: 'confirmed',
+          registrationStatus: 'unknown',
+          recurring: false,
+          recurringSchedule: null
+        });
+      } catch(e) {}
+    });
+  });
 }
 
-// Strategy 2: MetaSlider rendered slides with caption text
+// Strategy 3: Generic WordPress event items or divs with date+title patterns
 if (events.length === 0) {
-  const slides = document.querySelectorAll(
-    '.metaslider .slides li, .metaslider-wrap li, .flexslider .slides li, ' +
-    '.ms-slide, .nivo-wrap .nivo-slice, [id^="metaslider_"] li'
-  );
-  for (const slide of slides) {
+  const candidates = document.querySelectorAll('.event, .event-item, .wpem-event, [class*="event-list"] li, .tribe_events');
+  candidates.forEach(el => {
     try {
-      const captionEl = slide.querySelector('.ms-caption, .caption, figcaption, .nivo-caption, p');
-      const imgEl = slide.querySelector('img');
-      const captionText = captionEl ? captionEl.textContent.trim() : '';
-      const altText = imgEl ? (imgEl.getAttribute('alt') || imgEl.getAttribute('title') || '') : '';
-      const fullText = captionText || altText;
-      if (!fullText || fullText.length < 10) continue;
-      const dateMatch = fullText.match(DATE_RE);
-      if (!dateMatch) continue;
-      const date = parseDate(dateMatch[0]);
-      if (!date) continue;
-      const titleLine = fullText.split(/[\n\r]/)[0].trim().substring(0, 100) || 'Arthur Murray Event';
-      const { startTime, endTime } = extractTimesFromText(fullText);
-      events.push(makeEvent(titleLine, date, startTime || '19:00', endTime, sourceUrl, fullText, ''));
+      const titleEl = el.querySelector('h2,h3,h4,a');
+      const title = titleEl?.textContent?.trim();
+      if (!title) return;
+      const url = el.querySelector('a')?.href || defaults.sourceUrl;
+      const dateEl = el.querySelector('time,[class*="date"],[class*="Date"]');
+      const dateStr = dateEl?.getAttribute('datetime') || dateEl?.textContent?.trim() || '';
+      const date = parseDateStr(dateStr);
+      if (!date) return;
+      const timeEls = el.querySelectorAll('time, [class*="time"],[class*="Time"]');
+      let startTime = null, endTime = null;
+      timeEls.forEach(t => {
+        const txt = t.textContent?.trim();
+        const parsed = parseTime24(txt);
+        if (parsed && !startTime) startTime = parsed;
+        else if (parsed) endTime = parsed;
+      });
+      events.push({
+        source: defaults.source,
+        sourceUrl: defaults.sourceUrl,
+        title,
+        date,
+        startTime: startTime || '19:00',
+        endTime,
+        location: defaultLoc,
+        address: defaultAddr,
+        cost: 'See website',
+        costValue: null,
+        url,
+        description: el.querySelector('p')?.textContent?.trim() || '',
+        danceStyles: guessDanceStyles(title),
+        eventType: guessEventType(title),
+        level: guessLevel(title),
+        status: 'confirmed',
+        registrationStatus: 'unknown',
+        recurring: false,
+        recurringSchedule: null
+      });
     } catch(e) {}
-  }
+  });
 }
 
-// Strategy 3: FullCalendar event links
-if (events.length === 0) {
-  const fcItems = document.querySelectorAll('.fc-event, .fc-event-container a, .fc-daygrid-event');
-  for (const item of fcItems) {
+// Strategy 4: WordPress REST API — page uses image-based sliders with no structured HTML events
+return (async () => {
+  if (events.length === 0) {
     try {
-      const titleEl = item.querySelector('.fc-event-title, .fc-title');
-      const title = titleEl ? titleEl.textContent.trim() : item.textContent.trim();
-      if (!title) continue;
-      const dateCell = item.closest('[data-date]');
-      const dateStr = dateCell ? dateCell.getAttribute('data-date') : null;
-      const date = parseDate(dateStr);
-      if (!date) continue;
-      events.push(makeEvent(title, date, '19:00', null, item.href || sourceUrl, '', ''));
-    } catch(e) {}
-  }
-}
+      const apiBase = new URL(defaults.sourceUrl).origin;
+      const resp = await fetch(
+        `${apiBase}/wp-json/wp/v2/posts?per_page=20&orderby=date&order=desc&_fields=id,title,link,date,content,excerpt`,
+        { headers: { 'Accept': 'application/json' } }
+      );
+      if (resp.ok) {
+        const posts = await resp.json();
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+        const cutoff = new Date(today.getTime() - 30 * 24 * 60 * 60 * 1000);
 
-// Strategy 4: JSON-LD structured data
-if (events.length === 0) {
-  const scripts = document.querySelectorAll('script[type="application/ld+json"]');
-  for (const script of scripts) {
-    try {
-      const data = JSON.parse(script.textContent);
-      const items = Array.isArray(data) ? data : (data['@graph'] ? data['@graph'] : [data]);
-      for (const item of items) {
-        if (item['@type'] === 'Event' || item['@type'] === 'DanceEvent') {
-          const title = item.name;
+        for (const post of posts) {
+          const rawTitle = post.title?.rendered || '';
+          const title = rawTitle.replace(/<[^>]*>/g, '').trim();
           if (!title) continue;
-          const date = parseDate(item.startDate);
+
+          const tmpDiv = document.createElement('div');
+          tmpDiv.innerHTML = post.content?.rendered || '';
+          const contentText = tmpDiv.textContent || '';
+
+          const combined = title + ' ' + contentText;
+          const tl = combined.toLowerCase();
+
+          const isEventLike = ['party', 'social', 'class', 'workshop', 'showcase',
+            'dance night', 'event', 'lesson', 'group class', 'friday night',
+            'saturday night', 'competition'].some(kw => tl.includes(kw));
+          if (!isEventLike) continue;
+
+          // Prefer explicit date from content, fall back to post publication date
+          const dateFromContent = parseDateStr(contentText);
+          const dateFromPost = parseDateStr(post.date || '');
+          const date = dateFromContent || dateFromPost;
           if (!date) continue;
-          const startTime = parseTime(item.startDate) || '19:00';
-          const endTime = item.endDate ? parseTime(item.endDate) : null;
-          const url = item.url || item['@id'] || sourceUrl;
-          const description = item.description || '';
-          const offers = item.offers || {};
-          const price = Array.isArray(offers) ? offers[0] : offers;
-          const costText = price ? (price.price === 0 ? 'Free' : (price.price ? '$' + price.price : '')) : '';
-          events.push(makeEvent(title, date, startTime, endTime, url, description, costText));
+
+          const eventDate = new Date(date + 'T12:00:00');
+          if (eventDate < cutoff) continue;
+
+          const timeMatches = contentText.match(/\b\d{1,2}(?::\d{2})?\s*(?:am|pm)\b/gi) || [];
+          const startTime = timeMatches[0] ? (parseTime24(timeMatches[0]) || '19:00') : '19:00';
+          const endTime = timeMatches[1] ? parseTime24(timeMatches[1]) : null;
+
+          const isFree = /\bfree\b/i.test(contentText);
+          const costMatch = contentText.match(/\$(\d+(?:\.\d+)?)/);
+          const costValue = isFree ? 0 : (costMatch ? parseFloat(costMatch[1]) : null);
+          const cost = isFree ? 'Free' : (costMatch ? `$${costMatch[1]}` : 'See website');
+
+          const descEl = tmpDiv.querySelector('p');
+          const description = (descEl?.textContent || '').trim().slice(0, 300);
+
+          events.push({
+            source: defaults.source,
+            sourceUrl: defaults.sourceUrl,
+            title,
+            date,
+            startTime,
+            endTime,
+            location: defaultLoc,
+            address: defaultAddr,
+            cost,
+            costValue,
+            url: post.link || defaults.sourceUrl,
+            description,
+            danceStyles: guessDanceStyles(combined),
+            eventType: guessEventType(combined),
+            level: guessLevel(combined),
+            status: 'confirmed',
+            registrationStatus: 'unknown',
+            recurring: false,
+            recurringSchedule: null
+          });
         }
       }
     } catch(e) {}
   }
-}
-
-// Strategy 5: WPBakery / generic event rows
-if (events.length === 0) {
-  const rows = document.querySelectorAll(
-    '.wpb_wrapper .event-row, .wpb_wrapper .event-item, .vc_row .event, ' +
-    '[class*="event-listing"], [class*="calendar-event"], [class*="event-card"]'
-  );
-  for (const row of rows) {
-    try {
-      const titleEl = row.querySelector('h2, h3, h4, .event-title, strong');
-      const title = titleEl ? titleEl.textContent.trim() : null;
-      if (!title) continue;
-      const dateEl = row.querySelector('time, .event-date, [class*="date"]');
-      const dateStr = dateEl ? (dateEl.getAttribute('datetime') || dateEl.textContent.trim()) : null;
-      const date = parseDate(dateStr);
-      if (!date) continue;
-      const linkEl = row.querySelector('a');
-      const url = linkEl ? linkEl.href : sourceUrl;
-      const descEl = row.querySelector('p, .event-description');
-      const description = descEl ? descEl.textContent.trim() : '';
-      events.push(makeEvent(title, date, '19:00', null, url, description, ''));
-    } catch(e) {}
-  }
-}
-
-// Strategy 6: Any table-based calendar
-if (events.length === 0) {
-  const tables = document.querySelectorAll('table.calendar, table[class*="event"], .calendar-table');
-  for (const table of tables) {
-    const cells = table.querySelectorAll('td[data-date], td.has-events');
-    for (const cell of cells) {
-      try {
-        const dateStr = cell.getAttribute('data-date') || cell.getAttribute('data-day');
-        const date = parseDate(dateStr);
-        if (!date) continue;
-        for (const link of cell.querySelectorAll('a')) {
-          const title = link.textContent.trim();
-          if (!title) continue;
-          events.push(makeEvent(title, date, '19:00', null, link.href, '', ''));
-        }
-      } catch(e) {}
-    }
-  }
-}
-
-// Strategy 7: Any text block containing date patterns with event-like titles
-if (events.length === 0) {
-  const blocks = document.querySelectorAll(
-    '.main-content p, .main-content li, .wpb_wrapper p, .wpb_wrapper li, ' +
-    '.entry-content p, .entry-content li, .wpb_text_column p'
-  );
-  for (const block of blocks) {
-    try {
-      const text = block.textContent.trim();
-      if (!text || text.length < 15) continue;
-      const dateMatch = text.match(DATE_RE);
-      if (!dateMatch) continue;
-      const date = parseDate(dateMatch[0]);
-      if (!date) continue;
-      const { startTime, endTime } = extractTimesFromText(text);
-      const linkEl = block.querySelector('a');
-      const url = linkEl ? linkEl.href : sourceUrl;
-      const title = (linkEl ? linkEl.textContent.trim() : '') || text.split(/[\n\r]/)[0].trim().substring(0, 80);
-      if (!title || title.length < 5) continue;
-      events.push(makeEvent(title, date, startTime || '19:00', endTime, url, text, ''));
-    } catch(e) {}
-  }
-}
-
-// Strategy 8: Any anchor tag whose URL is on arthurmurrayrichmond.com and whose
-// parent text contains a date — catches manually-linked event pages
-if (events.length === 0) {
-  const allLinks = document.querySelectorAll('a[href*="arthurmurrayrichmond.com"], a[href^="/"]');
-  for (const link of allLinks) {
-    try {
-      const text = link.textContent.trim();
-      if (!text || text.length < 5 || text.length > 120) continue;
-      const parent = link.closest('p, li, div') || link.parentElement;
-      if (!parent) continue;
-      const parentText = parent.textContent;
-      const dateMatch = parentText.match(DATE_RE);
-      if (!dateMatch) continue;
-      const date = parseDate(dateMatch[0]);
-      if (!date) continue;
-      const { startTime, endTime } = extractTimesFromText(parentText);
-      events.push(makeEvent(text, date, startTime || '19:00', endTime, link.href, '', ''));
-    } catch(e) {}
-  }
-}
-
-return events;
+  return events;
+})();

@@ -8,7 +8,7 @@ X-WR-CALDESC:Social dance events in Richmond, VA
 X-WR-TIMEZONE:America/New_York
 BEGIN:VEVENT
 UID:2026-05-27-1930-westendballroom-wednesdayswingdanceclass-8f5d4d@rvadance
-DTSTAMP:20260526T171753Z
+DTSTAMP:20260526T194929Z
 DTSTART:20260527T193000
 DTEND:20260527T213000
 SUMMARY:Wednesday Swing Dance Classes
@@ -20,8 +20,23 @@ URL:https://www.westendballroom.org/wed-swing
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
+UID:2026-05-28-2015-rvaswing-balboa2deepcutsbsides-4e3167@rvadance
+DTSTAMP:20260526T194929Z
+DTSTART:20260528T201500
+DTEND:20260528T221500
+SUMMARY:Balboa 2: Deep Cuts & B-Sides
+LOCATION:RVA Swing\, 6114 Lakeside Ave Suite C\, Henrico\, VA 23228
+DESCRIPTION:Balboa 2: Deep Cuts & B-Sides 4 week intermediate series Thursd
+ ays at 8:15pm starting May 28th completion of Bal-Swing Basics & Intro to 
+ Swing: Balboa required Class Info & Registration\n\nClass • East Coast Swi
+ ng\, Lindy Hop • Intermediate\n\nCost: See website\n\nMore info: https://r
+ vaswing.blogspot.com/p/balboa-2.html
+URL:https://rvaswing.blogspot.com/p/balboa-2.html
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
 UID:2026-05-29-1930-westendballroom-fridayclasspractice-d90d7c@rvadance
-DTSTAMP:20260526T171753Z
+DTSTAMP:20260526T194929Z
 DTSTART:20260529T193000
 DTEND:20260529T213000
 SUMMARY:Friday Class & Practice
@@ -34,8 +49,25 @@ URL:https://www.westendballroom.org/fri-730pm-class-a-practice
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
+UID:2026-05-30-2000-rvaswing-jumpinatthelakeside-fd4ba8@rvadance
+DTSTAMP:20260526T194929Z
+DTSTART:20260530T200000
+DTEND:20260530T220000
+SUMMARY:Jumpin' at the Lakeside
+LOCATION:RVA Swing\, 6114 Lakeside Ave Suite C\, Henrico\, VA 23228
+DESCRIPTION:Jumpin' at the Lakeside our monthly social dance Saturday May 3
+ 0th beginner lesson at 7pm sharp DJ'd social dancing from 8pm - 10pm slidi
+ ng scale $5/$8/$10 at the door Next dance socials: June 20th\, July 18th C
+ lasses & Events from our renters renters set their own prices and policies
+  and han\n\nClass • Lindy Hop\, East Coast Swing\n\nCost: sliding scale $5
+ /$8/$10\n\nMore info: https://rvaswing.blogspot.com/2025/09/upcoming-event
+ s.html
+URL:https://rvaswing.blogspot.com/2025/09/upcoming-events.html
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
 UID:2026-05-31-1930-westendballroom-sundaysocialdances-68bd54@rvadance
-DTSTAMP:20260526T171753Z
+DTSTAMP:20260526T194929Z
 DTSTART:20260531T193000
 DTEND:20260531T213000
 SUMMARY:Sunday Social Dances
@@ -48,7 +80,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-05-31-1930-westendballroom-sundaybeginnerballroomda-ba19aa@rvadance
-DTSTAMP:20260526T171753Z
+DTSTAMP:20260526T194929Z
 DTSTART:20260531T193000
 DTEND:20260531T213000
 SUMMARY:Sunday Beginner Ballroom Dance Class
@@ -61,8 +93,23 @@ URL:https://www.westendballroom.org/sun-730-serious-students
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
+UID:2026-06-02-1900-rvaswing-lindy3improvertopics-682bd6@rvadance
+DTSTAMP:20260526T194929Z
+DTSTART:20260602T190000
+DTEND:20260602T210000
+SUMMARY:Lindy 3: Improver Topics
+LOCATION:RVA Swing\, 6114 Lakeside Ave Suite C\, Henrico\, VA 23228
+DESCRIPTION:Lindy 3: Improver Topics just added! 4 week Intermediate series
+  Tuesdays at 7pm starting June 2nd completion of Lindy 2A\, 2B and 2C requ
+ ired Class Info & Registration\n\nClass • Lindy Hop\, East Coast Swing • I
+ ntermediate\n\nCost: See website\n\nMore info: https://rvaswing.blogspot.c
+ om/p/intermediate-classes_3.html
+URL:https://rvaswing.blogspot.com/p/intermediate-classes_3.html
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
 UID:2026-06-03-1930-westendballroom-wednesdayswingdanceclass-8f5d4d@rvadance
-DTSTAMP:20260526T171753Z
+DTSTAMP:20260526T194929Z
 DTSTART:20260603T193000
 DTEND:20260603T213000
 SUMMARY:Wednesday Swing Dance Classes
@@ -75,7 +122,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-06-05-1930-westendballroom-fridayclasspractice-d90d7c@rvadance
-DTSTAMP:20260526T171753Z
+DTSTAMP:20260526T194929Z
 DTSTART:20260605T193000
 DTEND:20260605T213000
 SUMMARY:Friday Class & Practice
@@ -89,7 +136,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-06-07-1930-westendballroom-sundaysocialdances-68bd54@rvadance
-DTSTAMP:20260526T171753Z
+DTSTAMP:20260526T194929Z
 DTSTART:20260607T193000
 DTEND:20260607T213000
 SUMMARY:Sunday Social Dances
@@ -102,7 +149,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-06-07-1930-westendballroom-sundaybeginnerballroomda-ba19aa@rvadance
-DTSTAMP:20260526T171753Z
+DTSTAMP:20260526T194929Z
 DTSTART:20260607T193000
 DTEND:20260607T213000
 SUMMARY:Sunday Beginner Ballroom Dance Class
@@ -116,7 +163,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-06-10-1930-westendballroom-wednesdayswingdanceclass-8f5d4d@rvadance
-DTSTAMP:20260526T171753Z
+DTSTAMP:20260526T194929Z
 DTSTART:20260610T193000
 DTEND:20260610T213000
 SUMMARY:Wednesday Swing Dance Classes
@@ -128,8 +175,24 @@ URL:https://www.westendballroom.org/wed-swing
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
+UID:2026-06-10-2000-rvaswing-lindy2cputtingitalltoget-2152f5@rvadance
+DTSTAMP:20260526T194929Z
+DTSTART:20260610T200000
+DTEND:20260610T220000
+SUMMARY:Lindy 2C: Putting It All Together
+LOCATION:RVA Swing\, 6114 Lakeside Ave Suite C\, Henrico\, VA 23228
+DESCRIPTION:Lindy 2C: Putting It All Together just added! 4 week continuing
+ -level series Wednesdays at 8:15pm starting June 10th completion of Lindy 
+ 2A & 2B required Class Info & Registration RVA Swing Special EventsJumpin'
+  at the Lakesideour monthly social danceSaturday May 30thbeginner lesson a
+ t 7pm sha\n\nClass • Lindy Hop\, East Coast Swing\n\nCost: sliding scale $
+ 5/$8/$10\n\nMore info: https://rvaswing.blogspot.com/p/lindy-2c.html
+URL:https://rvaswing.blogspot.com/p/lindy-2c.html
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
 UID:2026-06-12-1930-westendballroom-fridayclasspractice-d90d7c@rvadance
-DTSTAMP:20260526T171753Z
+DTSTAMP:20260526T194929Z
 DTSTART:20260612T193000
 DTEND:20260612T213000
 SUMMARY:Friday Class & Practice
@@ -143,7 +206,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-06-14-1930-westendballroom-sundaysocialdances-68bd54@rvadance
-DTSTAMP:20260526T171753Z
+DTSTAMP:20260526T194929Z
 DTSTART:20260614T193000
 DTEND:20260614T213000
 SUMMARY:Sunday Social Dances
@@ -156,7 +219,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-06-14-1930-westendballroom-sundaybeginnerballroomda-ba19aa@rvadance
-DTSTAMP:20260526T171753Z
+DTSTAMP:20260526T194929Z
 DTSTART:20260614T193000
 DTEND:20260614T213000
 SUMMARY:Sunday Beginner Ballroom Dance Class
@@ -170,7 +233,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-06-17-1930-westendballroom-wednesdayswingdanceclass-8f5d4d@rvadance
-DTSTAMP:20260526T171753Z
+DTSTAMP:20260526T194929Z
 DTSTART:20260617T193000
 DTEND:20260617T213000
 SUMMARY:Wednesday Swing Dance Classes
@@ -183,7 +246,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-06-19-1930-westendballroom-fridayclasspractice-d90d7c@rvadance
-DTSTAMP:20260526T171753Z
+DTSTAMP:20260526T194929Z
 DTSTART:20260619T193000
 DTEND:20260619T213000
 SUMMARY:Friday Class & Practice
@@ -197,7 +260,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-06-21-1930-westendballroom-sundaysocialdances-68bd54@rvadance
-DTSTAMP:20260526T171753Z
+DTSTAMP:20260526T194929Z
 DTSTART:20260621T193000
 DTEND:20260621T213000
 SUMMARY:Sunday Social Dances
@@ -210,7 +273,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-06-21-1930-westendballroom-sundaybeginnerballroomda-ba19aa@rvadance
-DTSTAMP:20260526T171753Z
+DTSTAMP:20260526T194929Z
 DTSTART:20260621T193000
 DTEND:20260621T213000
 SUMMARY:Sunday Beginner Ballroom Dance Class
