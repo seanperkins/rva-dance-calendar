@@ -65,9 +65,42 @@
   async function init() {
     initTheme();
     bindEvents();
+    setupSubscribeLink();
     await loadEvents();
     readFiltersFromHash();
     applyFilters();
+  }
+
+  // --- Calendar Subscription ---
+  function setupSubscribeLink() {
+    var subscribeBtn = document.getElementById('subscribe-btn');
+    var copyBtn = document.getElementById('copy-url-btn');
+    var hint = document.getElementById('subscribe-hint');
+    if (!subscribeBtn || !copyBtn) return;
+
+    var basePath = window.location.pathname;
+    if (basePath.endsWith('/')) {
+      basePath = basePath.slice(0, -1);
+    } else if (basePath.indexOf('.') !== -1) {
+      basePath = basePath.replace(/\/[^/]*$/, '');
+    }
+    var icsUrl = window.location.origin + basePath + '/data/calendar.ics';
+    var webcalUrl = icsUrl.replace(/^https?:/, 'webcal:');
+
+    subscribeBtn.href = webcalUrl;
+
+    copyBtn.addEventListener('click', async function () {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        try {
+          await navigator.clipboard.writeText(icsUrl);
+          hint.textContent = 'URL copied! Paste into your calendar app’s "Add by URL" option.';
+          hint.style.color = 'var(--accent)';
+          return;
+        } catch (err) { /* fall through to manual */ }
+      }
+      hint.textContent = icsUrl;
+      hint.style.color = 'var(--text-muted)';
+    });
   }
 
   // --- Theme ---

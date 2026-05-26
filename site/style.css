@@ -318,6 +318,90 @@ a:hover {
   color: var(--text-primary);
 }
 
+/* --- Subscribe Section --- */
+.subscribe-section {
+  background: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-left: 4px solid var(--accent);
+  border-radius: var(--radius-md);
+  padding: 18px 20px;
+  margin-bottom: 16px;
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+}
+
+.subscribe-section h2 {
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0 0 6px;
+}
+
+.subscribe-section > p {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  margin: 0 0 14px;
+}
+
+.subscribe-buttons {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.subscribe-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 18px;
+  background: var(--accent);
+  color: #fff;
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color 0.15s ease, color 0.15s ease;
+  font-family: inherit;
+}
+
+.subscribe-btn:hover {
+  background: var(--accent-hover);
+  color: #fff;
+}
+
+.subscribe-btn.secondary {
+  background: transparent;
+  color: var(--accent);
+}
+
+.subscribe-btn.secondary:hover {
+  background: var(--accent-light);
+  color: var(--accent);
+}
+
+.subscribe-howto {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin: 12px auto 0;
+  max-width: 460px;
+  line-height: 1.5;
+}
+
+.subscribe-howto strong {
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+.subscribe-hint {
+  font-size: 0.8rem;
+  margin-top: 8px;
+  min-height: 1.2em;
+  color: var(--text-muted);
+}
+
 /* --- Event Cards --- */
 .events-container {
   display: grid;

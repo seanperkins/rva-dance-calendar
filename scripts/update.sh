@@ -165,6 +165,14 @@ rm -f "$EVENTS_ARRAY_TMP" "${PREV_ARRAY_TMP:-}" "$PREV_EVENTS"
 
 log "Regression check passed"
 
+# ─── ICS Feed ────────────────────────────────────────────────────────────────
+
+log "Generating calendar.ics..."
+
+if ! python3 "$SCRIPT_DIR/generate_ics.py"; then
+  log "WARNING: generate_ics.py failed — ICS feed will be stale"
+fi
+
 # ─── Git Commit and Push ────────────────────────────────────────────────────
 
 log "Committing changes..."
