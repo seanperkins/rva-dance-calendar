@@ -5,12 +5,24 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>RVA Dance Calendar</title>
   <meta name="description" content="Richmond, VA social dance events — salsa, swing, ballroom, contra, bachata, and more.">
+  <link rel="icon" type="image/png" href="assets/logo.png">
+  <link rel="apple-touch-icon" href="assets/logo.png">
+  <meta name="theme-color" content="#6c3fc5">
+  <meta property="og:title" content="RVA Dance Calendar">
+  <meta property="og:description" content="Social dance events in Richmond, VA — subscribe, filter, browse.">
+  <meta property="og:image" content="assets/logo.png">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header class="site-header">
     <div class="header-inner">
-      <h1 class="site-title">RVA Dance Calendar</h1>
+      <a class="site-brand" href="./" aria-label="RVA Dance Calendar home">
+        <img class="site-logo" src="assets/logo.png" alt="" width="48" height="48">
+        <span class="site-title">
+          <span class="site-title-main">RVA Dance</span>
+          <span class="site-title-sub">Calendar</span>
+        </span>
+      </a>
       <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark/light mode">
         <span class="theme-icon-light">&#9788;</span>
         <span class="theme-icon-dark">&#9790;</span>
@@ -25,22 +37,28 @@
 
   <main class="main-content">
     <!-- Calendar Subscription -->
-    <section class="subscribe-section" aria-labelledby="subscribe-heading">
-      <h2 id="subscribe-heading">Subscribe to Calendar</h2>
-      <p>Adds a live feed of every event to your calendar app &mdash; new dates appear automatically as venues add them.</p>
-      <div class="subscribe-picker">
-        <label for="feed-picker">Feed:</label>
-        <select id="feed-picker" aria-label="Choose which events to include">
-          <option value="calendar.ics">All events</option>
-        </select>
+    <details class="subscribe-section" id="subscribe-section" open>
+      <summary class="subscribe-summary">
+        <span class="subscribe-summary-text">Subscribe to Calendar</span>
+        <span class="subscribe-summary-hint">add a live feed to Apple, Google, Outlook…</span>
+        <span class="subscribe-summary-chevron" aria-hidden="true">&#x25BE;</span>
+      </summary>
+      <div class="subscribe-body">
+        <p>Adds a live feed of every event to your calendar app &mdash; new dates appear automatically as venues add them.</p>
+        <div class="subscribe-picker">
+          <label for="feed-picker">Feed:</label>
+          <select id="feed-picker" aria-label="Choose which events to include">
+            <option value="calendar.ics">All events</option>
+          </select>
+        </div>
+        <div class="subscribe-buttons">
+          <a href="#" class="subscribe-btn" id="subscribe-btn">Subscribe</a>
+          <button class="subscribe-btn secondary" id="copy-url-btn" type="button">Copy URL</button>
+        </div>
+        <p class="subscribe-howto"><strong>Subscribe</strong> works with Apple Calendar and Outlook. For Google Calendar, tap <strong>Copy URL</strong> and paste it into Settings &rarr; Add calendar &rarr; From URL.</p>
+        <p class="subscribe-hint" id="subscribe-hint" aria-live="polite"></p>
       </div>
-      <div class="subscribe-buttons">
-        <a href="#" class="subscribe-btn" id="subscribe-btn">Subscribe</a>
-        <button class="subscribe-btn secondary" id="copy-url-btn" type="button">Copy URL</button>
-      </div>
-      <p class="subscribe-howto"><strong>Subscribe</strong> works with Apple Calendar and Outlook. For Google Calendar, tap <strong>Copy URL</strong> and paste it into Settings &rarr; Add calendar &rarr; From URL.</p>
-      <p class="subscribe-hint" id="subscribe-hint" aria-live="polite"></p>
-    </section>
+    </details>
 
     <!-- Quick Filters -->
     <div class="quick-filters">

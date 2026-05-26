@@ -72,11 +72,25 @@
   }
 
   // --- Calendar Subscription ---
+  var SUBSCRIBE_OPEN_KEY = 'rva-dance-subscribe-open';
+
   function setupSubscribeLink() {
     var subscribeBtn = document.getElementById('subscribe-btn');
     var copyBtn = document.getElementById('copy-url-btn');
     var picker = document.getElementById('feed-picker');
     var hint = document.getElementById('subscribe-hint');
+    var section = document.getElementById('subscribe-section');
+
+    if (section) {
+      // Restore last open/closed state. Default is open (first-time users
+      // should discover the feature); once collapsed, stays collapsed.
+      var saved = localStorage.getItem(SUBSCRIBE_OPEN_KEY);
+      if (saved === 'closed') section.removeAttribute('open');
+      section.addEventListener('toggle', function () {
+        localStorage.setItem(SUBSCRIBE_OPEN_KEY, section.open ? 'open' : 'closed');
+      });
+    }
+
     if (!subscribeBtn || !copyBtn || !picker) return;
 
     var basePath = window.location.pathname;
