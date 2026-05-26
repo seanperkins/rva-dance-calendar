@@ -66,9 +66,160 @@
     initTheme();
     bindEvents();
     setupSubscribeLink();
+    setupDanceStyleMultiSelect();
     await loadEvents();
     readFiltersFromHash();
     applyFilters();
+  }
+
+  // --- Dance style multi-select dropdown ---
+  // Keeps the underlying <select multiple> as the source of truth (so existing
+  // change handlers and URL-hash sync code keep working) and layers a
+  // button + checkbox popover on top of it.
+  function setupDanceStyleMultiSelect() {
+    var select = filterDanceStyle;
+    if (!select) return;
+    var group = select.closest('.filter-group');
+    if (!group) return;
+
+    var wrap = document.createElement('div');
+    wrap.className = 'multi-select';
+
+    var trigger = document.createElement('button');
+    trigger.type = 'button';
+    trigger.className = 'multi-select-trigger';
+    trigger.setAttribute('aria-haspopup', 'true');
+    trigger.setAttribute('aria-expanded', 'false');
+    var labelSpan = document.createElement('span');
+    labelSpan.className = 'multi-select-label';
+    var chev = document.createElement('span');
+    chev.className = 'multi-select-chevron';
+    chev.setAttribute('aria-hidden', 'true');
+    chev.textContent = '▾';
+    trigger.appendChild(labelSpan);
+    trigger.appendChild(chev);
+
+    var panel = document.createElement('div');
+    panel.className = 'multi-select-panel';
+    panel.hidden = true;
+
+    var actions = document.createElement('div');
+    actions.className = 'multi-select-actions';
+    var clearBtn = document.createElement('button');
+    clearBtn.type = 'button';
+    clearBtn.className = 'multi-select-clear';
+    clearBtn.textContent = 'Clear';
+    actions.appendChild(clearBtn);
+    panel.appendChild(actions);
+
+    var list = document.createElement('div');
+    list.className = 'multi-select-options';
+    panel.appendChild(list);
+
+    var checkboxes = [];
+    for (var i = 0; i < select.options.length; i++) {
+      var opt = select.options[i];
+      var lbl = document.createElement('label');
+      lbl.className = 'multi-select-option';
+      var cb = document.createElement('input');
+      cb.type = 'checkbox';
+      cb.value = opt.value;
+      cb.checked = opt.selected;
+      var span = document.createElement('span');
+      span.textContent = opt.textContent;
+      lbl.appendChild(cb);
+      lbl.appendChild(span);
+      list.appendChild(lbl);
+      checkboxes.push(cb);
+
+      cb.addEventListener('change', function (ev) {
+        var v = ev.target.value;
+        for (var j = 0; j < select.options.length; j++) {
+          if (select.options[j].value === v) {
+            select.options[j].selected = ev.target.checked;
+            break;
+          }
+        }
+        select.dispatchEvent(new Event('change', { bubbles: true }));
+      });
+    }
+
+    clearBtn.addEventListener('click', function () {
+      var changed = false;
+      for (var i = 0; i < select.options.length; i++) {
+        if (select.options[i].selected) {
+          select.options[i].selected = false;
+          changed = true;
+        }
+      }
+      if (changed) {
+        checkboxes.forEach(function (c) { c.checked = false; });
+        select.dispatchEvent(new Event('change', { bubbles: true }));
+      }
+    });
+
+    function closePanel() {
+      panel.hidden = true;
+      trigger.setAttribute('aria-expanded', 'false');
+    }
+
+    trigger.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var wasOpen = !panel.hidden;
+      if (wasOpen) {
+        closePanel();
+      } else {
+        panel.hidden = false;
+        trigger.setAttribute('aria-expanded', 'true');
+      }
+    });
+
+    panel.addEventListener('click', function (e) { e.stopPropagation(); });
+
+    document.addEventListener('click', function (e) {
+      if (!wrap.contains(e.target)) closePanel();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !panel.hidden) {
+        closePanel();
+        trigger.focus();
+      }
+    });
+
+    function updateTriggerLabel() {
+      var sel = [];
+      for (var i = 0; i < select.options.length; i++) {
+        if (select.options[i].selected) sel.push(select.options[i].textContent);
+      }
+      if (sel.length === 0) {
+        labelSpan.textContent = 'All styles';
+        trigger.classList.remove('has-selection');
+      } else if (sel.length === 1) {
+        labelSpan.textContent = sel[0];
+        trigger.classList.add('has-selection');
+      } else if (sel.length === 2) {
+        labelSpan.textContent = sel.join(', ');
+        trigger.classList.add('has-selection');
+      } else {
+        labelSpan.textContent = sel[0] + ' +' + (sel.length - 1);
+        trigger.classList.add('has-selection');
+      }
+    }
+
+    // Re-sync checkbox state whenever the underlying select changes (e.g.
+    // from URL-hash restoration, or a Clear from elsewhere).
+    select.addEventListener('change', function () {
+      for (var i = 0; i < checkboxes.length; i++) {
+        checkboxes[i].checked = select.options[i].selected;
+      }
+      updateTriggerLabel();
+    });
+
+    select.classList.add('visually-hidden');
+    wrap.appendChild(trigger);
+    wrap.appendChild(panel);
+    group.appendChild(wrap);
+    updateTriggerLabel();
   }
 
   // --- Calendar Subscription ---
