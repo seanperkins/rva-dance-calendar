@@ -321,7 +321,10 @@ a:hover {
 /* --- Event Cards --- */
 .events-container {
   display: grid;
+  grid-template-columns: 1fr;
   gap: 12px;
+  max-width: 800px;
+  margin: 0 auto;
 }
 
 .event-card {
@@ -655,10 +658,6 @@ a:hover {
     min-width: 160px;
   }
 
-  .events-container {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
   .cal-day {
     min-height: 80px;
   }
@@ -670,10 +669,6 @@ a:hover {
 
 /* Desktop (1024px+) */
 @media (min-width: 1024px) {
-  .events-container {
-    grid-template-columns: repeat(3, 1fr);
-  }
-
   .filter-bar {
     gap: 16px;
   }
