@@ -75,8 +75,9 @@
   function setupSubscribeLink() {
     var subscribeBtn = document.getElementById('subscribe-btn');
     var copyBtn = document.getElementById('copy-url-btn');
+    var picker = document.getElementById('feed-picker');
     var hint = document.getElementById('subscribe-hint');
-    if (!subscribeBtn || !copyBtn) return;
+    if (!subscribeBtn || !copyBtn || !picker) return;
 
     var basePath = window.location.pathname;
     if (basePath.endsWith('/')) {
@@ -84,21 +85,51 @@
     } else if (basePath.indexOf('.') !== -1) {
       basePath = basePath.replace(/\/[^/]*$/, '');
     }
-    var icsUrl = window.location.origin + basePath + '/data/calendar.ics';
-    var webcalUrl = icsUrl.replace(/^https?:/, 'webcal:');
+    var feedsBase = window.location.origin + basePath + '/data/';
 
-    subscribeBtn.href = webcalUrl;
+    function urlsForCurrent() {
+      var ics = feedsBase + picker.value;
+      var webcal = ics.replace(/^https?:/, 'webcal:');
+      return { ics: ics, webcal: webcal };
+    }
+
+    function refreshButtons() {
+      var u = urlsForCurrent();
+      subscribeBtn.href = u.webcal;
+      hint.textContent = '';
+    }
+
+    // Populate picker from feeds.json. Falls back to the inline default if
+    // the manifest is missing (e.g. first deploy before generate_ics ran).
+    fetch('data/feeds.json')
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (feeds) {
+        if (!Array.isArray(feeds) || feeds.length === 0) return;
+        picker.textContent = '';
+        feeds.forEach(function (f) {
+          var opt = document.createElement('option');
+          opt.value = f.file;
+          var countSuffix = (f.count === 0) ? ' — none yet' : ' (' + f.count + ')';
+          opt.textContent = f.name + countSuffix;
+          picker.appendChild(opt);
+        });
+      })
+      .catch(function () { /* keep inline default option */ })
+      .finally(refreshButtons);
+
+    picker.addEventListener('change', refreshButtons);
 
     copyBtn.addEventListener('click', async function () {
+      var u = urlsForCurrent();
       if (navigator.clipboard && navigator.clipboard.writeText) {
         try {
-          await navigator.clipboard.writeText(icsUrl);
+          await navigator.clipboard.writeText(u.ics);
           hint.textContent = 'URL copied! Paste into your calendar app’s "Add by URL" option.';
           hint.style.color = 'var(--accent)';
           return;
         } catch (err) { /* fall through to manual */ }
       }
-      hint.textContent = icsUrl;
+      hint.textContent = u.ics;
       hint.style.color = 'var(--text-muted)';
     });
   }

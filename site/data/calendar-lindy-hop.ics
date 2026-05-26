@@ -1,0 +1,61 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//RVA Dance Calendar//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:RVA Dance — Lindy Hop only
+X-WR-CALDESC:Social dance events in Richmond, VA
+X-WR-TIMEZONE:America/New_York
+BEGIN:VEVENT
+UID:2026-05-27-1930-westendballroom-wednesdayswingdanceclass-8f5d4d@rvadance
+DTSTAMP:20260526T171753Z
+DTSTART:20260527T193000
+DTEND:20260527T213000
+SUMMARY:Wednesday Swing Dance Classes
+LOCATION:West End Ballroom\, 2300 John Rolfe Pkwy\, Richmond\, VA 23233
+DESCRIPTION:Recurring weekly dance event at West End Ballroom. Wednesday Sw
+ ing Dance Classes.\n\nClass • East Coast Swing\, Lindy Hop\n\nCost: See we
+ bsite\n\nMore info: https://www.westendballroom.org/wed-swing
+URL:https://www.westendballroom.org/wed-swing
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-06-03-1930-westendballroom-wednesdayswingdanceclass-8f5d4d@rvadance
+DTSTAMP:20260526T171753Z
+DTSTART:20260603T193000
+DTEND:20260603T213000
+SUMMARY:Wednesday Swing Dance Classes
+LOCATION:West End Ballroom\, 2300 John Rolfe Pkwy\, Richmond\, VA 23233
+DESCRIPTION:Recurring weekly dance event at West End Ballroom. Wednesday Sw
+ ing Dance Classes.\n\nClass • East Coast Swing\, Lindy Hop\n\nCost: See we
+ bsite\n\nMore info: https://www.westendballroom.org/wed-swing
+URL:https://www.westendballroom.org/wed-swing
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-06-10-1930-westendballroom-wednesdayswingdanceclass-8f5d4d@rvadance
+DTSTAMP:20260526T171753Z
+DTSTART:20260610T193000
+DTEND:20260610T213000
+SUMMARY:Wednesday Swing Dance Classes
+LOCATION:West End Ballroom\, 2300 John Rolfe Pkwy\, Richmond\, VA 23233
+DESCRIPTION:Recurring weekly dance event at West End Ballroom. Wednesday Sw
+ ing Dance Classes.\n\nClass • East Coast Swing\, Lindy Hop\n\nCost: See we
+ bsite\n\nMore info: https://www.westendballroom.org/wed-swing
+URL:https://www.westendballroom.org/wed-swing
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-06-17-1930-westendballroom-wednesdayswingdanceclass-8f5d4d@rvadance
+DTSTAMP:20260526T171753Z
+DTSTART:20260617T193000
+DTEND:20260617T213000
+SUMMARY:Wednesday Swing Dance Classes
+LOCATION:West End Ballroom\, 2300 John Rolfe Pkwy\, Richmond\, VA 23233
+DESCRIPTION:Recurring weekly dance event at West End Ballroom. Wednesday Sw
+ ing Dance Classes.\n\nClass • East Coast Swing\, Lindy Hop\n\nCost: See we
+ bsite\n\nMore info: https://www.westendballroom.org/wed-swing
+URL:https://www.westendballroom.org/wed-swing
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

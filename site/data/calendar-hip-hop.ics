@@ -1,0 +1,9 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//RVA Dance Calendar//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:RVA Dance — Hip-Hop only
+X-WR-CALDESC:Social dance events in Richmond, VA
+X-WR-TIMEZONE:America/New_York
+END:VCALENDAR

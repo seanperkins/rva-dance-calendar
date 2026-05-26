@@ -28,6 +28,12 @@
     <section class="subscribe-section" aria-labelledby="subscribe-heading">
       <h2 id="subscribe-heading">Subscribe to Calendar</h2>
       <p>Adds a live feed of every event to your calendar app &mdash; new dates appear automatically as venues add them.</p>
+      <div class="subscribe-picker">
+        <label for="feed-picker">Feed:</label>
+        <select id="feed-picker" aria-label="Choose which events to include">
+          <option value="calendar.ics">All events</option>
+        </select>
+      </div>
       <div class="subscribe-buttons">
         <a href="#" class="subscribe-btn" id="subscribe-btn">Subscribe</a>
         <button class="subscribe-btn secondary" id="copy-url-btn" type="button">Copy URL</button>

@@ -1,0 +1,225 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//RVA Dance Calendar//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:RVA Dance — East Coast Swing only
+X-WR-CALDESC:Social dance events in Richmond, VA
+X-WR-TIMEZONE:America/New_York
+BEGIN:VEVENT
+UID:2026-05-27-1930-westendballroom-wednesdayswingdanceclass-8f5d4d@rvadance
+DTSTAMP:20260526T171753Z
+DTSTART:20260527T193000
+DTEND:20260527T213000
+SUMMARY:Wednesday Swing Dance Classes
+LOCATION:West End Ballroom\, 2300 John Rolfe Pkwy\, Richmond\, VA 23233
+DESCRIPTION:Recurring weekly dance event at West End Ballroom. Wednesday Sw
+ ing Dance Classes.\n\nClass • East Coast Swing\, Lindy Hop\n\nCost: See we
+ bsite\n\nMore info: https://www.westendballroom.org/wed-swing
+URL:https://www.westendballroom.org/wed-swing
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-05-29-1930-westendballroom-fridayclasspractice-d90d7c@rvadance
+DTSTAMP:20260526T171753Z
+DTSTART:20260529T193000
+DTEND:20260529T213000
+SUMMARY:Friday Class & Practice
+LOCATION:West End Ballroom\, 2300 John Rolfe Pkwy\, Richmond\, VA 23233
+DESCRIPTION:Recurring weekly dance event at West End Ballroom. Friday Class
+  & Practice.\n\nClass • Ballroom\, Salsa\, East Coast Swing\n\nCost: See w
+ ebsite\n\nMore info: https://www.westendballroom.org/fri-730pm-class-a-pra
+ ctice
+URL:https://www.westendballroom.org/fri-730pm-class-a-practice
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-05-31-1930-westendballroom-sundaysocialdances-68bd54@rvadance
+DTSTAMP:20260526T171753Z
+DTSTART:20260531T193000
+DTEND:20260531T213000
+SUMMARY:Sunday Social Dances
+LOCATION:West End Ballroom\, 2300 John Rolfe Pkwy\, Richmond\, VA 23233
+DESCRIPTION:Recurring weekly dance event at West End Ballroom. Sunday Socia
+ l Dances.\n\nSocial • Ballroom\, Salsa\, East Coast Swing\n\nCost: See web
+ site\n\nMore info: https://www.westendballroom.org/sun-social-dances
+URL:https://www.westendballroom.org/sun-social-dances
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-05-31-1930-westendballroom-sundaybeginnerballroomda-ba19aa@rvadance
+DTSTAMP:20260526T171753Z
+DTSTART:20260531T193000
+DTEND:20260531T213000
+SUMMARY:Sunday Beginner Ballroom Dance Class
+LOCATION:West End Ballroom\, 2300 John Rolfe Pkwy\, Richmond\, VA 23233
+DESCRIPTION:Recurring weekly dance event at West End Ballroom. Sunday Begin
+ ner Ballroom Dance Class.\n\nClass • Ballroom\, Salsa\, East Coast Swing •
+  Beginner\n\nCost: $10 per person\n\nMore info: https://www.westendballroo
+ m.org/sun-730-serious-students
+URL:https://www.westendballroom.org/sun-730-serious-students
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-06-03-1930-westendballroom-wednesdayswingdanceclass-8f5d4d@rvadance
+DTSTAMP:20260526T171753Z
+DTSTART:20260603T193000
+DTEND:20260603T213000
+SUMMARY:Wednesday Swing Dance Classes
+LOCATION:West End Ballroom\, 2300 John Rolfe Pkwy\, Richmond\, VA 23233
+DESCRIPTION:Recurring weekly dance event at West End Ballroom. Wednesday Sw
+ ing Dance Classes.\n\nClass • East Coast Swing\, Lindy Hop\n\nCost: See we
+ bsite\n\nMore info: https://www.westendballroom.org/wed-swing
+URL:https://www.westendballroom.org/wed-swing
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-06-05-1930-westendballroom-fridayclasspractice-d90d7c@rvadance
+DTSTAMP:20260526T171753Z
+DTSTART:20260605T193000
+DTEND:20260605T213000
+SUMMARY:Friday Class & Practice
+LOCATION:West End Ballroom\, 2300 John Rolfe Pkwy\, Richmond\, VA 23233
+DESCRIPTION:Recurring weekly dance event at West End Ballroom. Friday Class
+  & Practice.\n\nClass • Ballroom\, Salsa\, East Coast Swing\n\nCost: See w
+ ebsite\n\nMore info: https://www.westendballroom.org/fri-730pm-class-a-pra
+ ctice
+URL:https://www.westendballroom.org/fri-730pm-class-a-practice
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-06-07-1930-westendballroom-sundaysocialdances-68bd54@rvadance
+DTSTAMP:20260526T171753Z
+DTSTART:20260607T193000
+DTEND:20260607T213000
+SUMMARY:Sunday Social Dances
+LOCATION:West End Ballroom\, 2300 John Rolfe Pkwy\, Richmond\, VA 23233
+DESCRIPTION:Recurring weekly dance event at West End Ballroom. Sunday Socia
+ l Dances.\n\nSocial • Ballroom\, Salsa\, East Coast Swing\n\nCost: See web
+ site\n\nMore info: https://www.westendballroom.org/sun-social-dances
+URL:https://www.westendballroom.org/sun-social-dances
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-06-07-1930-westendballroom-sundaybeginnerballroomda-ba19aa@rvadance
+DTSTAMP:20260526T171753Z
+DTSTART:20260607T193000
+DTEND:20260607T213000
+SUMMARY:Sunday Beginner Ballroom Dance Class
+LOCATION:West End Ballroom\, 2300 John Rolfe Pkwy\, Richmond\, VA 23233
+DESCRIPTION:Recurring weekly dance event at West End Ballroom. Sunday Begin
+ ner Ballroom Dance Class.\n\nClass • Ballroom\, Salsa\, East Coast Swing •
+  Beginner\n\nCost: $10 per person\n\nMore info: https://www.westendballroo
+ m.org/sun-730-serious-students
+URL:https://www.westendballroom.org/sun-730-serious-students
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-06-10-1930-westendballroom-wednesdayswingdanceclass-8f5d4d@rvadance
+DTSTAMP:20260526T171753Z
+DTSTART:20260610T193000
+DTEND:20260610T213000
+SUMMARY:Wednesday Swing Dance Classes
+LOCATION:West End Ballroom\, 2300 John Rolfe Pkwy\, Richmond\, VA 23233
+DESCRIPTION:Recurring weekly dance event at West End Ballroom. Wednesday Sw
+ ing Dance Classes.\n\nClass • East Coast Swing\, Lindy Hop\n\nCost: See we
+ bsite\n\nMore info: https://www.westendballroom.org/wed-swing
+URL:https://www.westendballroom.org/wed-swing
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-06-12-1930-westendballroom-fridayclasspractice-d90d7c@rvadance
+DTSTAMP:20260526T171753Z
+DTSTART:20260612T193000
+DTEND:20260612T213000
+SUMMARY:Friday Class & Practice
+LOCATION:West End Ballroom\, 2300 John Rolfe Pkwy\, Richmond\, VA 23233
+DESCRIPTION:Recurring weekly dance event at West End Ballroom. Friday Class
+  & Practice.\n\nClass • Ballroom\, Salsa\, East Coast Swing\n\nCost: See w
+ ebsite\n\nMore info: https://www.westendballroom.org/fri-730pm-class-a-pra
+ ctice
+URL:https://www.westendballroom.org/fri-730pm-class-a-practice
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-06-14-1930-westendballroom-sundaysocialdances-68bd54@rvadance
+DTSTAMP:20260526T171753Z
+DTSTART:20260614T193000
+DTEND:20260614T213000
+SUMMARY:Sunday Social Dances
+LOCATION:West End Ballroom\, 2300 John Rolfe Pkwy\, Richmond\, VA 23233
+DESCRIPTION:Recurring weekly dance event at West End Ballroom. Sunday Socia
+ l Dances.\n\nSocial • Ballroom\, Salsa\, East Coast Swing\n\nCost: See web
+ site\n\nMore info: https://www.westendballroom.org/sun-social-dances
+URL:https://www.westendballroom.org/sun-social-dances
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-06-14-1930-westendballroom-sundaybeginnerballroomda-ba19aa@rvadance
+DTSTAMP:20260526T171753Z
+DTSTART:20260614T193000
+DTEND:20260614T213000
+SUMMARY:Sunday Beginner Ballroom Dance Class
+LOCATION:West End Ballroom\, 2300 John Rolfe Pkwy\, Richmond\, VA 23233
+DESCRIPTION:Recurring weekly dance event at West End Ballroom. Sunday Begin
+ ner Ballroom Dance Class.\n\nClass • Ballroom\, Salsa\, East Coast Swing •
+  Beginner\n\nCost: $10 per person\n\nMore info: https://www.westendballroo
+ m.org/sun-730-serious-students
+URL:https://www.westendballroom.org/sun-730-serious-students
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-06-17-1930-westendballroom-wednesdayswingdanceclass-8f5d4d@rvadance
+DTSTAMP:20260526T171753Z
+DTSTART:20260617T193000
+DTEND:20260617T213000
+SUMMARY:Wednesday Swing Dance Classes
+LOCATION:West End Ballroom\, 2300 John Rolfe Pkwy\, Richmond\, VA 23233
+DESCRIPTION:Recurring weekly dance event at West End Ballroom. Wednesday Sw
+ ing Dance Classes.\n\nClass • East Coast Swing\, Lindy Hop\n\nCost: See we
+ bsite\n\nMore info: https://www.westendballroom.org/wed-swing
+URL:https://www.westendballroom.org/wed-swing
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-06-19-1930-westendballroom-fridayclasspractice-d90d7c@rvadance
+DTSTAMP:20260526T171753Z
+DTSTART:20260619T193000
+DTEND:20260619T213000
+SUMMARY:Friday Class & Practice
+LOCATION:West End Ballroom\, 2300 John Rolfe Pkwy\, Richmond\, VA 23233
+DESCRIPTION:Recurring weekly dance event at West End Ballroom. Friday Class
+  & Practice.\n\nClass • Ballroom\, Salsa\, East Coast Swing\n\nCost: See w
+ ebsite\n\nMore info: https://www.westendballroom.org/fri-730pm-class-a-pra
+ ctice
+URL:https://www.westendballroom.org/fri-730pm-class-a-practice
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-06-21-1930-westendballroom-sundaysocialdances-68bd54@rvadance
+DTSTAMP:20260526T171753Z
+DTSTART:20260621T193000
+DTEND:20260621T213000
+SUMMARY:Sunday Social Dances
+LOCATION:West End Ballroom\, 2300 John Rolfe Pkwy\, Richmond\, VA 23233
+DESCRIPTION:Recurring weekly dance event at West End Ballroom. Sunday Socia
+ l Dances.\n\nSocial • Ballroom\, Salsa\, East Coast Swing\n\nCost: See web
+ site\n\nMore info: https://www.westendballroom.org/sun-social-dances
+URL:https://www.westendballroom.org/sun-social-dances
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-06-21-1930-westendballroom-sundaybeginnerballroomda-ba19aa@rvadance
+DTSTAMP:20260526T171753Z
+DTSTART:20260621T193000
+DTEND:20260621T213000
+SUMMARY:Sunday Beginner Ballroom Dance Class
+LOCATION:West End Ballroom\, 2300 John Rolfe Pkwy\, Richmond\, VA 23233
+DESCRIPTION:Recurring weekly dance event at West End Ballroom. Sunday Begin
+ ner Ballroom Dance Class.\n\nClass • Ballroom\, Salsa\, East Coast Swing •
+  Beginner\n\nCost: $10 per person\n\nMore info: https://www.westendballroo
+ m.org/sun-730-serious-students
+URL:https://www.westendballroom.org/sun-730-serious-students
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

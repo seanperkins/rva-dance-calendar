@@ -343,6 +343,28 @@ a:hover {
   margin: 0 0 14px;
 }
 
+.subscribe-picker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.subscribe-picker select {
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: 6px 10px;
+  font-size: 0.9rem;
+  font-family: inherit;
+  cursor: pointer;
+  max-width: 100%;
+}
+
 .subscribe-buttons {
   display: flex;
   gap: 10px;

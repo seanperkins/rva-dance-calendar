@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
-"""Generate site/data/calendar.ics from site/data/events.json.
+"""Generate ICS calendar feeds from site/data/events.json.
 
-Produces a single VCALENDAR file with one VEVENT per event so users can
-subscribe to a live feed from Apple Calendar, Google Calendar, Outlook, etc.
+Writes one master feed (calendar.ics) plus one feed per dance style and a
+handful of curated combos (latin, swing, ballroom, country). The frontend
+loads feeds.json to populate the subscribe picker, so adding a new feed
+only requires editing the FEEDS table below.
 """
 import hashlib
 import json
@@ -12,7 +14,40 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 EVENTS_PATH = ROOT / "site" / "data" / "events.json"
-ICS_PATH = ROOT / "site" / "data" / "calendar.ics"
+DATA_DIR = ROOT / "site" / "data"
+
+# Feed definitions. `styles=None` means "include every event".
+# Adding a new feed: append a row and re-run. The picker auto-updates.
+FEEDS = [
+    {"slug": None,            "name": "All events",         "file": "calendar.ics",            "styles": None},
+
+    # Curated combos (broad scenes that often overlap)
+    {"slug": "latin",         "name": "Latin (Salsa + Bachata + Kizomba + Zouk)",
+                                                            "file": "calendar-latin.ics",      "styles": ["salsa", "bachata", "kizomba", "zouk"]},
+    {"slug": "swing",         "name": "Swing (Lindy + ECS + WCS + Blues)",
+                                                            "file": "calendar-swing.ics",      "styles": ["lindy-hop", "east-coast-swing", "west-coast-swing", "blues"]},
+    {"slug": "ballroom",      "name": "Ballroom + Tango",   "file": "calendar-ballroom.ics",   "styles": ["ballroom", "tango"]},
+    {"slug": "country",       "name": "Country (Two-Step + Line + Carolina Shag)",
+                                                            "file": "calendar-country.ics",    "styles": ["two-step", "line-dancing", "carolina-shag"]},
+
+    # Single-style feeds
+    {"slug": "salsa",         "name": "Salsa only",         "file": "calendar-salsa.ics",      "styles": ["salsa"]},
+    {"slug": "bachata",       "name": "Bachata only",       "file": "calendar-bachata.ics",    "styles": ["bachata"]},
+    {"slug": "kizomba",       "name": "Kizomba only",       "file": "calendar-kizomba.ics",    "styles": ["kizomba"]},
+    {"slug": "zouk",          "name": "Zouk only",          "file": "calendar-zouk.ics",       "styles": ["zouk"]},
+    {"slug": "lindy-hop",     "name": "Lindy Hop only",     "file": "calendar-lindy-hop.ics",  "styles": ["lindy-hop"]},
+    {"slug": "east-coast-swing", "name": "East Coast Swing only", "file": "calendar-east-coast-swing.ics", "styles": ["east-coast-swing"]},
+    {"slug": "west-coast-swing", "name": "West Coast Swing only", "file": "calendar-west-coast-swing.ics", "styles": ["west-coast-swing"]},
+    {"slug": "blues",         "name": "Blues only",         "file": "calendar-blues.ics",      "styles": ["blues"]},
+    {"slug": "tango",         "name": "Tango only",         "file": "calendar-tango.ics",      "styles": ["tango"]},
+    {"slug": "contra",        "name": "Contra only",        "file": "calendar-contra.ics",     "styles": ["contra"]},
+    {"slug": "two-step",      "name": "Two-Step only",      "file": "calendar-two-step.ics",   "styles": ["two-step"]},
+    {"slug": "line-dancing",  "name": "Line Dancing only",  "file": "calendar-line-dancing.ics", "styles": ["line-dancing"]},
+    {"slug": "carolina-shag", "name": "Carolina Shag only", "file": "calendar-carolina-shag.ics", "styles": ["carolina-shag"]},
+    {"slug": "hip-hop",       "name": "Hip-Hop only",       "file": "calendar-hip-hop.ics",    "styles": ["hip-hop"]},
+    {"slug": "hustle",        "name": "Hustle only",        "file": "calendar-hustle.ics",     "styles": ["hustle"]},
+    {"slug": "fusion",        "name": "Fusion only",        "file": "calendar-fusion.ics",     "styles": ["fusion"]},
+]
 
 
 def escape_ics(s):
@@ -122,9 +157,22 @@ def event_lines(event):
     return lines
 
 
-def main():
-    data = json.loads(EVENTS_PATH.read_text())
-    events = data.get("events", [])
+def event_matches(event, style_filter):
+    """Return True if `event` should be included in a feed filtered to `style_filter`.
+
+    `style_filter` is None (all events) or a list of dance style slugs.
+    """
+    if style_filter is None:
+        return True
+    event_styles = event.get("danceStyles") or []
+    target = set(style_filter)
+    return any(s in target for s in event_styles)
+
+
+def render_feed(events, feed):
+    cal_name = "RVA Dance"
+    if feed["slug"]:
+        cal_name = f"RVA Dance — {feed['name']}"
 
     lines = [
         "BEGIN:VCALENDAR",
@@ -132,21 +180,43 @@ def main():
         "PRODID:-//RVA Dance Calendar//EN",
         "CALSCALE:GREGORIAN",
         "METHOD:PUBLISH",
-        "X-WR-CALNAME:RVA Dance",
+        f"X-WR-CALNAME:{escape_ics(cal_name)}",
         "X-WR-CALDESC:Social dance events in Richmond, VA",
         "X-WR-TIMEZONE:America/New_York",
     ]
 
-    written = 0
+    count = 0
     for event in events:
-        event_block = event_lines(event)
-        if event_block:
-            lines.extend(event_block)
-            written += 1
+        if not event_matches(event, feed["styles"]):
+            continue
+        block = event_lines(event)
+        if block:
+            lines.extend(block)
+            count += 1
 
     lines.append("END:VCALENDAR")
-    ICS_PATH.write_text("\r\n".join(lines) + "\r\n")
-    print(f"Wrote {written} events to {ICS_PATH}")
+    return "\r\n".join(lines) + "\r\n", count
+
+
+def main():
+    data = json.loads(EVENTS_PATH.read_text())
+    events = data.get("events", [])
+
+    manifest = []
+    for feed in FEEDS:
+        body, count = render_feed(events, feed)
+        out_path = DATA_DIR / feed["file"]
+        out_path.write_text(body)
+        manifest.append({
+            "slug": feed["slug"],
+            "name": feed["name"],
+            "file": feed["file"],
+            "count": count,
+        })
+        print(f"  {feed['file']:42s}  {count} event(s)")
+
+    (DATA_DIR / "feeds.json").write_text(json.dumps(manifest, indent=2) + "\n")
+    print(f"\nWrote {len(FEEDS)} ICS feeds + feeds.json")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,128 @@
+[
+  {
+    "slug": null,
+    "name": "All events",
+    "file": "calendar.ics",
+    "count": 33
+  },
+  {
+    "slug": "latin",
+    "name": "Latin (Salsa + Bachata + Kizomba + Zouk)",
+    "file": "calendar-latin.ics",
+    "count": 16
+  },
+  {
+    "slug": "swing",
+    "name": "Swing (Lindy + ECS + WCS + Blues)",
+    "file": "calendar-swing.ics",
+    "count": 16
+  },
+  {
+    "slug": "ballroom",
+    "name": "Ballroom + Tango",
+    "file": "calendar-ballroom.ics",
+    "count": 16
+  },
+  {
+    "slug": "country",
+    "name": "Country (Two-Step + Line + Carolina Shag)",
+    "file": "calendar-country.ics",
+    "count": 0
+  },
+  {
+    "slug": "salsa",
+    "name": "Salsa only",
+    "file": "calendar-salsa.ics",
+    "count": 16
+  },
+  {
+    "slug": "bachata",
+    "name": "Bachata only",
+    "file": "calendar-bachata.ics",
+    "count": 0
+  },
+  {
+    "slug": "kizomba",
+    "name": "Kizomba only",
+    "file": "calendar-kizomba.ics",
+    "count": 0
+  },
+  {
+    "slug": "zouk",
+    "name": "Zouk only",
+    "file": "calendar-zouk.ics",
+    "count": 0
+  },
+  {
+    "slug": "lindy-hop",
+    "name": "Lindy Hop only",
+    "file": "calendar-lindy-hop.ics",
+    "count": 4
+  },
+  {
+    "slug": "east-coast-swing",
+    "name": "East Coast Swing only",
+    "file": "calendar-east-coast-swing.ics",
+    "count": 16
+  },
+  {
+    "slug": "west-coast-swing",
+    "name": "West Coast Swing only",
+    "file": "calendar-west-coast-swing.ics",
+    "count": 0
+  },
+  {
+    "slug": "blues",
+    "name": "Blues only",
+    "file": "calendar-blues.ics",
+    "count": 0
+  },
+  {
+    "slug": "tango",
+    "name": "Tango only",
+    "file": "calendar-tango.ics",
+    "count": 0
+  },
+  {
+    "slug": "contra",
+    "name": "Contra only",
+    "file": "calendar-contra.ics",
+    "count": 9
+  },
+  {
+    "slug": "two-step",
+    "name": "Two-Step only",
+    "file": "calendar-two-step.ics",
+    "count": 0
+  },
+  {
+    "slug": "line-dancing",
+    "name": "Line Dancing only",
+    "file": "calendar-line-dancing.ics",
+    "count": 0
+  },
+  {
+    "slug": "carolina-shag",
+    "name": "Carolina Shag only",
+    "file": "calendar-carolina-shag.ics",
+    "count": 0
+  },
+  {
+    "slug": "hip-hop",
+    "name": "Hip-Hop only",
+    "file": "calendar-hip-hop.ics",
+    "count": 0
+  },
+  {
+    "slug": "hustle",
+    "name": "Hustle only",
+    "file": "calendar-hustle.ics",
+    "count": 0
+  },
+  {
+    "slug": "fusion",
+    "name": "Fusion only",
+    "file": "calendar-fusion.ics",
+    "count": 0
+  }
+]
