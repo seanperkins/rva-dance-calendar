@@ -1,4 +1,4 @@
-# CLAUDE.md — RVA Dance Calendar
+# AGENTS.md — RVA Dance Calendar
 
 ## Project Description
 
@@ -42,7 +42,7 @@ python3 scripts/merge.py
 
 ```
 rva-dance-calendar/
-├── CLAUDE.md                    # This file — project instructions
+├── AGENTS.md                    # This file — project instructions
 ├── scripts/
 │   ├── scrape-prompt.md         # Scraping instructions for Claude CLI
 │   ├── update.sh                # Orchestrator: scrape -> validate -> merge -> commit -> push
