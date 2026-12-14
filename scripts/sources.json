@@ -160,7 +160,8 @@
     "eventLinkSelector": null,
     "extractor": "parkrva-salsa.js",
     "allowedDomains": [
-      "thepark.com"
+      "thepark.com",
+      "eventbrite.com"
     ],
     "defaultLocation": "The Park RVA",
     "defaultAddress": "1407 Cummings Drive, Richmond, VA 23220",

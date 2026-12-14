@@ -5,3 +5,6 @@ __pycache__/
 scrape.log
 *.tmp.json
 site/data/events.json.prev
+.cache/
+*.tmp
+.rva-tmp-*

@@ -17,5 +17,7 @@ facts:
 ---
 
 - Aggregates Richmond social dance events using per-source headless Playwright extractors and deduplicated recurring-event projection.
-- Runs a self-healing repair loop guarded by `node --check` whenever a venue changes its page markup.
+- Runs on the shared `rva_calendar_core` package, whose repair loop checks each rewritten extractor before it is saved.
+- Records per-source health and refreshes twice a week under launchd, with failure and auto-repair notifications.
 - Publishes a zero-build web calendar, RSS feed, and per-style subscribable ICS feeds (Latin, Swing, Ballroom, Contra, and individual dances).
+- Part of the RVA Indie Arts Hub alongside the burlesque and figure drawing calendars.
