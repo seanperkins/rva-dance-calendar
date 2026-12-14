@@ -758,8 +758,8 @@ class SiteTests(unittest.TestCase):
 
     def test_hub_cross_link(self):
         html = (ROOT / "site" / "index.html").read_text(encoding="utf-8")
-        self.assertIn('<a href="https://seanperkins.github.io/rva-arts-hub/" target="_blank" '
-                      'rel="noopener noreferrer">RVA Indie Arts Hub</a>', html)
+        self.assertIn('class="hub-banner"', html)
+        self.assertIn('href="https://seanperkins.github.io/rva-arts-hub/?scenes=dance"', html)
 
 
 class LaunchdTests(unittest.TestCase):
