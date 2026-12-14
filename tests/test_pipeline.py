@@ -563,13 +563,28 @@ class UpdateScriptTests(TempProject):
         self.assertIn("draft-data", self.git("show", "origin/draft:site/data/events.json"))
         self.assertNotIn("x\n", self.git("show", "origin/draft:site/data/events.json"))
 
-        # Retargeting main's upstream to origin/draft after commit must refuse to push!
+        # Retargeting main's upstream to origin/draft after commit must refuse BOTH clean and nonempty retries!
         self.git("checkout", "main")
+        draft_sha_before = self.git("rev-parse", "origin/draft").strip()
         self.git("branch", "--set-upstream-to=origin/draft", "main")
         retargeted = self.update("exit 0")
         self.assertNotEqual(retargeted.returncode, 0)
         self.assertIn("upstream destination changed", retargeted.stdout + retargeted.stderr)
+        retargeted_dirty = self.update("echo second >> site/data/events.json")
+        self.assertNotEqual(retargeted_dirty.returncode, 0)
+        self.assertIn("upstream destination changed", retargeted_dirty.stdout + retargeted_dirty.stderr)
+        self.assertEqual(self.git("rev-parse", "origin/draft").strip(), draft_sha_before)
+        self.git("checkout", "--", "site/data/events.json")
         self.git("branch", "--set-upstream-to=origin/main", "main")
+
+        # Malformed sources.json during output enumeration must fail closed and leave origin/main untouched
+        main_before_bad = self.git("rev-parse", "origin/main").strip()
+        bad_enum = self.update("echo '{bad json' > scripts/sources.json\necho z >> site/data/events.json")
+        self.assertNotEqual(bad_enum.returncode, 0)
+        self.assertIn("failed to enumerate", bad_enum.stdout + bad_enum.stderr)
+        self.assertEqual(self.git("rev-parse", "origin/main").strip(), main_before_bad)
+        self.git("checkout", "--", "scripts/sources.json", "site/data/events.json")
+        (self.root / ".cache" / "pending-repairs.tsv").unlink(missing_ok=True)
 
         # Switching back to main with original upstream pushes the exact pinned commit cleanly (even with interleaved commit)
         real_git = shutil.which("git")
