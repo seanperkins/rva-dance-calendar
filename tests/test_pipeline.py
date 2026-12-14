@@ -457,6 +457,12 @@ class UpdateScriptTests(TempProject):
         self.assertEqual(self.git("rev-parse", "origin/main").strip(), before_remote)
 
     def test_push_targets_only_verified_upstream_ref(self):
+        # Seed tracked feed.rss on main before enabling push.default=matching & push.followTags=true
+        (self.root / "site" / "data" / "feed.rss").write_text("<rss>old</rss>\n", encoding="utf-8")
+        self.git("add", "site/data/feed.rss")
+        self.git("commit", "-m", "seed rss")
+        self.git("push", "origin", "main")
+
         # Create a matching draft branch + annotated tag with push.default=matching & push.followTags=true
         self.git("tag", "-a", "v-local-draft", "-m", "unpublished local tag")
         self.git("checkout", "-b", "draft")
@@ -468,10 +474,11 @@ class UpdateScriptTests(TempProject):
         self.git("config", "push.default", "matching")
         self.git("config", "push.followTags", "true")
 
-        # Unrelated untracked file under site/data/ must never be staged or committed
+        # Unrelated untracked files under site/data/ (notes.txt, personal.ics) must never be staged
         (self.root / "site" / "data" / "notes.txt").write_text("unpublished notes\n", encoding="utf-8")
+        (self.root / "site" / "data" / "personal.ics").write_text("BEGIN:VCALENDAR\n", encoding="utf-8")
 
-        res = self.update("echo x >> site/data/events.json")
+        res = self.update("echo x >> site/data/events.json\necho '<rss>new</rss>' > site/data/feed.rss")
         self.assertEqual(res.returncode, 0, res.stdout + res.stderr)
         show_draft = subprocess.run(
             ["git", "show", "origin/draft:draft.txt"], cwd=self.root, env=self.env,
@@ -480,11 +487,13 @@ class UpdateScriptTests(TempProject):
         self.assertNotEqual(show_draft.returncode, 0)
         remote_tags = self.git("ls-remote", "--tags", "origin")
         self.assertNotIn("v-local-draft", remote_tags)
-        show_notes = subprocess.run(
-            ["git", "show", "origin/main:site/data/notes.txt"], cwd=self.root, env=self.env,
-            capture_output=True, text=True,
-        )
-        self.assertNotEqual(show_notes.returncode, 0)
+        for forbidden in ("site/data/notes.txt", "site/data/personal.ics"):
+            show_bad = subprocess.run(
+                ["git", "show", f"origin/main:{forbidden}"], cwd=self.root, env=self.env,
+                capture_output=True, text=True,
+            )
+            self.assertNotEqual(show_bad.returncode, 0, forbidden)
+        self.assertEqual(self.git("show", "origin/main:site/data/feed.rss").strip(), "<rss>new</rss>")
 
     def test_missing_upstream_fails_visibly(self):
         self.git("branch", "--unset-upstream")
@@ -520,15 +529,49 @@ class UpdateScriptTests(TempProject):
         self.assertIn("auto-repaired", self.notices.read_text(encoding="utf-8"))
 
     def test_stranded_commit_is_pushed_on_clean_retry(self):
+        # Create a second tracked draft branch at the same base to test branch-switch isolation
+        self.git("checkout", "-b", "draft")
+        self.git("push", "-u", "origin", "draft")
+        self.git("checkout", "main")
+        draft_base = self.git("rev-parse", "origin/draft").strip()
+
         hook = self.remote / "hooks" / "pre-receive"
         hook.write_text("#!/bin/bash\nexit 1\n", encoding="utf-8")
         hook.chmod(0o755)
         first = self.update("echo x >> site/data/events.json")
         self.assertNotEqual(first.returncode, 0)
         hook.unlink()
+
+        # Retrying from a different branch must NOT push main's commit to draft or delete the pending marker
+        self.git("checkout", "draft")
+        wrong_branch = self.update("exit 0")
+        self.assertEqual(wrong_branch.returncode, 0, wrong_branch.stdout + wrong_branch.stderr)
+        self.assertEqual(self.git("rev-parse", "origin/draft").strip(), draft_base)
+        self.assertTrue((self.root / ".cache" / "pending-push.tsv").exists())
+
+        # Switching back to main pushes the exact pinned commit cleanly (even if another commit lands during diff-tree)
+        self.git("checkout", "main")
+        real_git = shutil.which("git")
+        marker = self.root / ".cache" / "interleaved"
+        self.stub("git", (
+            f'if [[ "$1" == "diff-tree" ]] && [[ ! -f "{marker}" ]]; then\n'
+            f'  touch "{marker}"\n'
+            f'  "{real_git}" "$@"\n'
+            f'  echo "local-only" > "{self.root}/draft.txt"\n'
+            f'  "{real_git}" add draft.txt\n'
+            f'  "{real_git}" commit -q -m "concurrent local draft"\n'
+            f'  exit 0\n'
+            f'fi\n'
+            f'exec "{real_git}" "$@"\n'
+        ))
         retry = self.update("exit 0")
         self.assertEqual(retry.returncode, 0, retry.stdout + retry.stderr)
-        self.assertEqual(self.git("rev-list", "--count", "origin/main..HEAD").strip(), "0")
+        show_draft = subprocess.run(
+            ["git", "show", "origin/main:draft.txt"], cwd=self.root, env=self.env,
+            capture_output=True, text=True,
+        )
+        self.assertNotEqual(show_draft.returncode, 0)
+        self.assertIn("x", self.git("show", "origin/main:site/data/events.json"))
 
     def test_scrape_and_merge_enforce_regression_guard_and_atomic_snapshot(self):
         import scrape as scrape_mod

@@ -373,7 +373,7 @@
     return new Date(Date.UTC(parts[0], parts[1] - 1, parts[2] + 1)).toISOString().split('T')[0];
   }
 
-  function richmondParts(utcMs) {
+  function richmondAsUtcMs(utcMs) {
     var fmt = new Intl.DateTimeFormat('en-US', {
       timeZone: RICHMOND_TZ,
       year: 'numeric', month: '2-digit', day: '2-digit',
@@ -382,13 +382,10 @@
     });
     var map = {};
     fmt.formatToParts(new Date(utcMs)).forEach(function (p) { map[p.type] = p.value; });
-    return {
-      stamp: map.year + map.month + map.day + 'T' + map.hour + map.minute + map.second,
-      asUtcMs: Date.UTC(
-        Number(map.year), Number(map.month) - 1, Number(map.day),
-        Number(map.hour), Number(map.minute), Number(map.second)
-      )
-    };
+    return Date.UTC(
+      Number(map.year), Number(map.month) - 1, Number(map.day),
+      Number(map.hour), Number(map.minute), Number(map.second)
+    );
   }
 
   function richmondWallToUtcMs(dateStr, timeStr, fold) {
@@ -398,8 +395,8 @@
     var edt = wallUtc + 4 * 3600 * 1000;
     var est = wallUtc + 5 * 3600 * 1000;
     var matches = [];
-    if (richmondParts(edt).asUtcMs === wallUtc) matches.push(edt);
-    if (richmondParts(est).asUtcMs === wallUtc) matches.push(est);
+    if (richmondAsUtcMs(edt) === wallUtc) matches.push(edt);
+    if (richmondAsUtcMs(est) === wallUtc) matches.push(est);
     if (matches.length === 2) return matches[fold ? 1 : 0];
     if (matches.length === 1) return matches[0];
     return fold ? edt : est;

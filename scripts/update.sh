@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Run the pipeline, then commit and push generated data and any verified auto-repaired extractors.
+# Run the pipeline, then commit and push configured generated data and verified auto-repaired extractors.
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
@@ -8,7 +8,7 @@ LOG_DIR="$HOME/.local/log"
 LOG_FILE="$LOG_DIR/rva-dance-calendar.log"
 LOCK_FILE="$PROJECT_ROOT/.cache/update.flock"
 PENDING_REPAIRS_FILE="$PROJECT_ROOT/.cache/pending-repairs.tsv"
-PENDING_PUSH_FILE="$PROJECT_ROOT/.cache/pending-push.sha"
+PENDING_PUSH_FILE="$PROJECT_ROOT/.cache/pending-push.tsv"
 
 # .venv and ~/.local/bin stay in front so playwright and claude work under launchd.
 export PATH="$PROJECT_ROOT/.venv/bin:$HOME/.local/bin:$HOME/.claude/local:$HOME/.npm-global/bin:/opt/homebrew/bin:/usr/local/bin:$PATH"
@@ -115,21 +115,45 @@ if [[ $status -ne 0 ]]; then
   exit "$status"
 fi
 
-# Build explicit list of known generated site/data outputs (never sweeping unrelated files like notes.txt).
+# Build explicit list of configured generated outputs from scripts/calendar_config.py and scripts/sources.json
+# so unrelated files under site/data/ (like notes.txt or personal.ics) are never staged or committed.
 data_paths=()
 while IFS= read -r relpath; do
   [[ -n "$relpath" ]] && data_paths+=("$relpath")
 done < <(python3 -c '
-import glob, json, os
+import ast, json, os, sys
+
 known = [
     "site/data/events.json",
     "site/data/venues.json",
     "site/data/health.json",
-    "site/data/feed.xml",
     "site/data/feeds.json",
 ]
-for p in sorted(glob.glob("site/data/*.ics")):
-    known.append(p)
+
+# Read exact configured ICS filenames and rss_file from scripts/calendar_config.py without needing core imports.
+rss_file = "feed.rss"
+ics_files = []
+try:
+    tree = ast.parse(open("scripts/calendar_config.py", encoding="utf-8").read())
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Call) and isinstance(node.func, ast.Name):
+            if node.func.id == "FeedSpec":
+                if len(node.args) >= 3 and isinstance(node.args[2], ast.Constant) and isinstance(node.args[2].value, str):
+                    ics_files.append(node.args[2].value)
+                for kw in node.keywords:
+                    if kw.arg == "file" and isinstance(kw.value, ast.Constant) and isinstance(kw.value.value, str):
+                        ics_files.append(kw.value.value)
+            elif node.func.id == "VerticalConfig":
+                for kw in node.keywords:
+                    if kw.arg == "rss_file" and isinstance(kw.value, ast.Constant) and isinstance(kw.value.value, str):
+                        rss_file = kw.value.value
+except OSError:
+    pass
+
+known.append(f"site/data/{rss_file}")
+for name in ics_files:
+    known.append(f"site/data/{name}")
+
 try:
     sources = json.load(open("scripts/sources.json", encoding="utf-8"))
 except OSError:
@@ -138,8 +162,11 @@ for src in sources:
     sid = src.get("id")
     if isinstance(sid, str) and sid:
         known.append(f"site/data/sources/{sid}.json")
+
+seen = set()
 for p in known:
-    if os.path.isfile(p):
+    if p not in seen and os.path.isfile(p):
+        seen.add(p)
         print(p)
 ')
 
@@ -166,8 +193,8 @@ for line in open(pending_path, encoding="utf-8"):
 ' "$PENDING_REPAIRS_FILE")
 fi
 
-# Stage only known generated outputs and digest-verified repairs, then verify staged repair blobs
-# directly from the Git index before committing from the index (never re-reading worktree bytes).
+# Stage only configured generated outputs and digest-verified repairs, then verify staged repair blobs
+# directly from the Git index before committing strictly from the index (never re-reading worktree bytes).
 paths=("${data_paths[@]}")
 message="Update events $(date +%Y-%m-%d)"
 if [[ ${#repaired_files[@]} -gt 0 ]]; then
@@ -184,7 +211,6 @@ if [[ ${#paths[@]} -gt 0 ]]; then
   git add -- "${paths[@]}"
 fi
 
-# Verify staged index blobs for every repaired file still match the exact accepted SHA-256 digest.
 if [[ ${#repaired_files[@]} -gt 0 ]]; then
   if ! python3 -c '
 import hashlib, subprocess, sys
@@ -208,26 +234,32 @@ fi
 if git diff --cached --quiet; then
   log "No new changes to commit"
 else
-  # Commit strictly from the verified index (no -- <paths> so worktree is never re-read).
   git commit -m "$message"
   commit_sha="$(git rev-parse HEAD)"
+  commit_branch="$(git symbolic-ref --short HEAD 2>/dev/null || true)"
+  commit_remote="$(git config --get "branch.${commit_branch}.remote" 2>/dev/null || true)"
+  commit_merge_ref="$(git config --get "branch.${commit_branch}.merge" 2>/dev/null || true)"
   if [[ ${#repaired_files[@]} -gt 0 ]]; then
     log "Extractors were auto-repaired: ${repaired_files[*]}"
     notify_error "RVA Dance" "Extractors were auto-repaired; review the commit" "$LOG_FILE"
   fi
-  printf '%s\n' "$commit_sha" > "$PENDING_PUSH_FILE"
+  printf '%s\t%s\t%s\t%s\n' "$commit_sha" "$commit_branch" "$commit_remote" "$commit_merge_ref" > "$PENDING_PUSH_FILE"
   rm -f "$PENDING_REPAIRS_FILE"
   log "Changes committed"
 fi
 
-# Pin the exact verified pending SHA once and use it across rev-list, verification, and explicit push.
+# Pin the exact pending (SHA, branch, remote, merge_ref) once; refuse branch-mismatched retries without deleting the marker.
 if [[ -f "$PENDING_PUSH_FILE" ]]; then
-  target_sha="$(cat "$PENDING_PUSH_FILE" 2>/dev/null || echo "")"
-  if [[ -n "$target_sha" ]] && git rev-parse --verify --quiet "${target_sha}^{commit}" >/dev/null; then
-    upstream="$(git rev-parse --abbrev-ref --symbolic-full-name '@{u}' 2>/dev/null || true)"
-    branch="$(git symbolic-ref --short HEAD 2>/dev/null || true)"
-    remote="$(git config --get "branch.${branch}.remote" 2>/dev/null || true)"
-    merge_ref="$(git config --get "branch.${branch}.merge" 2>/dev/null || true)"
+  IFS=$'\t' read -r target_sha pending_branch pending_remote pending_merge_ref < "$PENDING_PUSH_FILE" || true
+  if [[ -n "${target_sha:-}" ]] && git rev-parse --verify --quiet "${target_sha}^{commit}" >/dev/null; then
+    current_branch="$(git symbolic-ref --short HEAD 2>/dev/null || true)"
+    if [[ -n "${pending_branch:-}" && "$current_branch" != "$pending_branch" ]]; then
+      log "Skipping pending push for branch $pending_branch while on $current_branch"
+      exit 0
+    fi
+    upstream="$(git rev-parse --abbrev-ref --symbolic-full-name "${pending_branch}@{u}" 2>/dev/null || true)"
+    remote="${pending_remote:-$(git config --get "branch.${current_branch}.remote" 2>/dev/null || true)}"
+    merge_ref="${pending_merge_ref:-$(git config --get "branch.${current_branch}.merge" 2>/dev/null || true)}"
     if [[ -z "$upstream" || -z "$remote" || -z "$merge_ref" ]]; then
       log "ERROR: no upstream branch configured for push"
       exit 1
