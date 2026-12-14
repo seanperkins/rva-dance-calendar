@@ -353,8 +353,10 @@ class UpdateScriptTests(TempProject):
         self.remote = self.root.parent / f"{self.root.name}.git"
         self.addCleanup(shutil.rmtree, self.remote, True)
         self.notices = self.root / "notices"
+        core_root = str(Path(sys.modules["rva_calendar_core"].__file__).resolve().parents[1])
         self.env = {
             **os.environ, "HOME": str(self.root / "home"),
+            "RVA_CALENDAR_CORE_PATH": core_root,
             "GIT_CONFIG_GLOBAL": os.devnull, "GIT_CONFIG_NOSYSTEM": "1",
             "GIT_AUTHOR_NAME": "t", "GIT_AUTHOR_EMAIL": "t@example.invalid",
             "GIT_COMMITTER_NAME": "t", "GIT_COMMITTER_EMAIL": "t@example.invalid",
@@ -457,10 +459,12 @@ class UpdateScriptTests(TempProject):
         self.assertEqual(self.git("rev-parse", "origin/main").strip(), before_remote)
 
     def test_push_targets_only_verified_upstream_ref(self):
-        # Seed tracked feed.rss on main before enabling push.default=matching & push.followTags=true
+        # Seed tracked feed.rss + all 21 CONFIG.feeds on main before enabling push.default/followTags
         (self.root / "site" / "data" / "feed.rss").write_text("<rss>old</rss>\n", encoding="utf-8")
-        self.git("add", "site/data/feed.rss")
-        self.git("commit", "-m", "seed rss")
+        for feed in CONFIG.feeds:
+            (self.root / "site" / "data" / feed.file).write_text("OLD\n", encoding="utf-8")
+        self.git("add", "site/data/feed.rss", *[f"site/data/{f.file}" for f in CONFIG.feeds])
+        self.git("commit", "-m", "seed feeds")
         self.git("push", "origin", "main")
 
         # Create a matching draft branch + annotated tag with push.default=matching & push.followTags=true
@@ -478,7 +482,10 @@ class UpdateScriptTests(TempProject):
         (self.root / "site" / "data" / "notes.txt").write_text("unpublished notes\n", encoding="utf-8")
         (self.root / "site" / "data" / "personal.ics").write_text("BEGIN:VCALENDAR\n", encoding="utf-8")
 
-        res = self.update("echo x >> site/data/events.json\necho '<rss>new</rss>' > site/data/feed.rss")
+        write_all = "\n".join(
+            f"echo 'NEW-{f.file}' > site/data/{f.file}" for f in CONFIG.feeds
+        )
+        res = self.update(f"echo x >> site/data/events.json\necho '<rss>new</rss>' > site/data/feed.rss\n{write_all}")
         self.assertEqual(res.returncode, 0, res.stdout + res.stderr)
         show_draft = subprocess.run(
             ["git", "show", "origin/draft:draft.txt"], cwd=self.root, env=self.env,
@@ -494,6 +501,12 @@ class UpdateScriptTests(TempProject):
             )
             self.assertNotEqual(show_bad.returncode, 0, forbidden)
         self.assertEqual(self.git("show", "origin/main:site/data/feed.rss").strip(), "<rss>new</rss>")
+        for feed in CONFIG.feeds:
+            self.assertEqual(
+                self.git("show", f"origin/main:site/data/{feed.file}").strip(),
+                f"NEW-{feed.file}",
+                feed.file,
+            )
 
     def test_missing_upstream_fails_visibly(self):
         self.git("branch", "--unset-upstream")
@@ -542,15 +555,23 @@ class UpdateScriptTests(TempProject):
         self.assertNotEqual(first.returncode, 0)
         hook.unlink()
 
-        # Retrying from a different branch must NOT push main's commit to draft or delete the pending marker
+        # Switching to draft and running a real data update on draft must NOT clobber main's pending push marker
         self.git("checkout", "draft")
-        wrong_branch = self.update("exit 0")
-        self.assertEqual(wrong_branch.returncode, 0, wrong_branch.stdout + wrong_branch.stderr)
-        self.assertEqual(self.git("rev-parse", "origin/draft").strip(), draft_base)
-        self.assertTrue((self.root / ".cache" / "pending-push.tsv").exists())
+        draft_update = self.update("echo draft-data >> site/data/events.json")
+        self.assertEqual(draft_update.returncode, 0, draft_update.stdout + draft_update.stderr)
+        self.assertNotEqual(self.git("rev-parse", "origin/draft").strip(), draft_base)
+        self.assertIn("draft-data", self.git("show", "origin/draft:site/data/events.json"))
+        self.assertNotIn("x\n", self.git("show", "origin/draft:site/data/events.json"))
 
-        # Switching back to main pushes the exact pinned commit cleanly (even if another commit lands during diff-tree)
+        # Retargeting main's upstream to origin/draft after commit must refuse to push!
         self.git("checkout", "main")
+        self.git("branch", "--set-upstream-to=origin/draft", "main")
+        retargeted = self.update("exit 0")
+        self.assertNotEqual(retargeted.returncode, 0)
+        self.assertIn("upstream destination changed", retargeted.stdout + retargeted.stderr)
+        self.git("branch", "--set-upstream-to=origin/main", "main")
+
+        # Switching back to main with original upstream pushes the exact pinned commit cleanly (even with interleaved commit)
         real_git = shutil.which("git")
         marker = self.root / ".cache" / "interleaved"
         self.stub("git", (

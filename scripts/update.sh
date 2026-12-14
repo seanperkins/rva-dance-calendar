@@ -8,7 +8,6 @@ LOG_DIR="$HOME/.local/log"
 LOG_FILE="$LOG_DIR/rva-dance-calendar.log"
 LOCK_FILE="$PROJECT_ROOT/.cache/update.flock"
 PENDING_REPAIRS_FILE="$PROJECT_ROOT/.cache/pending-repairs.tsv"
-PENDING_PUSH_FILE="$PROJECT_ROOT/.cache/pending-push.tsv"
 
 # .venv and ~/.local/bin stay in front so playwright and claude work under launchd.
 export PATH="$PROJECT_ROOT/.venv/bin:$HOME/.local/bin:$HOME/.claude/local:$HOME/.npm-global/bin:/opt/homebrew/bin:/usr/local/bin:$PATH"
@@ -115,60 +114,32 @@ if [[ $status -ne 0 ]]; then
   exit "$status"
 fi
 
-# Build explicit list of configured generated outputs from scripts/calendar_config.py and scripts/sources.json
-# so unrelated files under site/data/ (like notes.txt or personal.ics) are never staged or committed.
+# Enumerate exact configured outputs from calendar_config.CONFIG and scripts/sources.json
+# so all 21 ICS feeds, feed.rss, JSON data, and source snapshots publish without sweeping unrelated files.
 data_paths=()
 while IFS= read -r relpath; do
   [[ -n "$relpath" ]] && data_paths+=("$relpath")
-done < <(python3 -c '
-import ast, json, os, sys
+done < <(python3 -B -c '
+import json, os, sys
+sys.path.insert(0, sys.argv[1])
+from calendar_config import CONFIG
 
 known = [
     "site/data/events.json",
     "site/data/venues.json",
     "site/data/health.json",
     "site/data/feeds.json",
+    f"site/data/{CONFIG.rss_file}",
+    *(f"site/data/{feed.file}" for feed in CONFIG.feeds),
 ]
-
-# Read exact configured ICS filenames and rss_file from scripts/calendar_config.py without needing core imports.
-rss_file = "feed.rss"
-ics_files = []
-try:
-    tree = ast.parse(open("scripts/calendar_config.py", encoding="utf-8").read())
-    for node in ast.walk(tree):
-        if isinstance(node, ast.Call) and isinstance(node.func, ast.Name):
-            if node.func.id == "FeedSpec":
-                if len(node.args) >= 3 and isinstance(node.args[2], ast.Constant) and isinstance(node.args[2].value, str):
-                    ics_files.append(node.args[2].value)
-                for kw in node.keywords:
-                    if kw.arg == "file" and isinstance(kw.value, ast.Constant) and isinstance(kw.value.value, str):
-                        ics_files.append(kw.value.value)
-            elif node.func.id == "VerticalConfig":
-                for kw in node.keywords:
-                    if kw.arg == "rss_file" and isinstance(kw.value, ast.Constant) and isinstance(kw.value.value, str):
-                        rss_file = kw.value.value
-except OSError:
-    pass
-
-known.append(f"site/data/{rss_file}")
-for name in ics_files:
-    known.append(f"site/data/{name}")
-
-try:
-    sources = json.load(open("scripts/sources.json", encoding="utf-8"))
-except OSError:
-    sources = []
-for src in sources:
+for src in json.load(open("scripts/sources.json", encoding="utf-8")):
     sid = src.get("id")
     if isinstance(sid, str) and sid:
         known.append(f"site/data/sources/{sid}.json")
-
-seen = set()
-for p in known:
-    if p not in seen and os.path.isfile(p):
-        seen.add(p)
+for p in dict.fromkeys(known):
+    if os.path.isfile(p):
         print(p)
-')
+' "$SCRIPT_DIR")
 
 repaired_files=()
 if [[ -f "$PENDING_REPAIRS_FILE" ]]; then
@@ -231,45 +202,54 @@ for rel in sys.argv[2:]:
   fi
 fi
 
+# Per-branch pending push marker so switching branches or updating another branch never overwrites main's state.
+current_branch="$(git symbolic-ref --short HEAD 2>/dev/null || true)"
+branch_key="$(python3 -c 'import hashlib, sys; print(hashlib.sha256(sys.argv[1].encode()).hexdigest()[:16])' "${current_branch:-DETACHED}")"
+PENDING_PUSH_FILE="$PROJECT_ROOT/.cache/pending-push-${branch_key}.tsv"
+
 if git diff --cached --quiet; then
   log "No new changes to commit"
 else
   git commit -m "$message"
   commit_sha="$(git rev-parse HEAD)"
-  commit_branch="$(git symbolic-ref --short HEAD 2>/dev/null || true)"
-  commit_remote="$(git config --get "branch.${commit_branch}.remote" 2>/dev/null || true)"
-  commit_merge_ref="$(git config --get "branch.${commit_branch}.merge" 2>/dev/null || true)"
+  commit_remote="$(git config --get "branch.${current_branch}.remote" 2>/dev/null || true)"
+  commit_merge_ref="$(git config --get "branch.${current_branch}.merge" 2>/dev/null || true)"
+  commit_upstream="$(git rev-parse --abbrev-ref --symbolic-full-name "${current_branch}@{u}" 2>/dev/null || true)"
   if [[ ${#repaired_files[@]} -gt 0 ]]; then
     log "Extractors were auto-repaired: ${repaired_files[*]}"
     notify_error "RVA Dance" "Extractors were auto-repaired; review the commit" "$LOG_FILE"
   fi
-  printf '%s\t%s\t%s\t%s\n' "$commit_sha" "$commit_branch" "$commit_remote" "$commit_merge_ref" > "$PENDING_PUSH_FILE"
+  printf '%s\t%s\t%s\t%s\t%s\n' \
+    "$commit_sha" "$current_branch" "$commit_remote" "$commit_merge_ref" "$commit_upstream" > "$PENDING_PUSH_FILE"
   rm -f "$PENDING_REPAIRS_FILE"
   log "Changes committed"
 fi
 
-# Pin the exact pending (SHA, branch, remote, merge_ref) once; refuse branch-mismatched retries without deleting the marker.
+# Verify and push the exact pinned SHA against the exact saved destination tuple.
 if [[ -f "$PENDING_PUSH_FILE" ]]; then
-  IFS=$'\t' read -r target_sha pending_branch pending_remote pending_merge_ref < "$PENDING_PUSH_FILE" || true
+  IFS=$'\t' read -r target_sha pending_branch pending_remote pending_merge_ref pending_upstream < "$PENDING_PUSH_FILE" || true
   if [[ -n "${target_sha:-}" ]] && git rev-parse --verify --quiet "${target_sha}^{commit}" >/dev/null; then
-    current_branch="$(git symbolic-ref --short HEAD 2>/dev/null || true)"
-    if [[ -n "${pending_branch:-}" && "$current_branch" != "$pending_branch" ]]; then
-      log "Skipping pending push for branch $pending_branch while on $current_branch"
-      exit 0
-    fi
-    upstream="$(git rev-parse --abbrev-ref --symbolic-full-name "${pending_branch}@{u}" 2>/dev/null || true)"
-    remote="${pending_remote:-$(git config --get "branch.${current_branch}.remote" 2>/dev/null || true)}"
-    merge_ref="${pending_merge_ref:-$(git config --get "branch.${current_branch}.merge" 2>/dev/null || true)}"
-    if [[ -z "$upstream" || -z "$remote" || -z "$merge_ref" ]]; then
+    cur_remote="$(git config --get "branch.${current_branch}.remote" 2>/dev/null || true)"
+    cur_merge_ref="$(git config --get "branch.${current_branch}.merge" 2>/dev/null || true)"
+    cur_upstream="$(git rev-parse --abbrev-ref --symbolic-full-name "${current_branch}@{u}" 2>/dev/null || true)"
+    if [[ -z "$cur_upstream" || -z "$cur_remote" || -z "$cur_merge_ref" ]]; then
       log "ERROR: no upstream branch configured for push"
       exit 1
     fi
-    ahead="$(git rev-list --count "${upstream}..${target_sha}")"
+    if [[ -n "${pending_remote:-}" && ( "$cur_remote" != "$pending_remote" || "$cur_merge_ref" != "$pending_merge_ref" || "$cur_upstream" != "$pending_upstream" ) ]]; then
+      log "ERROR: upstream destination changed since commit ($pending_upstream -> $cur_upstream); refusing to push"
+      exit 1
+    fi
+    dest_ref="refs/remotes/${cur_remote}/${cur_merge_ref#refs/heads/}"
+    if ! git rev-parse --verify --quiet "${dest_ref}^{commit}" >/dev/null; then
+      dest_ref="$cur_upstream"
+    fi
+    ahead="$(git rev-list --count "${dest_ref}..${target_sha}")"
     if [[ "$ahead" -gt 0 ]]; then
       if ! python3 -c '
 import re, subprocess, sys
-upstream, target_sha = sys.argv[1], sys.argv[2]
-shas = subprocess.check_output(["git", "rev-list", f"{upstream}..{target_sha}"], text=True).splitlines()
+dest_ref, target_sha = sys.argv[1], sys.argv[2]
+shas = subprocess.check_output(["git", "rev-list", f"{dest_ref}..{target_sha}"], text=True).splitlines()
 for sha in shas:
     subject = subprocess.check_output(["git", "log", "-1", "--format=%s", sha], text=True).strip()
     if not re.match(r"^Update events \d{4}-\d{2}-\d{2}( \[auto-repair\])?$", subject):
@@ -278,11 +258,11 @@ for sha in shas:
     for f in files:
         if not (f.startswith("site/data/") or f.startswith("scripts/extractors/") or f == "scripts/sources.json"):
             sys.exit(1)
-' "$upstream" "$target_sha"; then
-        log "ERROR: unverified non-automation commit ahead of $upstream; refusing to push"
+' "$dest_ref" "$target_sha"; then
+        log "ERROR: unverified non-automation commit ahead of $dest_ref; refusing to push"
         exit 1
       fi
-      git push --no-follow-tags "$remote" "${target_sha}:${merge_ref}"
+      git push --no-follow-tags "$cur_remote" "${target_sha}:${cur_merge_ref}"
       rm -f "$PENDING_PUSH_FILE"
       log "Changes pushed ($ahead commit(s))"
     else
