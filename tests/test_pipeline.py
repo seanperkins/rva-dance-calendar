@@ -359,7 +359,7 @@ class UpdateScriptTests(TempProject):
             "GIT_AUTHOR_NAME": "t", "GIT_AUTHOR_EMAIL": "t@example.invalid",
             "GIT_COMMITTER_NAME": "t", "GIT_COMMITTER_EMAIL": "t@example.invalid",
         }
-        (self.root / ".gitignore").write_text(".venv/\nhome/\nnotices\n", encoding="utf-8")
+        (self.root / ".gitignore").write_text(".venv/\nhome/\nnotices\n.cache/\n", encoding="utf-8")
         self.stub("terminal-notifier", f'echo "$*" >> "{self.notices}"')
         self.git("init", "--bare", str(self.remote))
         self.git("init", "-b", "main")
@@ -414,12 +414,51 @@ class UpdateScriptTests(TempProject):
         self.assertIn("Update failed", self.notices.read_text(encoding="utf-8"))
 
     def test_overlapping_updates_are_rejected_by_lock(self):
-        lock_dir = self.root / ".cache" / "update.lock"
-        lock_dir.mkdir(parents=True, exist_ok=True)
-        (lock_dir / "pid").write_text(f"{os.getpid()}\n", encoding="utf-8")
-        result = self.update("echo x >> site/data/events.json")
+        import fcntl
+
+        lock_file = self.root / ".cache" / "update.lock"
+        lock_file.parent.mkdir(parents=True, exist_ok=True)
+        # Empty leftover lock file never wedges a fresh run
+        lock_file.write_text("", encoding="utf-8")
+        ok = self.update("exit 0")
+        self.assertEqual(ok.returncode, 0, ok.stdout + ok.stderr)
+
+        # Active flock rejects an overlapping run
+        with open(lock_file, "r+") as fh:
+            fcntl.flock(fh.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+            result = self.update("echo x >> site/data/events.json")
         self.assertEqual(result.returncode, 1)
         self.assertIn("another update holds", result.stdout + result.stderr)
+
+    def test_local_user_commit_is_never_pushed(self):
+        (self.root / "draft.txt").write_text("unpublished draft\n", encoding="utf-8")
+        self.git("add", "draft.txt")
+        self.git("commit", "-m", "local draft")
+        res = self.update("exit 0")
+        self.assertEqual(res.returncode, 0, res.stdout + res.stderr)
+        show = subprocess.run(
+            ["git", "show", "origin/main:draft.txt"], cwd=self.root, env=self.env,
+            capture_output=True, text=True,
+        )
+        self.assertNotEqual(show.returncode, 0)
+
+    def test_missing_upstream_fails_visibly(self):
+        self.git("branch", "--unset-upstream")
+        res = self.update("echo new >> site/data/events.json")
+        self.assertNotEqual(res.returncode, 0)
+        self.assertIn("no upstream", res.stdout + res.stderr)
+
+    def test_repair_made_during_failed_run_is_committed_on_next_success(self):
+        failed = self.update("echo '// fixed' >> scripts/extractors/tadams.js\nexit 1")
+        self.assertEqual(failed.returncode, 1)
+        self.assertEqual(self.git("log", "--oneline", "origin/main").splitlines().__len__(), 1)
+
+        recovered = self.update("echo x >> site/data/events.json")
+        self.assertEqual(recovered.returncode, 0, recovered.stdout + recovered.stderr)
+        self.assertRegex(self.git("log", "-1", "--format=%s", "origin/main"),
+                         r"^Update events \d{4}-\d{2}-\d{2} \[auto-repair\]")
+        self.assertEqual(self.git("status", "--porcelain"), "")
+        self.assertIn("auto-repaired", self.notices.read_text(encoding="utf-8"))
 
     def test_stranded_commit_is_pushed_on_clean_retry(self):
         hook = self.remote / "hooks" / "pre-receive"
@@ -434,7 +473,6 @@ class UpdateScriptTests(TempProject):
 
     def test_scrape_and_merge_enforce_regression_guard_and_atomic_snapshot(self):
         import scrape as scrape_mod
-        import merge as merge_mod
         from rva_calendar_core.cache import ScraperCache
 
         config = replace(CONFIG, root=self.root)
@@ -479,38 +517,71 @@ class UpdateScriptTests(TempProject):
                                 scrape=lambda s: four)
         self.assertEqual(len(json.loads(source_file.read_text())), 6)
 
-        # Standalone merge.py rejects 6 -> 1 drop against active events.json
+        # Subprocess merge.py refuses 6 -> 1 drop and leaves events.json byte-unchanged
+        before_bytes = events_file.read_bytes()
         source_file.write_text(json.dumps([six[0]]), encoding="utf-8")
-        self.assertEqual(merge_mod.main([], config=config), 1)
-        self.assertEqual(len(json.loads(events_file.read_text())["events"]), 6)
+        refused = self.script("merge.py")
+        self.assertEqual(refused.returncode, 1, refused.stdout + refused.stderr)
+        self.assertEqual(events_file.read_bytes(), before_bytes)
 
-    def test_single_event_ics_handles_cancelled_overnight_and_octet_folding(self):
+        # Subprocess merge.py succeeds for valid 6 -> 4 update and writes events.json
+        source_file.write_text(json.dumps(four), encoding="utf-8")
+        accepted = self.script("merge.py")
+        self.assertEqual(accepted.returncode, 0, accepted.stdout + accepted.stderr)
+        self.assertEqual(len(json.loads(events_file.read_text())["events"]), 4)
+
+    def test_single_event_ics_handles_cancelled_overnight_dst_and_octet_folding(self):
         app_js = (ROOT / "site" / "app.js").read_text(encoding="utf-8")
         fn_block = re.search(
             r"  function safeHref\(url\) \{.*?\n  function buildGoogleCalUrl\(event\) \{.*?\n  \}\n",
             app_js, re.S,
         )
         self.assertIsNotNone(fn_block)
-        ev = {
+        ev_overnight = {
             "source": "tadams", "title": "É" * 50, "date": "2027-01-03",
             "startTime": "23:00", "endTime": "01:00", "status": "cancelled",
             "location": "Hall", "address": "1 Main St, Richmond, VA 23220",
-            "url": "https://tadamsva.org/e",
+            "url": "https://tadamsva.org/" + "a" * 80,
+        }
+        ev_spring = {
+            "source": "tadams", "title": "Spring Forward", "date": "2027-03-14",
+            "startTime": "01:30", "endTime": None, "status": "confirmed",
+            "location": "Hall", "address": "1 Main St", "url": "https://tadamsva.org/s",
+        }
+        ev_fallback = {
+            "source": "tadams", "title": "Fall Back", "date": "2027-11-07",
+            "startTime": "00:30", "endTime": None, "status": "confirmed",
+            "location": "Hall", "address": "1 Main St", "url": "https://tadamsva.org/f",
         }
         script = (
+            'let lastUpdated = "2026-12-14T12:00:00Z";\n'
             f"{fn_block[0]}\n"
-            f"const ev = {json.dumps(ev)};\n"
-            "const ics = buildSingleEventICS(ev);\n"
-            "const gcal = buildGoogleCalUrl(ev);\n"
-            "console.log(JSON.stringify({ics, gcal}));\n"
+            f"const evOver = {json.dumps(ev_overnight)};\n"
+            f"const evSpring = {json.dumps(ev_spring)};\n"
+            f"const evFall = {json.dumps(ev_fallback)};\n"
+            "console.log(JSON.stringify({\n"
+            "  ics1: buildSingleEventICS(evOver),\n"
+            "  ics2: buildSingleEventICS(evOver),\n"
+            "  gcalOver: buildGoogleCalUrl(evOver),\n"
+            "  icsSpring: buildSingleEventICS(evSpring),\n"
+            "  gcalSpring: buildGoogleCalUrl(evSpring),\n"
+            "  icsFall: buildSingleEventICS(evFall),\n"
+            "  gcalFall: buildGoogleCalUrl(evFall),\n"
+            "}));\n"
         )
         res = subprocess.run(["node", "-e", script], capture_output=True, text=True, check=True)
         out = json.loads(res.stdout)
-        self.assertIn("STATUS:CANCELLED\r\n", out["ics"])
-        self.assertIn("DTEND;TZID=America/New_York:20270104T010000\r\n", out["ics"])
-        for line in out["ics"].split("\r\n"):
+        self.assertEqual(out["ics1"], out["ics2"])
+        self.assertIn("DTSTAMP:20261214T120000Z\r\n", out["ics1"])
+        self.assertIn("STATUS:CANCELLED\r\n", out["ics1"])
+        self.assertIn("DTEND;TZID=America/New_York:20270104T010000\r\n", out["ics1"])
+        for line in out["ics1"].split("\r\n"):
             self.assertLessEqual(len(line.encode("utf-8")), 75)
-        self.assertIn("20270103T230000%2F20270104T010000", out["gcal"])
+        self.assertIn("20270104T040000Z%2F20270104T060000Z", out["gcalOver"])
+        self.assertIn("DTEND;TZID=America/New_York:20270314T043000\r\n", out["icsSpring"])
+        self.assertIn("20270314T063000Z%2F20270314T083000Z", out["gcalSpring"])
+        self.assertIn("DTEND:20271107T063000Z\r\n", out["icsFall"])
+        self.assertIn("20271107T043000Z%2F20271107T063000Z", out["gcalFall"])
 
 
 class SiteTests(unittest.TestCase):

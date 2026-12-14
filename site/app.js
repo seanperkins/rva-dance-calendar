@@ -365,28 +365,93 @@
     return chunks.join('\r\n ');
   }
 
+  var RICHMOND_TZ = 'America/New_York';
+  var DEFAULT_DURATION_MS = 2 * 60 * 60 * 1000;
+
   function nextDay(dateStr) {
-    var d = new Date(dateStr + 'T12:00:00Z');
-    d.setUTCDate(d.getUTCDate() + 1);
-    return d.toISOString().split('T')[0];
+    var parts = dateStr.split('-').map(Number);
+    return new Date(Date.UTC(parts[0], parts[1] - 1, parts[2] + 1)).toISOString().split('T')[0];
   }
 
-  function resolveEndDateTime(event) {
-    var start = event.startTime;
-    var endDate = event.endDate || event.date;
-    var endTime = event.endTime;
-    if (!endTime) {
-      var parts = start.split(':');
-      var totalMin = parseInt(parts[0], 10) * 60 + parseInt(parts[1], 10) + 120;
-      if (totalMin >= 1440) {
-        endDate = nextDay(endDate);
-        totalMin -= 1440;
-      }
-      endTime = String(Math.floor(totalMin / 60)).padStart(2, '0') + ':' + String(totalMin % 60).padStart(2, '0');
-    } else if (!event.endDate && endTime <= start) {
-      endDate = nextDay(event.date);
+  function richmondParts(utcMs) {
+    var fmt = new Intl.DateTimeFormat('en-US', {
+      timeZone: RICHMOND_TZ,
+      year: 'numeric', month: '2-digit', day: '2-digit',
+      hour: '2-digit', minute: '2-digit', second: '2-digit',
+      hourCycle: 'h23'
+    });
+    var map = {};
+    fmt.formatToParts(new Date(utcMs)).forEach(function (p) { map[p.type] = p.value; });
+    return {
+      stamp: map.year + map.month + map.day + 'T' + map.hour + map.minute + map.second,
+      asUtcMs: Date.UTC(
+        Number(map.year), Number(map.month) - 1, Number(map.day),
+        Number(map.hour), Number(map.minute), Number(map.second)
+      )
+    };
+  }
+
+  function richmondWallToUtcMs(dateStr, timeStr, fold) {
+    var d = dateStr.split('-').map(Number);
+    var t = (timeStr || '00:00:00').split(':').map(Number);
+    var wallUtc = Date.UTC(d[0], d[1] - 1, d[2], t[0], t[1], t[2] || 0);
+    var edt = wallUtc + 4 * 3600 * 1000;
+    var est = wallUtc + 5 * 3600 * 1000;
+    var matches = [];
+    if (richmondParts(edt).asUtcMs === wallUtc) matches.push(edt);
+    if (richmondParts(est).asUtcMs === wallUtc) matches.push(est);
+    if (matches.length === 2) return matches[fold ? 1 : 0];
+    if (matches.length === 1) return matches[0];
+    return fold ? edt : est;
+  }
+
+  function isFallBackFold(utcMs) {
+    return richmondParts(utcMs - 3600 * 1000).stamp === richmondParts(utcMs).stamp;
+  }
+
+  function formatUtcStamp(utcMs) {
+    var d = new Date(utcMs);
+    var pad = function (n) { return String(n).padStart(2, '0'); };
+    return d.getUTCFullYear() + pad(d.getUTCMonth() + 1) + pad(d.getUTCDate()) +
+      'T' + pad(d.getUTCHours()) + pad(d.getUTCMinutes()) + pad(d.getUTCSeconds()) + 'Z';
+  }
+
+  function resolveEffectiveWindow(event) {
+    var startDate = event.date;
+    var endDate = event.endDate || null;
+    if (!event.startTime) {
+      var endDay = endDate || startDate;
+      return {
+        startUtc: richmondWallToUtcMs(startDate, '00:00:00', 0),
+        endUtc: richmondWallToUtcMs(endDay, '23:59:59', 0),
+        allDay: true,
+        endDateExclusive: nextDay(endDay)
+      };
     }
-    return { date: endDate, time: endTime };
+    var startUtc = richmondWallToUtcMs(startDate, event.startTime, 0);
+    var endUtc;
+    if (event.endTime) {
+      if (event.endTime <= event.startTime && (!endDate || endDate === startDate)) {
+        endDate = nextDay(startDate);
+      }
+      var targetDay = endDate || startDate;
+      endUtc = richmondWallToUtcMs(targetDay, event.endTime, 0);
+      if (endUtc <= startUtc) {
+        endUtc = richmondWallToUtcMs(targetDay, event.endTime, 1);
+      }
+    } else if (endDate && endDate > startDate) {
+      endUtc = richmondWallToUtcMs(endDate, '23:59:59', 0);
+    } else {
+      endUtc = startUtc + DEFAULT_DURATION_MS;
+    }
+    return { startUtc: startUtc, endUtc: endUtc, allDay: false, endDateExclusive: null };
+  }
+
+  function icsTimeLine(name, utcMs) {
+    if (isFallBackFold(utcMs)) {
+      return name + ':' + formatUtcStamp(utcMs);
+    }
+    return name + ';TZID=' + RICHMOND_TZ + ':' + richmondParts(utcMs).stamp;
   }
 
   function eventUID(event) {
@@ -397,8 +462,11 @@
   }
 
   function buildSingleEventICS(event) {
-    var dateOnly = !event.startTime;
+    var win = resolveEffectiveWindow(event);
     var fmtDate = function (d) { return d.replace(/-/g, ''); };
+    var stampMs = (typeof lastUpdated === 'string' && !Number.isNaN(Date.parse(lastUpdated)))
+      ? Date.parse(lastUpdated)
+      : win.startUtc;
     var summary = (event.status === 'cancelled' ? '[CANCELLED] ' : '') + (event.title || '');
     var statusValue = event.status === 'cancelled' ? 'CANCELLED' : (event.status === 'projected' ? 'TENTATIVE' : 'CONFIRMED');
     var lines = [
@@ -408,17 +476,16 @@
       'CALSCALE:GREGORIAN',
       'METHOD:PUBLISH',
       'BEGIN:VEVENT',
-      'UID:' + eventUID(event),
-      'DTSTAMP:' + new Date().toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z'
+      foldICSLine('UID:' + eventUID(event)),
+      'DTSTAMP:' + formatUtcStamp(stampMs)
     ];
 
-    if (!dateOnly) {
-      var end = resolveEndDateTime(event);
-      lines.push('DTSTART;TZID=America/New_York:' + fmtDate(event.date) + 'T' + event.startTime.replace(':', '') + '00');
-      lines.push('DTEND;TZID=America/New_York:' + fmtDate(end.date) + 'T' + end.time.replace(':', '') + '00');
+    if (!win.allDay) {
+      lines.push(icsTimeLine('DTSTART', win.startUtc));
+      lines.push(icsTimeLine('DTEND', win.endUtc));
     } else {
       lines.push('DTSTART;VALUE=DATE:' + fmtDate(event.date));
-      lines.push('DTEND;VALUE=DATE:' + fmtDate(nextDay(event.endDate || event.date)));
+      lines.push('DTEND;VALUE=DATE:' + fmtDate(win.endDateExclusive));
     }
 
     lines.push(foldICSLine('SUMMARY:' + escapeICS(summary)));
@@ -443,18 +510,14 @@
   }
 
   function buildGoogleCalUrl(event) {
-    var fmt = function (d, t) {
-      return d.replace(/-/g, '') + 'T' + (t ? t.replace(':', '') + '00' : '000000');
-    };
-
+    var win = resolveEffectiveWindow(event);
     var start, end;
-    if (event.startTime) {
-      start = fmt(event.date, event.startTime);
-      var endInfo = resolveEndDateTime(event);
-      end = fmt(endInfo.date, endInfo.time);
+    if (!win.allDay) {
+      start = formatUtcStamp(win.startUtc);
+      end = formatUtcStamp(win.endUtc);
     } else {
       start = event.date.replace(/-/g, '');
-      end = nextDay(event.endDate || event.date).replace(/-/g, '');
+      end = win.endDateExclusive.replace(/-/g, '');
     }
 
     var location = event.location || '';
