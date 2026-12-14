@@ -3,14 +3,14 @@
     "source": "parkrva-line",
     "sourceUrl": "https://www.thepark.com/line-dancing/",
     "title": "Line Dancing",
-    "startTime": "22:00",
+    "startTime": "23:00",
     "endTime": null,
     "location": "The Park RVA",
     "address": "1407 Cummings Drive, Richmond, VA 23220",
     "cost": "Free",
     "costValue": 0,
     "url": "https://www.thepark.com/line-dancing/",
-    "description": "UPCOMING DATES",
+    "description": "The Park is a food and entertainment hall in Richmond, VA. Come see us for a variety of food, virtual golf, bowling, and more!",
     "danceStyles": [
       "line-dancing"
     ],
@@ -20,6 +20,7 @@
     "registrationStatus": "unknown",
     "recurring": true,
     "recurringSchedule": "every-wednesday",
-    "date": "2026-06-10"
+    "date": "2026-12-14",
+    "endDate": null
   }
 ]

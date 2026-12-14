@@ -1,225 +1,389 @@
 BEGIN:VCALENDAR
 VERSION:2.0
-PRODID:-//RVA Dance Calendar//EN
+PRODID:-//RVA Dance Calendar//Calendar//EN
 CALSCALE:GREGORIAN
 METHOD:PUBLISH
-X-WR-CALNAME:RVA Dance — Ballroom + Tango
-X-WR-CALDESC:Social dance events in Richmond, VA
+X-WR-CALNAME:RVA Dance Calendar — Ballroom + Tango
+X-WR-CALDESC:Social dance events in Richmond\, VA — salsa\, swing\, ballr
+ oom\, contra\, and more.
 X-WR-TIMEZONE:America/New_York
+BEGIN:VTIMEZONE
+TZID:America/New_York
+BEGIN:DAYLIGHT
+TZOFFSETFROM:-0500
+TZOFFSETTO:-0400
+TZNAME:EDT
+DTSTART:20070311T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:-0400
+TZOFFSETTO:-0500
+TZNAME:EST
+DTSTART:20071104T020000
+RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
+END:STANDARD
+END:VTIMEZONE
 BEGIN:VEVENT
-UID:2026-05-27-1930-westendballroom-wednesdaylatindanceclass-c41882@rvadance
-DTSTAMP:20260526T194929Z
-DTSTART:20260527T193000
-DTEND:20260527T213000
-SUMMARY:Wednesday Latin Dance Classes
-LOCATION:West End Ballroom\, 2300 John Rolfe Pkwy\, Richmond\, VA 23233
-DESCRIPTION:Recurring weekly dance event at West End Ballroom. Wednesday La
- tin Dance Classes.\n\nClass • Salsa\, Ballroom\n\nCost: See website\n\nMor
- e info: https://www.westendballroom.org/wed-latin
-URL:https://www.westendballroom.org/wed-latin
-STATUS:CONFIRMED
+UID:2026-12-14-1945-arthurmurray-bronze23class-7206f8@rvadance
+DTSTAMP:20261214T165958Z
+DTSTART;TZID=America/New_York:20261214T194500
+DTEND;TZID=America/New_York:20261214T214500
+SUMMARY:Bronze 2&3 Class
+LOCATION:Arthur Murray Richmond\, 3983 Deep Rock Rd\, Richmond\, VA 23233
+DESCRIPTION:Bronze 2 & 3 group dance class.\n\nClass • Ballroom • Inter
+ mediate\n\nCost: See website\n\nMore info: https://arthurmurrayrichmond.co
+ m/events.php
+URL:https://arthurmurrayrichmond.com/events.php
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-05-29-1930-westendballroom-fridayclasspractice-d90d7c@rvadance
-DTSTAMP:20260526T194929Z
-DTSTART:20260529T193000
-DTEND:20260529T213000
-SUMMARY:Friday Class & Practice
-LOCATION:West End Ballroom\, 2300 John Rolfe Pkwy\, Richmond\, VA 23233
-DESCRIPTION:Recurring weekly dance event at West End Ballroom. Friday Class
-  & Practice.\n\nClass • Ballroom\, Salsa\, East Coast Swing\n\nCost: See w
- ebsite\n\nMore info: https://www.westendballroom.org/fri-730pm-class-a-pra
- ctice
-URL:https://www.westendballroom.org/fri-730pm-class-a-practice
-STATUS:CONFIRMED
+UID:2026-12-15-1900-arthurmurray-beginnerslevelgroupclass-51acd4@rvadance
+DTSTAMP:20261214T165958Z
+DTSTART;TZID=America/New_York:20261215T190000
+DTEND;TZID=America/New_York:20261215T210000
+SUMMARY:Beginners Level Group Class
+LOCATION:Arthur Murray Richmond\, 3983 Deep Rock Rd\, Richmond\, VA 23233
+DESCRIPTION:Beginners level group class.\n\nClass • Ballroom • Beginner
+ \n\nCost: See website\n\nMore info: https://arthurmurrayrichmond.com/event
+ s.php
+URL:https://arthurmurrayrichmond.com/events.php
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-05-31-1930-westendballroom-sundaysocialdances-68bd54@rvadance
-DTSTAMP:20260526T194929Z
-DTSTART:20260531T193000
-DTEND:20260531T213000
-SUMMARY:Sunday Social Dances
-LOCATION:West End Ballroom\, 2300 John Rolfe Pkwy\, Richmond\, VA 23233
-DESCRIPTION:Recurring weekly dance event at West End Ballroom. Sunday Socia
- l Dances.\n\nSocial • Ballroom\, Salsa\, East Coast Swing\n\nCost: See web
- site\n\nMore info: https://www.westendballroom.org/sun-social-dances
-URL:https://www.westendballroom.org/sun-social-dances
-STATUS:CONFIRMED
+UID:2026-12-16-2030-arthurmurray-bronze12class-51526f@rvadance
+DTSTAMP:20261214T165958Z
+DTSTART;TZID=America/New_York:20261216T203000
+DTEND;TZID=America/New_York:20261216T223000
+SUMMARY:Bronze 1&2 Class
+LOCATION:Arthur Murray Richmond\, 3983 Deep Rock Rd\, Richmond\, VA 23233
+DESCRIPTION:Bronze 1 & 2 level group dance class.\n\nClass • Ballroom\n\n
+ Cost: See website\n\nMore info: https://arthurmurrayrichmond.com/events.ph
+ p
+URL:https://arthurmurrayrichmond.com/events.php
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-05-31-1930-westendballroom-sundaybeginnerballroomda-ba19aa@rvadance
-DTSTAMP:20260526T194929Z
-DTSTART:20260531T193000
-DTEND:20260531T213000
-SUMMARY:Sunday Beginner Ballroom Dance Class
-LOCATION:West End Ballroom\, 2300 John Rolfe Pkwy\, Richmond\, VA 23233
-DESCRIPTION:Recurring weekly dance event at West End Ballroom. Sunday Begin
- ner Ballroom Dance Class.\n\nClass • Ballroom\, Salsa\, East Coast Swing •
-  Beginner\n\nCost: $10 per person\n\nMore info: https://www.westendballroo
- m.org/sun-730-serious-students
-URL:https://www.westendballroom.org/sun-730-serious-students
-STATUS:CONFIRMED
+UID:2026-12-17-1900-arthurmurray-beginnersclasssocial-820f43@rvadance
+DTSTAMP:20261214T165958Z
+DTSTART;TZID=America/New_York:20261217T190000
+DTEND;TZID=America/New_York:20261217T210000
+SUMMARY:Beginners Class & Social
+LOCATION:Arthur Murray Richmond\, 3983 Deep Rock Rd\, Richmond\, VA 23233
+DESCRIPTION:7:00 PM Beginners Group Class followed by 7:45 PM All Level Soc
+ ial Dance.\n\nSocial • Ballroom\n\nCost: See website\n\nMore info: https
+ ://arthurmurrayrichmond.com/events.php
+URL:https://arthurmurrayrichmond.com/events.php
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-06-03-1930-westendballroom-wednesdaylatindanceclass-c41882@rvadance
-DTSTAMP:20260526T194929Z
-DTSTART:20260603T193000
-DTEND:20260603T213000
-SUMMARY:Wednesday Latin Dance Classes
-LOCATION:West End Ballroom\, 2300 John Rolfe Pkwy\, Richmond\, VA 23233
-DESCRIPTION:Recurring weekly dance event at West End Ballroom. Wednesday La
- tin Dance Classes.\n\nClass • Salsa\, Ballroom\n\nCost: See website\n\nMor
- e info: https://www.westendballroom.org/wed-latin
-URL:https://www.westendballroom.org/wed-latin
-STATUS:CONFIRMED
+UID:2026-12-18-1900-arthurmurray-amalgamationsclass-988314@rvadance
+DTSTAMP:20261214T165958Z
+DTSTART;TZID=America/New_York:20261218T190000
+DTEND;TZID=America/New_York:20261218T210000
+SUMMARY:Amalgamations Class
+LOCATION:Arthur Murray Richmond\, 3983 Deep Rock Rd\, Richmond\, VA 23233
+DESCRIPTION:Amalgamations dance class focused on fluid step combinations.\n
+ \nClass • Ballroom\n\nCost: See website\n\nMore info: https://arthurmurr
+ ayrichmond.com/events.php
+URL:https://arthurmurrayrichmond.com/events.php
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-06-05-1930-westendballroom-fridayclasspractice-d90d7c@rvadance
-DTSTAMP:20260526T194929Z
-DTSTART:20260605T193000
-DTEND:20260605T213000
-SUMMARY:Friday Class & Practice
-LOCATION:West End Ballroom\, 2300 John Rolfe Pkwy\, Richmond\, VA 23233
-DESCRIPTION:Recurring weekly dance event at West End Ballroom. Friday Class
-  & Practice.\n\nClass • Ballroom\, Salsa\, East Coast Swing\n\nCost: See w
- ebsite\n\nMore info: https://www.westendballroom.org/fri-730pm-class-a-pra
- ctice
-URL:https://www.westendballroom.org/fri-730pm-class-a-practice
-STATUS:CONFIRMED
+UID:2026-12-20-1800-dancespace-sundaybeginnerclassbegin-7cb36d@rvadance
+DTSTAMP:20261214T165958Z
+DTSTART;TZID=America/New_York:20261220T180000
+DTEND;TZID=America/New_York:20261220T190000
+SUMMARY:Sunday Beginner Class: Beginner Waltz
+LOCATION:The Dance Space\, 6004 West Broad St\, Richmond\, VA 23230
+DESCRIPTION:Beginner Waltz. $5 Beginner Level 1 Ballroom/Latin/Swing drop-i
+ n class at The Dance Space.\n\nClass • Ballroom • Beginner\n\nCost: $5
+ \n\nMore info: https://sites.google.com/view/thedancespace/home
+URL:https://sites.google.com/view/thedancespace/home
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-06-07-1930-westendballroom-sundaysocialdances-68bd54@rvadance
-DTSTAMP:20260526T194929Z
-DTSTART:20260607T193000
-DTEND:20260607T213000
-SUMMARY:Sunday Social Dances
-LOCATION:West End Ballroom\, 2300 John Rolfe Pkwy\, Richmond\, VA 23233
-DESCRIPTION:Recurring weekly dance event at West End Ballroom. Sunday Socia
- l Dances.\n\nSocial • Ballroom\, Salsa\, East Coast Swing\n\nCost: See web
- site\n\nMore info: https://www.westendballroom.org/sun-social-dances
-URL:https://www.westendballroom.org/sun-social-dances
-STATUS:CONFIRMED
+UID:2026-12-20-1800-dancespace-tdsholidaydance-373666@rvadance
+DTSTAMP:20261214T165958Z
+DTSTART;TZID=America/New_York:20261220T180000
+DTEND;TZID=America/New_York:20261220T210000
+SUMMARY:TDS Holiday Dance
+LOCATION:The Dance Space\, 6004 West Broad St\, Richmond\, VA 23230
+DESCRIPTION:TDS Holiday Dance — Sunday Dec 20\, 6-9pm\, TDS Holiday Lesso
+ n/Dance\n\nSocial • Ballroom\n\nCost: See website\n\nMore info: https://
+ sites.google.com/view/thedancespace/home
+URL:https://sites.google.com/view/thedancespace/home
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-06-07-1930-westendballroom-sundaybeginnerballroomda-ba19aa@rvadance
-DTSTAMP:20260526T194929Z
-DTSTART:20260607T193000
-DTEND:20260607T213000
-SUMMARY:Sunday Beginner Ballroom Dance Class
-LOCATION:West End Ballroom\, 2300 John Rolfe Pkwy\, Richmond\, VA 23233
-DESCRIPTION:Recurring weekly dance event at West End Ballroom. Sunday Begin
- ner Ballroom Dance Class.\n\nClass • Ballroom\, Salsa\, East Coast Swing •
-  Beginner\n\nCost: $10 per person\n\nMore info: https://www.westendballroo
- m.org/sun-730-serious-students
-URL:https://www.westendballroom.org/sun-730-serious-students
-STATUS:CONFIRMED
+UID:2026-12-20-1900-dancespace-sundayweeklydanceballroo-c08233@rvadance
+DTSTAMP:20261214T165958Z
+DTSTART;TZID=America/New_York:20261220T190000
+DTEND;TZID=America/New_York:20261220T210000
+SUMMARY:Sunday Weekly Dance — Ballroom Mix with Bill Irwin
+LOCATION:The Dance Space\, 6004 West Broad St\, Richmond\, VA 23230
+DESCRIPTION:Ballroom Mix with Bill Irwin. Weekly Sunday social dance at The
+  Dance Space\, 7pm–9pm.\n\nSocial • Ballroom\n\nCost: $10 (includes 6p
+ m beginner class)\n\nMore info: https://sites.google.com/view/thedancespac
+ e/home
+URL:https://sites.google.com/view/thedancespace/home
+STATUS:TENTATIVE
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-06-10-1930-westendballroom-wednesdaylatindanceclass-c41882@rvadance
-DTSTAMP:20260526T194929Z
-DTSTART:20260610T193000
-DTEND:20260610T213000
-SUMMARY:Wednesday Latin Dance Classes
-LOCATION:West End Ballroom\, 2300 John Rolfe Pkwy\, Richmond\, VA 23233
-DESCRIPTION:Recurring weekly dance event at West End Ballroom. Wednesday La
- tin Dance Classes.\n\nClass • Salsa\, Ballroom\n\nCost: See website\n\nMor
- e info: https://www.westendballroom.org/wed-latin
-URL:https://www.westendballroom.org/wed-latin
-STATUS:CONFIRMED
+UID:2026-12-20-1900-dancespace-sundayweeklydancecalifor-be5296@rvadance
+DTSTAMP:20261214T165958Z
+DTSTART;TZID=America/New_York:20261220T190000
+DTEND;TZID=America/New_York:20261220T210000
+SUMMARY:Sunday Weekly Dance — California Mix with Mike Recant
+LOCATION:The Dance Space\, 6004 West Broad St\, Richmond\, VA 23230
+DESCRIPTION:California Mix with Mike Recant. Weekly Sunday social dance at 
+ The Dance Space\, 7pm–9pm.\n\nSocial • Ballroom\n\nCost: $10 (includes
+  6pm beginner class)\n\nMore info: https://sites.google.com/view/thedances
+ pace/home
+URL:https://sites.google.com/view/thedancespace/home
+STATUS:TENTATIVE
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-06-12-1930-westendballroom-fridayclasspractice-d90d7c@rvadance
-DTSTAMP:20260526T194929Z
-DTSTART:20260612T193000
-DTEND:20260612T213000
-SUMMARY:Friday Class & Practice
-LOCATION:West End Ballroom\, 2300 John Rolfe Pkwy\, Richmond\, VA 23233
-DESCRIPTION:Recurring weekly dance event at West End Ballroom. Friday Class
-  & Practice.\n\nClass • Ballroom\, Salsa\, East Coast Swing\n\nCost: See w
- ebsite\n\nMore info: https://www.westendballroom.org/fri-730pm-class-a-pra
- ctice
-URL:https://www.westendballroom.org/fri-730pm-class-a-practice
-STATUS:CONFIRMED
+UID:2026-12-20-1900-dancespace-sundayweeklydanceholiday-995479@rvadance
+DTSTAMP:20261214T165958Z
+DTSTART;TZID=America/New_York:20261220T190000
+DTEND;TZID=America/New_York:20261220T210000
+SUMMARY:Sunday Weekly Dance — Holiday Mix with Bing Bing Brown
+LOCATION:The Dance Space\, 6004 West Broad St\, Richmond\, VA 23230
+DESCRIPTION:Holiday Mix with Bing Bing Brown. Weekly Sunday social dance at
+  The Dance Space\, 7pm–9pm.\n\nSocial • Ballroom\n\nCost: $10 (include
+ s 6pm beginner class)\n\nMore info: https://sites.google.com/view/thedance
+ space/home
+URL:https://sites.google.com/view/thedancespace/home
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-06-14-1930-westendballroom-sundaysocialdances-68bd54@rvadance
-DTSTAMP:20260526T194929Z
-DTSTART:20260614T193000
-DTEND:20260614T213000
-SUMMARY:Sunday Social Dances
-LOCATION:West End Ballroom\, 2300 John Rolfe Pkwy\, Richmond\, VA 23233
-DESCRIPTION:Recurring weekly dance event at West End Ballroom. Sunday Socia
- l Dances.\n\nSocial • Ballroom\, Salsa\, East Coast Swing\n\nCost: See web
- site\n\nMore info: https://www.westendballroom.org/sun-social-dances
-URL:https://www.westendballroom.org/sun-social-dances
-STATUS:CONFIRMED
+UID:2026-12-21-1945-arthurmurray-bronze23class-7206f8@rvadance
+DTSTAMP:20261214T165958Z
+DTSTART;TZID=America/New_York:20261221T194500
+DTEND;TZID=America/New_York:20261221T214500
+SUMMARY:Bronze 2&3 Class
+LOCATION:Arthur Murray Richmond\, 3983 Deep Rock Rd\, Richmond\, VA 23233
+DESCRIPTION:Bronze 2 & 3 group dance class.\n\nClass • Ballroom • Inter
+ mediate\n\nCost: See website\n\nMore info: https://arthurmurrayrichmond.co
+ m/events.php
+URL:https://arthurmurrayrichmond.com/events.php
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-06-14-1930-westendballroom-sundaybeginnerballroomda-ba19aa@rvadance
-DTSTAMP:20260526T194929Z
-DTSTART:20260614T193000
-DTEND:20260614T213000
-SUMMARY:Sunday Beginner Ballroom Dance Class
-LOCATION:West End Ballroom\, 2300 John Rolfe Pkwy\, Richmond\, VA 23233
-DESCRIPTION:Recurring weekly dance event at West End Ballroom. Sunday Begin
- ner Ballroom Dance Class.\n\nClass • Ballroom\, Salsa\, East Coast Swing •
-  Beginner\n\nCost: $10 per person\n\nMore info: https://www.westendballroo
- m.org/sun-730-serious-students
-URL:https://www.westendballroom.org/sun-730-serious-students
-STATUS:CONFIRMED
+UID:2026-12-22-1900-arthurmurray-beginnerslevelgroupclass-51acd4@rvadance
+DTSTAMP:20261214T165958Z
+DTSTART;TZID=America/New_York:20261222T190000
+DTEND;TZID=America/New_York:20261222T210000
+SUMMARY:Beginners Level Group Class
+LOCATION:Arthur Murray Richmond\, 3983 Deep Rock Rd\, Richmond\, VA 23233
+DESCRIPTION:Beginners level group class.\n\nClass • Ballroom • Beginner
+ \n\nCost: See website\n\nMore info: https://arthurmurrayrichmond.com/event
+ s.php
+URL:https://arthurmurrayrichmond.com/events.php
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-06-17-1930-westendballroom-wednesdaylatindanceclass-c41882@rvadance
-DTSTAMP:20260526T194929Z
-DTSTART:20260617T193000
-DTEND:20260617T213000
-SUMMARY:Wednesday Latin Dance Classes
-LOCATION:West End Ballroom\, 2300 John Rolfe Pkwy\, Richmond\, VA 23233
-DESCRIPTION:Recurring weekly dance event at West End Ballroom. Wednesday La
- tin Dance Classes.\n\nClass • Salsa\, Ballroom\n\nCost: See website\n\nMor
- e info: https://www.westendballroom.org/wed-latin
-URL:https://www.westendballroom.org/wed-latin
-STATUS:CONFIRMED
+UID:2026-12-23-2030-arthurmurray-bronze12class-51526f@rvadance
+DTSTAMP:20261214T165958Z
+DTSTART;TZID=America/New_York:20261223T203000
+DTEND;TZID=America/New_York:20261223T223000
+SUMMARY:Bronze 1&2 Class
+LOCATION:Arthur Murray Richmond\, 3983 Deep Rock Rd\, Richmond\, VA 23233
+DESCRIPTION:Bronze 1 & 2 level group dance class.\n\nClass • Ballroom\n\n
+ Cost: See website\n\nMore info: https://arthurmurrayrichmond.com/events.ph
+ p
+URL:https://arthurmurrayrichmond.com/events.php
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-06-19-1930-westendballroom-fridayclasspractice-d90d7c@rvadance
-DTSTAMP:20260526T194929Z
-DTSTART:20260619T193000
-DTEND:20260619T213000
-SUMMARY:Friday Class & Practice
-LOCATION:West End Ballroom\, 2300 John Rolfe Pkwy\, Richmond\, VA 23233
-DESCRIPTION:Recurring weekly dance event at West End Ballroom. Friday Class
-  & Practice.\n\nClass • Ballroom\, Salsa\, East Coast Swing\n\nCost: See w
- ebsite\n\nMore info: https://www.westendballroom.org/fri-730pm-class-a-pra
- ctice
-URL:https://www.westendballroom.org/fri-730pm-class-a-practice
-STATUS:CONFIRMED
+UID:2026-12-27-1800-dancespace-sundaybeginnerclassbegin-7cb36d@rvadance
+DTSTAMP:20261214T165958Z
+DTSTART;TZID=America/New_York:20261227T180000
+DTEND;TZID=America/New_York:20261227T190000
+SUMMARY:Sunday Beginner Class: Beginner Waltz
+LOCATION:The Dance Space\, 6004 West Broad St\, Richmond\, VA 23230
+DESCRIPTION:Beginner Waltz. $5 Beginner Level 1 Ballroom/Latin/Swing drop-i
+ n class at The Dance Space.\n\nClass • Ballroom • Beginner\n\nCost: $5
+ \n\nMore info: https://sites.google.com/view/thedancespace/home
+URL:https://sites.google.com/view/thedancespace/home
+STATUS:TENTATIVE
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-06-21-1930-westendballroom-sundaysocialdances-68bd54@rvadance
-DTSTAMP:20260526T194929Z
-DTSTART:20260621T193000
-DTEND:20260621T213000
-SUMMARY:Sunday Social Dances
-LOCATION:West End Ballroom\, 2300 John Rolfe Pkwy\, Richmond\, VA 23233
-DESCRIPTION:Recurring weekly dance event at West End Ballroom. Sunday Socia
- l Dances.\n\nSocial • Ballroom\, Salsa\, East Coast Swing\n\nCost: See web
- site\n\nMore info: https://www.westendballroom.org/sun-social-dances
-URL:https://www.westendballroom.org/sun-social-dances
-STATUS:CONFIRMED
+UID:2026-12-27-1900-dancespace-sundayweeklydanceballroo-c08233@rvadance
+DTSTAMP:20261214T165958Z
+DTSTART;TZID=America/New_York:20261227T190000
+DTEND;TZID=America/New_York:20261227T210000
+SUMMARY:Sunday Weekly Dance — Ballroom Mix with Bill Irwin
+LOCATION:The Dance Space\, 6004 West Broad St\, Richmond\, VA 23230
+DESCRIPTION:Ballroom Mix with Bill Irwin. Weekly Sunday social dance at The
+  Dance Space\, 7pm–9pm.\n\nSocial • Ballroom\n\nCost: $10 (includes 6p
+ m beginner class)\n\nMore info: https://sites.google.com/view/thedancespac
+ e/home
+URL:https://sites.google.com/view/thedancespace/home
+STATUS:TENTATIVE
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-06-21-1930-westendballroom-sundaybeginnerballroomda-ba19aa@rvadance
-DTSTAMP:20260526T194929Z
-DTSTART:20260621T193000
-DTEND:20260621T213000
-SUMMARY:Sunday Beginner Ballroom Dance Class
-LOCATION:West End Ballroom\, 2300 John Rolfe Pkwy\, Richmond\, VA 23233
-DESCRIPTION:Recurring weekly dance event at West End Ballroom. Sunday Begin
- ner Ballroom Dance Class.\n\nClass • Ballroom\, Salsa\, East Coast Swing •
-  Beginner\n\nCost: $10 per person\n\nMore info: https://www.westendballroo
- m.org/sun-730-serious-students
-URL:https://www.westendballroom.org/sun-730-serious-students
-STATUS:CONFIRMED
+UID:2026-12-27-1900-dancespace-sundayweeklydancecalifor-be5296@rvadance
+DTSTAMP:20261214T165958Z
+DTSTART;TZID=America/New_York:20261227T190000
+DTEND;TZID=America/New_York:20261227T210000
+SUMMARY:Sunday Weekly Dance — California Mix with Mike Recant
+LOCATION:The Dance Space\, 6004 West Broad St\, Richmond\, VA 23230
+DESCRIPTION:California Mix with Mike Recant. Weekly Sunday social dance at 
+ The Dance Space\, 7pm–9pm.\n\nSocial • Ballroom\n\nCost: $10 (includes
+  6pm beginner class)\n\nMore info: https://sites.google.com/view/thedances
+ pace/home
+URL:https://sites.google.com/view/thedancespace/home
+STATUS:TENTATIVE
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-27-1900-dancespace-sundayweeklydanceholiday-995479@rvadance
+DTSTAMP:20261214T165958Z
+DTSTART;TZID=America/New_York:20261227T190000
+DTEND;TZID=America/New_York:20261227T210000
+SUMMARY:Sunday Weekly Dance — Holiday Mix with Bing Bing Brown
+LOCATION:The Dance Space\, 6004 West Broad St\, Richmond\, VA 23230
+DESCRIPTION:Holiday Mix with Bing Bing Brown. Weekly Sunday social dance at
+  The Dance Space\, 7pm–9pm.\n\nSocial • Ballroom\n\nCost: $10 (include
+ s 6pm beginner class)\n\nMore info: https://sites.google.com/view/thedance
+ space/home
+URL:https://sites.google.com/view/thedancespace/home
+STATUS:TENTATIVE
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-28-1945-arthurmurray-bronze23class-7206f8@rvadance
+DTSTAMP:20261214T165958Z
+DTSTART;TZID=America/New_York:20261228T194500
+DTEND;TZID=America/New_York:20261228T214500
+SUMMARY:Bronze 2&3 Class
+LOCATION:Arthur Murray Richmond\, 3983 Deep Rock Rd\, Richmond\, VA 23233
+DESCRIPTION:Bronze 2 & 3 group dance class.\n\nClass • Ballroom • Inter
+ mediate\n\nCost: See website\n\nMore info: https://arthurmurrayrichmond.co
+ m/events.php
+URL:https://arthurmurrayrichmond.com/events.php
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-29-1900-arthurmurray-beginnerslevelgroupclass-51acd4@rvadance
+DTSTAMP:20261214T165958Z
+DTSTART;TZID=America/New_York:20261229T190000
+DTEND;TZID=America/New_York:20261229T210000
+SUMMARY:Beginners Level Group Class
+LOCATION:Arthur Murray Richmond\, 3983 Deep Rock Rd\, Richmond\, VA 23233
+DESCRIPTION:Beginners level group class.\n\nClass • Ballroom • Beginner
+ \n\nCost: See website\n\nMore info: https://arthurmurrayrichmond.com/event
+ s.php
+URL:https://arthurmurrayrichmond.com/events.php
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-30-2030-arthurmurray-bronze12class-51526f@rvadance
+DTSTAMP:20261214T165958Z
+DTSTART;TZID=America/New_York:20261230T203000
+DTEND;TZID=America/New_York:20261230T223000
+SUMMARY:Bronze 1&2 Class
+LOCATION:Arthur Murray Richmond\, 3983 Deep Rock Rd\, Richmond\, VA 23233
+DESCRIPTION:Bronze 1 & 2 level group dance class.\n\nClass • Ballroom\n\n
+ Cost: See website\n\nMore info: https://arthurmurrayrichmond.com/events.ph
+ p
+URL:https://arthurmurrayrichmond.com/events.php
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-03-1800-dancespace-sundaybeginnerclassbegin-7cb36d@rvadance
+DTSTAMP:20261214T165958Z
+DTSTART;TZID=America/New_York:20270103T180000
+DTEND;TZID=America/New_York:20270103T190000
+SUMMARY:Sunday Beginner Class: Beginner Waltz
+LOCATION:The Dance Space\, 6004 West Broad St\, Richmond\, VA 23230
+DESCRIPTION:Beginner Waltz. $5 Beginner Level 1 Ballroom/Latin/Swing drop-i
+ n class at The Dance Space.\n\nClass • Ballroom • Beginner\n\nCost: $5
+ \n\nMore info: https://sites.google.com/view/thedancespace/home
+URL:https://sites.google.com/view/thedancespace/home
+STATUS:TENTATIVE
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-03-1900-dancespace-sundayweeklydanceballroo-c08233@rvadance
+DTSTAMP:20261214T165958Z
+DTSTART;TZID=America/New_York:20270103T190000
+DTEND;TZID=America/New_York:20270103T210000
+SUMMARY:Sunday Weekly Dance — Ballroom Mix with Bill Irwin
+LOCATION:The Dance Space\, 6004 West Broad St\, Richmond\, VA 23230
+DESCRIPTION:Ballroom Mix with Bill Irwin. Weekly Sunday social dance at The
+  Dance Space\, 7pm–9pm.\n\nSocial • Ballroom\n\nCost: $10 (includes 6p
+ m beginner class)\n\nMore info: https://sites.google.com/view/thedancespac
+ e/home
+URL:https://sites.google.com/view/thedancespace/home
+STATUS:TENTATIVE
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-03-1900-dancespace-sundayweeklydancecalifor-be5296@rvadance
+DTSTAMP:20261214T165958Z
+DTSTART;TZID=America/New_York:20270103T190000
+DTEND;TZID=America/New_York:20270103T210000
+SUMMARY:Sunday Weekly Dance — California Mix with Mike Recant
+LOCATION:The Dance Space\, 6004 West Broad St\, Richmond\, VA 23230
+DESCRIPTION:California Mix with Mike Recant. Weekly Sunday social dance at 
+ The Dance Space\, 7pm–9pm.\n\nSocial • Ballroom\n\nCost: $10 (includes
+  6pm beginner class)\n\nMore info: https://sites.google.com/view/thedances
+ pace/home
+URL:https://sites.google.com/view/thedancespace/home
+STATUS:TENTATIVE
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-03-1900-dancespace-sundayweeklydanceholiday-995479@rvadance
+DTSTAMP:20261214T165958Z
+DTSTART;TZID=America/New_York:20270103T190000
+DTEND;TZID=America/New_York:20270103T210000
+SUMMARY:Sunday Weekly Dance — Holiday Mix with Bing Bing Brown
+LOCATION:The Dance Space\, 6004 West Broad St\, Richmond\, VA 23230
+DESCRIPTION:Holiday Mix with Bing Bing Brown. Weekly Sunday social dance at
+  The Dance Space\, 7pm–9pm.\n\nSocial • Ballroom\n\nCost: $10 (include
+ s 6pm beginner class)\n\nMore info: https://sites.google.com/view/thedance
+ space/home
+URL:https://sites.google.com/view/thedancespace/home
+STATUS:TENTATIVE
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-10-1800-dancespace-sundaybeginnerclassbegin-7cb36d@rvadance
+DTSTAMP:20261214T165958Z
+DTSTART;TZID=America/New_York:20270110T180000
+DTEND;TZID=America/New_York:20270110T190000
+SUMMARY:Sunday Beginner Class: Beginner Waltz
+LOCATION:The Dance Space\, 6004 West Broad St\, Richmond\, VA 23230
+DESCRIPTION:Beginner Waltz. $5 Beginner Level 1 Ballroom/Latin/Swing drop-i
+ n class at The Dance Space.\n\nClass • Ballroom • Beginner\n\nCost: $5
+ \n\nMore info: https://sites.google.com/view/thedancespace/home
+URL:https://sites.google.com/view/thedancespace/home
+STATUS:TENTATIVE
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-10-1900-dancespace-sundayweeklydanceballroo-c08233@rvadance
+DTSTAMP:20261214T165958Z
+DTSTART;TZID=America/New_York:20270110T190000
+DTEND;TZID=America/New_York:20270110T210000
+SUMMARY:Sunday Weekly Dance — Ballroom Mix with Bill Irwin
+LOCATION:The Dance Space\, 6004 West Broad St\, Richmond\, VA 23230
+DESCRIPTION:Ballroom Mix with Bill Irwin. Weekly Sunday social dance at The
+  Dance Space\, 7pm–9pm.\n\nSocial • Ballroom\n\nCost: $10 (includes 6p
+ m beginner class)\n\nMore info: https://sites.google.com/view/thedancespac
+ e/home
+URL:https://sites.google.com/view/thedancespace/home
+STATUS:TENTATIVE
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-10-1900-dancespace-sundayweeklydancecalifor-be5296@rvadance
+DTSTAMP:20261214T165958Z
+DTSTART;TZID=America/New_York:20270110T190000
+DTEND;TZID=America/New_York:20270110T210000
+SUMMARY:Sunday Weekly Dance — California Mix with Mike Recant
+LOCATION:The Dance Space\, 6004 West Broad St\, Richmond\, VA 23230
+DESCRIPTION:California Mix with Mike Recant. Weekly Sunday social dance at 
+ The Dance Space\, 7pm–9pm.\n\nSocial • Ballroom\n\nCost: $10 (includes
+  6pm beginner class)\n\nMore info: https://sites.google.com/view/thedances
+ pace/home
+URL:https://sites.google.com/view/thedancespace/home
+STATUS:TENTATIVE
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-10-1900-dancespace-sundayweeklydanceholiday-995479@rvadance
+DTSTAMP:20261214T165958Z
+DTSTART;TZID=America/New_York:20270110T190000
+DTEND;TZID=America/New_York:20270110T210000
+SUMMARY:Sunday Weekly Dance — Holiday Mix with Bing Bing Brown
+LOCATION:The Dance Space\, 6004 West Broad St\, Richmond\, VA 23230
+DESCRIPTION:Holiday Mix with Bing Bing Brown. Weekly Sunday social dance at
+  The Dance Space\, 7pm–9pm.\n\nSocial • Ballroom\n\nCost: $10 (include
+ s 6pm beginner class)\n\nMore info: https://sites.google.com/view/thedance
+ space/home
+URL:https://sites.google.com/view/thedancespace/home
+STATUS:TENTATIVE
 END:VEVENT
 END:VCALENDAR

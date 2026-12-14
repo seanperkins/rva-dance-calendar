@@ -1,56 +1,112 @@
 BEGIN:VCALENDAR
 VERSION:2.0
-PRODID:-//RVA Dance Calendar//EN
+PRODID:-//RVA Dance Calendar//Calendar//EN
 CALSCALE:GREGORIAN
 METHOD:PUBLISH
-X-WR-CALNAME:RVA Dance — Line Dancing only
-X-WR-CALDESC:Social dance events in Richmond, VA
+X-WR-CALNAME:RVA Dance Calendar — Line Dancing only
+X-WR-CALDESC:Social dance events in Richmond\, VA — salsa\, swing\, ballr
+ oom\, contra\, and more.
 X-WR-TIMEZONE:America/New_York
+BEGIN:VTIMEZONE
+TZID:America/New_York
+BEGIN:DAYLIGHT
+TZOFFSETFROM:-0500
+TZOFFSETTO:-0400
+TZNAME:EDT
+DTSTART:20070311T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:-0400
+TZOFFSETTO:-0500
+TZNAME:EST
+DTSTART:20071104T020000
+RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
+END:STANDARD
+END:VTIMEZONE
 BEGIN:VEVENT
-UID:2026-05-27-2200-parkrva-line-linedancing-a4bb29@rvadance
-DTSTAMP:20260526T194929Z
-DTSTART:20260527T220000
-DTEND:20260527T000000
+UID:2026-12-14-2300-parkrva-line-linedancing-a4bb29@rvadance
+DTSTAMP:20261214T165958Z
+DTSTART;TZID=America/New_York:20261214T230000
+DTEND;TZID=America/New_York:20261215T010000
 SUMMARY:Line Dancing
 LOCATION:The Park RVA\, 1407 Cummings Drive\, Richmond\, VA 23220
-DESCRIPTION:UPCOMING DATES\n\nSocial • Line Dancing\n\nCost: Free\n\nMore i
- nfo: https://www.thepark.com/line-dancing/
+DESCRIPTION:The Park is a food and entertainment hall in Richmond\, VA. Com
+ e see us for a variety of food\, virtual golf\, bowling\, and more!\n\nSoc
+ ial • Line Dancing\n\nCost: Free\n\nMore info: https://www.thepark.com/l
+ ine-dancing/
+URL:https://www.thepark.com/line-dancing/
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-16-2300-parkrva-line-linedancing-a4bb29@rvadance
+DTSTAMP:20261214T165958Z
+DTSTART;TZID=America/New_York:20261216T230000
+DTEND;TZID=America/New_York:20261217T010000
+SUMMARY:Line Dancing
+LOCATION:The Park RVA\, 1407 Cummings Drive\, Richmond\, VA 23220
+DESCRIPTION:The Park is a food and entertainment hall in Richmond\, VA. Com
+ e see us for a variety of food\, virtual golf\, bowling\, and more!\n\nSoc
+ ial • Line Dancing\n\nCost: Free\n\nMore info: https://www.thepark.com/l
+ ine-dancing/
 URL:https://www.thepark.com/line-dancing/
 STATUS:TENTATIVE
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-06-03-2200-parkrva-line-linedancing-a4bb29@rvadance
-DTSTAMP:20260526T194929Z
-DTSTART:20260603T220000
-DTEND:20260603T000000
+UID:2026-12-18-1900-dancespace-countrydancewithbecky-209b52@rvadance
+DTSTAMP:20261214T165958Z
+DTSTART;TZID=America/New_York:20261218T190000
+DTEND;TZID=America/New_York:20261218T210000
+SUMMARY:Country Dance with Becky
+LOCATION:The Dance Space\, 6004 West Broad St\, Richmond\, VA 23230
+DESCRIPTION:Friday Dec 18\, 7-9pm No lesson Open dancing 7-9pm Cost: $10 pe
+ r person Join us for line\, couples\, and pattern partner dancing! One end
+  of the floor is reserved for line dancing. This event is still evolving. 
+ If you have any questions or suggestions\, you can email dancingbecky@yaho
+ o.com. Line dance requests are welcome. If you'd like to see the dance sta
+ rt earlier or run later\, let me know!\n\nSocial • Two Step\, Line Danci
+ ng\n\nCost: $10\n\nMore info: https://sites.google.com/view/thedancespace/
+ home
+URL:https://sites.google.com/view/thedancespace/home
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-23-2300-parkrva-line-linedancing-a4bb29@rvadance
+DTSTAMP:20261214T165958Z
+DTSTART;TZID=America/New_York:20261223T230000
+DTEND;TZID=America/New_York:20261224T010000
 SUMMARY:Line Dancing
 LOCATION:The Park RVA\, 1407 Cummings Drive\, Richmond\, VA 23220
-DESCRIPTION:UPCOMING DATES\n\nSocial • Line Dancing\n\nCost: Free\n\nMore i
- nfo: https://www.thepark.com/line-dancing/
+DESCRIPTION:The Park is a food and entertainment hall in Richmond\, VA. Com
+ e see us for a variety of food\, virtual golf\, bowling\, and more!\n\nSoc
+ ial • Line Dancing\n\nCost: Free\n\nMore info: https://www.thepark.com/l
+ ine-dancing/
 URL:https://www.thepark.com/line-dancing/
 STATUS:TENTATIVE
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-06-10-2200-parkrva-line-linedancing-a4bb29@rvadance
-DTSTAMP:20260526T194929Z
-DTSTART:20260610T220000
-DTEND:20260610T000000
+UID:2026-12-30-2300-parkrva-line-linedancing-a4bb29@rvadance
+DTSTAMP:20261214T165958Z
+DTSTART;TZID=America/New_York:20261230T230000
+DTEND;TZID=America/New_York:20261231T010000
 SUMMARY:Line Dancing
 LOCATION:The Park RVA\, 1407 Cummings Drive\, Richmond\, VA 23220
-DESCRIPTION:UPCOMING DATES\n\nSocial • Line Dancing\n\nCost: Free\n\nMore i
- nfo: https://www.thepark.com/line-dancing/
+DESCRIPTION:The Park is a food and entertainment hall in Richmond\, VA. Com
+ e see us for a variety of food\, virtual golf\, bowling\, and more!\n\nSoc
+ ial • Line Dancing\n\nCost: Free\n\nMore info: https://www.thepark.com/l
+ ine-dancing/
 URL:https://www.thepark.com/line-dancing/
-STATUS:CONFIRMED
+STATUS:TENTATIVE
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-06-17-2200-parkrva-line-linedancing-a4bb29@rvadance
-DTSTAMP:20260526T194929Z
-DTSTART:20260617T220000
-DTEND:20260617T000000
+UID:2027-01-06-2300-parkrva-line-linedancing-a4bb29@rvadance
+DTSTAMP:20261214T165958Z
+DTSTART;TZID=America/New_York:20270106T230000
+DTEND;TZID=America/New_York:20270107T010000
 SUMMARY:Line Dancing
 LOCATION:The Park RVA\, 1407 Cummings Drive\, Richmond\, VA 23220
-DESCRIPTION:UPCOMING DATES\n\nSocial • Line Dancing\n\nCost: Free\n\nMore i
- nfo: https://www.thepark.com/line-dancing/
+DESCRIPTION:The Park is a food and entertainment hall in Richmond\, VA. Com
+ e see us for a variety of food\, virtual golf\, bowling\, and more!\n\nSoc
+ ial • Line Dancing\n\nCost: Free\n\nMore info: https://www.thepark.com/l
+ ine-dancing/
 URL:https://www.thepark.com/line-dancing/
 STATUS:TENTATIVE
 END:VEVENT

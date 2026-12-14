@@ -762,6 +762,131 @@ class SiteTests(unittest.TestCase):
         self.assertIn('href="https://seanperkins.github.io/rva-arts-hub/?scenes=dance"', html)
 
 
+class ExtractorRolloverTests(unittest.TestCase):
+    def _run_extractor(self, filename, setup_js, defaults):
+        body = (SCRIPTS / "extractors" / filename).read_text(encoding="utf-8")
+        harness = f"""
+const RealDate = Date;
+const FIXED = new RealDate("2026-12-14T17:00:00Z").getTime();
+globalThis.Date = class extends RealDate {{
+  constructor(...args) {{ super(...(args.length ? args : [FIXED])); }}
+  static now() {{ return FIXED; }}
+}};
+{setup_js}
+const defaults = {json.dumps(defaults)};
+const fn = new Function("defaults", {json.dumps(body)});
+console.log(JSON.stringify(fn(defaults)));
+"""
+        result = subprocess.run(["node", "-e", harness], capture_output=True, text=True, timeout=15)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        return json.loads(result.stdout)
+
+    def test_rvaswing_rolls_january_dates_from_december_2026_into_2027(self):
+        setup = """
+function makeDiv(text, { title = false, href = null } = {}) {
+  return {
+    textContent: text,
+    querySelector(sel) {
+      if (sel === 'a[href]' && href) return { href };
+      return null;
+    },
+    querySelectorAll(sel) {
+      if (sel === ':scope > b' && title) return [{ getAttribute: () => 'font-size: large;', querySelectorAll: () => [] }];
+      return [];
+    },
+  };
+}
+const divs = [
+  makeDiv('January 2027 classes:'),
+  makeDiv('Collegiate Shag', { title: true }),
+  makeDiv('Mondays at 8:15pm starting Jan 4th', { href: 'https://rvaswing.blogspot.com/p/shag.html' }),
+  makeDiv('Lindy 2A', { title: true }),
+  makeDiv('Tuesdays at 7pm starting Jan 5th'),
+];
+globalThis.document = {
+  querySelector(sel) {
+    if (sel === '.post-body') return { querySelectorAll: () => divs };
+    return null;
+  },
+};
+"""
+        events = self._run_extractor(
+            "rvaswing.js", setup,
+            {"source": "rvaswing", "sourceUrl": "https://rvaswing.blogspot.com/",
+             "defaultLocation": "RVA Swing", "defaultAddress": "6114 Lakeside Ave Suite C, Henrico, VA 23228"},
+        )
+        self.assertEqual([e["date"] for e in events], ["2027-01-04", "2027-01-05"])
+        self.assertEqual([e["startTime"] for e in events], ["20:15", "19:00"])
+
+    def test_dancespace_rolls_january_slash_dates_from_december_2026_into_2027(self):
+        setup = """
+globalThis.document = {
+  body: {
+    innerText: [
+      'Upcoming Dances/DJs:',
+      '12/20 - Holiday Mix with Bing Bing Brown',
+      '01/03 - New Year Mix with Mike Recant',
+      '_________________________________________________',
+      'Country Dance with Becky',
+      'Friday Jan 15, 7-9pm',
+      'Cost: $10 per person',
+    ].join('\\n'),
+  },
+};
+"""
+        events = self._run_extractor(
+            "dancespace.js", setup,
+            {"source": "dancespace", "sourceUrl": "https://sites.google.com/view/thedancespace/home",
+             "defaultLocation": "The Dance Space", "defaultAddress": "6004 West Broad St, Richmond, VA 23230"},
+        )
+        by_date = {e["date"]: e for e in events}
+        self.assertIn("2026-12-20", by_date)
+        self.assertIn("2027-01-03", by_date)
+        self.assertIn("2027-01-15", by_date)
+
+    def test_tadams_skips_zoom_board_meetings_without_venue(self):
+        ld = json.dumps([
+            {"name": "TADAMS Meeting 12/14/2026", "startDate": "2026-12-14T19:00:00",
+             "endDate": "2026-12-14T20:45:00", "url": "https://tadamsva.org/dance/tadams-board-meeting-12-14/"},
+            {"name": "Saturday Contra Dance (WEB)", "startDate": "2026-12-26T19:30:00",
+             "endDate": "2026-12-26T22:30:00", "url": "https://tadamsva.org/dance/dec-26/",
+             "location": {"name": "West End Ballroom", "address": {"streetAddress": "2300 John Rolfe Pkwy",
+                          "addressLocality": "Richmond", "addressRegion": "VA", "postalCode": "23233"}}},
+        ])
+        setup = f"globalThis.document = {{ querySelector: () => ({{ textContent: {json.dumps(ld)} }}) }};"
+        events = self._run_extractor(
+            "tadams.js", setup,
+            {"source": "tadams", "sourceUrl": "https://tadamsva.org/dances/",
+             "defaultLocation": None, "defaultAddress": None},
+        )
+        self.assertEqual([e["title"] for e in events], ["Saturday Contra Dance (WEB)"])
+
+    def test_arthurmurray_parses_dmy_dates(self):
+        setup = """
+const card = {
+  querySelector(sel) {
+    const map = {
+      '.event-title': 'Beginners Level Group Class',
+      '.event-date': 'Tuesday, 5 January, 2027',
+      '.event-time': '07:00 pm',
+      '.event-location': '3983 Deep Rock Rd, Richmond, VA 23233',
+      '.event-intro': 'Beginners level group class.',
+    };
+    return map[sel] ? { textContent: map[sel] } : null;
+  },
+};
+globalThis.document = { querySelectorAll: () => [card] };
+"""
+        events = self._run_extractor(
+            "arthurmurray.js", setup,
+            {"source": "arthurmurray", "sourceUrl": "https://arthurmurrayrichmond.com/events.php",
+             "defaultLocation": "Arthur Murray Richmond", "defaultAddress": "3983 Deep Rock Rd, Richmond, VA 23233"},
+        )
+        self.assertEqual(len(events), 1)
+        self.assertEqual(events[0]["date"], "2027-01-05")
+        self.assertEqual(events[0]["startTime"], "19:00")
+
+
 class LaunchdTests(unittest.TestCase):
     def test_plist_runs_update_with_local_bins_on_path(self):
         with open(SCRIPTS / "launchd" / "com.rva-dance.update.plist", "rb") as stream:

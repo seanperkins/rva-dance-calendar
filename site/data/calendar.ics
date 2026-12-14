@@ -1,760 +1,1096 @@
 BEGIN:VCALENDAR
 VERSION:2.0
-PRODID:-//RVA Dance Calendar//EN
+PRODID:-//RVA Dance Calendar//Calendar//EN
 CALSCALE:GREGORIAN
 METHOD:PUBLISH
-X-WR-CALNAME:RVA Dance
-X-WR-CALDESC:Social dance events in Richmond, VA
+X-WR-CALNAME:RVA Dance Calendar
+X-WR-CALDESC:Social dance events in Richmond\, VA — salsa\, swing\, ballr
+ oom\, contra\, and more.
 X-WR-TIMEZONE:America/New_York
+BEGIN:VTIMEZONE
+TZID:America/New_York
+BEGIN:DAYLIGHT
+TZOFFSETFROM:-0500
+TZOFFSETTO:-0400
+TZNAME:EDT
+DTSTART:20070311T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:-0400
+TZOFFSETTO:-0500
+TZNAME:EST
+DTSTART:20071104T020000
+RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
+END:STANDARD
+END:VTIMEZONE
 BEGIN:VEVENT
-UID:2026-05-27-1930-westendballroom-wednesdaylatindanceclass-c41882@rvadance
-DTSTAMP:20260526T194929Z
-DTSTART:20260527T193000
-DTEND:20260527T213000
-SUMMARY:Wednesday Latin Dance Classes
-LOCATION:West End Ballroom\, 2300 John Rolfe Pkwy\, Richmond\, VA 23233
-DESCRIPTION:Recurring weekly dance event at West End Ballroom. Wednesday La
- tin Dance Classes.\n\nClass • Salsa\, Ballroom\n\nCost: See website\n\nMor
- e info: https://www.westendballroom.org/wed-latin
-URL:https://www.westendballroom.org/wed-latin
-STATUS:CONFIRMED
+UID:2026-12-14-1945-arthurmurray-bronze23class-7206f8@rvadance
+DTSTAMP:20261214T165958Z
+DTSTART;TZID=America/New_York:20261214T194500
+DTEND;TZID=America/New_York:20261214T214500
+SUMMARY:Bronze 2&3 Class
+LOCATION:Arthur Murray Richmond\, 3983 Deep Rock Rd\, Richmond\, VA 23233
+DESCRIPTION:Bronze 2 & 3 group dance class.\n\nClass • Ballroom • Inter
+ mediate\n\nCost: See website\n\nMore info: https://arthurmurrayrichmond.co
+ m/events.php
+URL:https://arthurmurrayrichmond.com/events.php
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-05-27-1930-westendballroom-wednesdayswingdanceclass-8f5d4d@rvadance
-DTSTAMP:20260526T194929Z
-DTSTART:20260527T193000
-DTEND:20260527T213000
-SUMMARY:Wednesday Swing Dance Classes
-LOCATION:West End Ballroom\, 2300 John Rolfe Pkwy\, Richmond\, VA 23233
-DESCRIPTION:Recurring weekly dance event at West End Ballroom. Wednesday Sw
- ing Dance Classes.\n\nClass • East Coast Swing\, Lindy Hop\n\nCost: See we
- bsite\n\nMore info: https://www.westendballroom.org/wed-swing
-URL:https://www.westendballroom.org/wed-swing
-STATUS:CONFIRMED
-END:VEVENT
-BEGIN:VEVENT
-UID:2026-05-27-2200-parkrva-line-linedancing-a4bb29@rvadance
-DTSTAMP:20260526T194929Z
-DTSTART:20260527T220000
-DTEND:20260527T000000
+UID:2026-12-14-2300-parkrva-line-linedancing-a4bb29@rvadance
+DTSTAMP:20261214T165958Z
+DTSTART;TZID=America/New_York:20261214T230000
+DTEND;TZID=America/New_York:20261215T010000
 SUMMARY:Line Dancing
 LOCATION:The Park RVA\, 1407 Cummings Drive\, Richmond\, VA 23220
-DESCRIPTION:UPCOMING DATES\n\nSocial • Line Dancing\n\nCost: Free\n\nMore i
- nfo: https://www.thepark.com/line-dancing/
+DESCRIPTION:The Park is a food and entertainment hall in Richmond\, VA. Com
+ e see us for a variety of food\, virtual golf\, bowling\, and more!\n\nSoc
+ ial • Line Dancing\n\nCost: Free\n\nMore info: https://www.thepark.com/l
+ ine-dancing/
+URL:https://www.thepark.com/line-dancing/
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-15-1900-arthurmurray-beginnerslevelgroupclass-51acd4@rvadance
+DTSTAMP:20261214T165958Z
+DTSTART;TZID=America/New_York:20261215T190000
+DTEND;TZID=America/New_York:20261215T210000
+SUMMARY:Beginners Level Group Class
+LOCATION:Arthur Murray Richmond\, 3983 Deep Rock Rd\, Richmond\, VA 23233
+DESCRIPTION:Beginners level group class.\n\nClass • Ballroom • Beginner
+ \n\nCost: See website\n\nMore info: https://arthurmurrayrichmond.com/event
+ s.php
+URL:https://arthurmurrayrichmond.com/events.php
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-16-2030-arthurmurray-bronze12class-51526f@rvadance
+DTSTAMP:20261214T165958Z
+DTSTART;TZID=America/New_York:20261216T203000
+DTEND;TZID=America/New_York:20261216T223000
+SUMMARY:Bronze 1&2 Class
+LOCATION:Arthur Murray Richmond\, 3983 Deep Rock Rd\, Richmond\, VA 23233
+DESCRIPTION:Bronze 1 & 2 level group dance class.\n\nClass • Ballroom\n\n
+ Cost: See website\n\nMore info: https://arthurmurrayrichmond.com/events.ph
+ p
+URL:https://arthurmurrayrichmond.com/events.php
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-16-2300-parkrva-line-linedancing-a4bb29@rvadance
+DTSTAMP:20261214T165958Z
+DTSTART;TZID=America/New_York:20261216T230000
+DTEND;TZID=America/New_York:20261217T010000
+SUMMARY:Line Dancing
+LOCATION:The Park RVA\, 1407 Cummings Drive\, Richmond\, VA 23220
+DESCRIPTION:The Park is a food and entertainment hall in Richmond\, VA. Com
+ e see us for a variety of food\, virtual golf\, bowling\, and more!\n\nSoc
+ ial • Line Dancing\n\nCost: Free\n\nMore info: https://www.thepark.com/l
+ ine-dancing/
 URL:https://www.thepark.com/line-dancing/
 STATUS:TENTATIVE
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-05-28-1930-rigbysjig-5danceparty-4ae00a@rvadance
-DTSTAMP:20260526T194929Z
-DTSTART:20260528T193000
-DTEND:20260528T210000
+UID:2026-12-17-1900-arthurmurray-beginnersclasssocial-820f43@rvadance
+DTSTAMP:20261214T165958Z
+DTSTART;TZID=America/New_York:20261217T190000
+DTEND;TZID=America/New_York:20261217T210000
+SUMMARY:Beginners Class & Social
+LOCATION:Arthur Murray Richmond\, 3983 Deep Rock Rd\, Richmond\, VA 23233
+DESCRIPTION:7:00 PM Beginners Group Class followed by 7:45 PM All Level Soc
+ ial Dance.\n\nSocial • Ballroom\n\nCost: See website\n\nMore info: https
+ ://arthurmurrayrichmond.com/events.php
+URL:https://arthurmurrayrichmond.com/events.php
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-17-1930-rigbysjig-5danceparty-4ae00a@rvadance
+DTSTAMP:20261214T165958Z
+DTSTART;TZID=America/New_York:20261217T193000
+DTEND;TZID=America/New_York:20261217T210000
 SUMMARY:$5 Dance Party
 LOCATION:Rigby's Jig Dance Studio\, 2880 Mountain Road\, Glen Allen\, Virgi
  nia 23060
 DESCRIPTION:$5 Dance Party every Thursday 7:30 to 9pm at Rigby's Jig Dance 
- Studio\n\nSocial • Other\n\nCost: $5\n\nMore info: https://rigbysjig.com/p
- ages/calendar.php
+ Studio\n\nSocial • Other\n\nCost: $5\n\nMore info: https://rigbysjig.com
+ /pages/calendar.php
 URL:https://rigbysjig.com/pages/calendar.php
-STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-05-28-2015-rvaswing-balboa2deepcutsbsides-4e3167@rvadance
-DTSTAMP:20260526T194929Z
-DTSTART:20260528T201500
-DTEND:20260528T221500
-SUMMARY:Balboa 2: Deep Cuts & B-Sides
-LOCATION:RVA Swing\, 6114 Lakeside Ave Suite C\, Henrico\, VA 23228
-DESCRIPTION:Balboa 2: Deep Cuts & B-Sides 4 week intermediate series Thursd
- ays at 8:15pm starting May 28th completion of Bal-Swing Basics & Intro to 
- Swing: Balboa required Class Info & Registration\n\nClass • East Coast Swi
- ng\, Lindy Hop • Intermediate\n\nCost: See website\n\nMore info: https://r
- vaswing.blogspot.com/p/balboa-2.html
-URL:https://rvaswing.blogspot.com/p/balboa-2.html
-STATUS:CONFIRMED
+UID:2026-12-18-1900-arthurmurray-amalgamationsclass-988314@rvadance
+DTSTAMP:20261214T165958Z
+DTSTART;TZID=America/New_York:20261218T190000
+DTEND;TZID=America/New_York:20261218T210000
+SUMMARY:Amalgamations Class
+LOCATION:Arthur Murray Richmond\, 3983 Deep Rock Rd\, Richmond\, VA 23233
+DESCRIPTION:Amalgamations dance class focused on fluid step combinations.\n
+ \nClass • Ballroom\n\nCost: See website\n\nMore info: https://arthurmurr
+ ayrichmond.com/events.php
+URL:https://arthurmurrayrichmond.com/events.php
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-05-29-1930-westendballroom-fridayclasspractice-d90d7c@rvadance
-DTSTAMP:20260526T194929Z
-DTSTART:20260529T193000
-DTEND:20260529T213000
-SUMMARY:Friday Class & Practice
-LOCATION:West End Ballroom\, 2300 John Rolfe Pkwy\, Richmond\, VA 23233
-DESCRIPTION:Recurring weekly dance event at West End Ballroom. Friday Class
-  & Practice.\n\nClass • Ballroom\, Salsa\, East Coast Swing\n\nCost: See w
- ebsite\n\nMore info: https://www.westendballroom.org/fri-730pm-class-a-pra
- ctice
-URL:https://www.westendballroom.org/fri-730pm-class-a-practice
-STATUS:CONFIRMED
+UID:2026-12-18-1900-dancespace-countrydancewithbecky-209b52@rvadance
+DTSTAMP:20261214T165958Z
+DTSTART;TZID=America/New_York:20261218T190000
+DTEND;TZID=America/New_York:20261218T210000
+SUMMARY:Country Dance with Becky
+LOCATION:The Dance Space\, 6004 West Broad St\, Richmond\, VA 23230
+DESCRIPTION:Friday Dec 18\, 7-9pm No lesson Open dancing 7-9pm Cost: $10 pe
+ r person Join us for line\, couples\, and pattern partner dancing! One end
+  of the floor is reserved for line dancing. This event is still evolving. 
+ If you have any questions or suggestions\, you can email dancingbecky@yaho
+ o.com. Line dance requests are welcome. If you'd like to see the dance sta
+ rt earlier or run later\, let me know!\n\nSocial • Two Step\, Line Danci
+ ng\n\nCost: $10\n\nMore info: https://sites.google.com/view/thedancespace/
+ home
+URL:https://sites.google.com/view/thedancespace/home
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-05-29-2030-rvadance-fridays-rvadancestudiollc-0c3d8c@rvadance
-DTSTAMP:20260526T194929Z
-DTSTART:20260529T203000
-DTEND:20260529T000000
+UID:2026-12-18-2030-rvadance-fridays-rvadancestudiollc-0c3d8c@rvadance
+DTSTAMP:20261214T165958Z
+DTSTART;TZID=America/New_York:20261218T203000
+DTEND;TZID=America/New_York:20261219T000000
 SUMMARY:RVA Dance Studio LLC
 LOCATION:ALOFT Richmond\, 3939 Duckling Drive\, Glen Allen\, VA 23060
-DESCRIPTION:• Fridays 8:30pm-12am\n• Playing Bachata\, Salsa\, Merengue and
-  Kizomba\n• Smooth dance floor\n• Ambient lighting set up\n• Intro Lesson 
- 8:30-9pm Tickets:\nat the door\n$5 cash\n$5.99 credit/debit card © 2022 RV
- A Dance Studio LLC by Salsa with Boris.\n\nSocial • Salsa\n\nCost: $5\n\nM
- ore info: https://www.rvadance.net/fridays
+DESCRIPTION:• Fridays 8:30pm-12am\n• Playing Bachata\, Salsa\, Merengue
+  and Kizomba\n• Smooth dance floor\n• Ambient lighting set up\n• Int
+ ro Lesson 8:30-9pm $7 cash\n$7.29 credit/debit card 3939 Duckling Dr\, Gle
+ n Allen\, VA 23060\n\nSocial • Salsa\n\nCost: $7\n\nMore info: https://w
+ ww.rvadance.net/fridays
 URL:https://www.rvadance.net/fridays
-STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-05-30-2000-rvaswing-jumpinatthelakeside-fd4ba8@rvadance
-DTSTAMP:20260526T194929Z
-DTSTART:20260530T200000
-DTEND:20260530T220000
-SUMMARY:Jumpin' at the Lakeside
-LOCATION:RVA Swing\, 6114 Lakeside Ave Suite C\, Henrico\, VA 23228
-DESCRIPTION:Jumpin' at the Lakeside our monthly social dance Saturday May 3
- 0th beginner lesson at 7pm sharp DJ'd social dancing from 8pm - 10pm slidi
- ng scale $5/$8/$10 at the door Next dance socials: June 20th\, July 18th C
- lasses & Events from our renters renters set their own prices and policies
-  and han\n\nClass • Lindy Hop\, East Coast Swing\n\nCost: sliding scale $5
- /$8/$10\n\nMore info: https://rvaswing.blogspot.com/2025/09/upcoming-event
- s.html
-URL:https://rvaswing.blogspot.com/2025/09/upcoming-events.html
-STATUS:CONFIRMED
-END:VEVENT
-BEGIN:VEVENT
-UID:2026-05-30-2030-rvadance-saturdays-rvadancestudiollc-0c3d8c@rvadance
-DTSTAMP:20260526T194929Z
-DTSTART:20260530T203000
-DTEND:20260530T000000
+UID:2026-12-19-2030-rvadance-saturdays-rvadancestudiollc-0c3d8c@rvadance
+DTSTAMP:20261214T165958Z
+DTSTART;TZID=America/New_York:20261219T203000
+DTEND;TZID=America/New_York:20261220T000000
 SUMMARY:RVA Dance Studio LLC
 LOCATION:ALOFT Richmond\, 3939 Duckling Drive\, Glen Allen\, VA 23060
-DESCRIPTION:• Saturdays 8:30pm-12am\n• Playing Salsa\, Bachata\, Merengue a
- nd Kizomba\n• Smooth dance floor\n• Ambient lighting set up\n• Intro Lesso
- n 8:30-9pm Tickets:\nat the door\n$5 cash\n$5.99 credit/debit card 3939 Du
- ckling Dr\, Glen Allen\, VA 23060\n\nSocial • Salsa\n\nCost: $5\n\nMore in
- fo: https://www.rvadance.net/saturdays
+DESCRIPTION:• Saturdays 8:30pm-12am\n• Playing Salsa\, Bachata\, Mereng
+ ue and Kizomba\n• Smooth dance floor\n• Ambient lighting set up\n• I
+ ntro Lesson 8:30-9pm $7.29 credit/debit card 3939 Duckling Dr\, Glen Allen
+ \, VA 23060\n\nSocial • Salsa\n\nCost: $7\n\nMore info: https://www.rvad
+ ance.net/saturdays
 URL:https://www.rvadance.net/saturdays
-STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-05-31-1930-westendballroom-sundaysocialdances-68bd54@rvadance
-DTSTAMP:20260526T194929Z
-DTSTART:20260531T193000
-DTEND:20260531T213000
-SUMMARY:Sunday Social Dances
-LOCATION:West End Ballroom\, 2300 John Rolfe Pkwy\, Richmond\, VA 23233
-DESCRIPTION:Recurring weekly dance event at West End Ballroom. Sunday Socia
- l Dances.\n\nSocial • Ballroom\, Salsa\, East Coast Swing\n\nCost: See web
- site\n\nMore info: https://www.westendballroom.org/sun-social-dances
-URL:https://www.westendballroom.org/sun-social-dances
-STATUS:CONFIRMED
+UID:2026-12-20-1800-dancespace-sundaybeginnerclassbegin-ec38af@rvadance
+DTSTAMP:20261214T165958Z
+DTSTART;TZID=America/New_York:20261220T180000
+DTEND;TZID=America/New_York:20261220T190000
+SUMMARY:Sunday Beginner Class: Beginner East Coast Swing
+LOCATION:The Dance Space\, 6004 West Broad St\, Richmond\, VA 23230
+DESCRIPTION:Beginner East Coast Swing. $5 Beginner Level 1 Ballroom/Latin/S
+ wing drop-in class at The Dance Space.\n\nClass • East Coast Swing • B
+ eginner\n\nCost: $5\n\nMore info: https://sites.google.com/view/thedancesp
+ ace/home
+URL:https://sites.google.com/view/thedancespace/home
+STATUS:TENTATIVE
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-05-31-1930-westendballroom-sundaybeginnerballroomda-ba19aa@rvadance
-DTSTAMP:20260526T194929Z
-DTSTART:20260531T193000
-DTEND:20260531T213000
-SUMMARY:Sunday Beginner Ballroom Dance Class
-LOCATION:West End Ballroom\, 2300 John Rolfe Pkwy\, Richmond\, VA 23233
-DESCRIPTION:Recurring weekly dance event at West End Ballroom. Sunday Begin
- ner Ballroom Dance Class.\n\nClass • Ballroom\, Salsa\, East Coast Swing •
-  Beginner\n\nCost: $10 per person\n\nMore info: https://www.westendballroo
- m.org/sun-730-serious-students
-URL:https://www.westendballroom.org/sun-730-serious-students
-STATUS:CONFIRMED
+UID:2026-12-20-1800-dancespace-sundaybeginnerclassbegin-5c7c8d@rvadance
+DTSTAMP:20261214T165958Z
+DTSTART;TZID=America/New_York:20261220T180000
+DTEND;TZID=America/New_York:20261220T190000
+SUMMARY:Sunday Beginner Class: Beginner Hustle/Disco with Michele Trembly
+LOCATION:The Dance Space\, 6004 West Broad St\, Richmond\, VA 23230
+DESCRIPTION:Beginner Hustle/Disco with Michele Trembly. $5 Beginner Level 1
+  Ballroom/Latin/Swing drop-in class at The Dance Space.\n\nClass • Hustl
+ e • Beginner\n\nCost: $5\n\nMore info: https://sites.google.com/view/the
+ dancespace/home
+URL:https://sites.google.com/view/thedancespace/home
+STATUS:TENTATIVE
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-06-02-1900-rvaswing-lindy3improvertopics-682bd6@rvadance
-DTSTAMP:20260526T194929Z
-DTSTART:20260602T190000
-DTEND:20260602T210000
+UID:2026-12-20-1800-dancespace-sundaybeginnerclassbegin-7cb36d@rvadance
+DTSTAMP:20261214T165958Z
+DTSTART;TZID=America/New_York:20261220T180000
+DTEND;TZID=America/New_York:20261220T190000
+SUMMARY:Sunday Beginner Class: Beginner Waltz
+LOCATION:The Dance Space\, 6004 West Broad St\, Richmond\, VA 23230
+DESCRIPTION:Beginner Waltz. $5 Beginner Level 1 Ballroom/Latin/Swing drop-i
+ n class at The Dance Space.\n\nClass • Ballroom • Beginner\n\nCost: $5
+ \n\nMore info: https://sites.google.com/view/thedancespace/home
+URL:https://sites.google.com/view/thedancespace/home
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-20-1800-dancespace-sundaybeginnerclassbegin-446beb@rvadance
+DTSTAMP:20261214T165958Z
+DTSTART;TZID=America/New_York:20261220T180000
+DTEND;TZID=America/New_York:20261220T190000
+SUMMARY:Sunday Beginner Class: Beginner West Coast Swing
+LOCATION:The Dance Space\, 6004 West Broad St\, Richmond\, VA 23230
+DESCRIPTION:Beginner West Coast Swing. $5 Beginner Level 1 Ballroom/Latin/S
+ wing drop-in class at The Dance Space.\n\nClass • West Coast Swing • B
+ eginner\n\nCost: $5\n\nMore info: https://sites.google.com/view/thedancesp
+ ace/home
+URL:https://sites.google.com/view/thedancespace/home
+STATUS:TENTATIVE
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-20-1800-dancespace-tdsholidaydance-373666@rvadance
+DTSTAMP:20261214T165958Z
+DTSTART;TZID=America/New_York:20261220T180000
+DTEND;TZID=America/New_York:20261220T210000
+SUMMARY:TDS Holiday Dance
+LOCATION:The Dance Space\, 6004 West Broad St\, Richmond\, VA 23230
+DESCRIPTION:TDS Holiday Dance — Sunday Dec 20\, 6-9pm\, TDS Holiday Lesso
+ n/Dance\n\nSocial • Ballroom\n\nCost: See website\n\nMore info: https://
+ sites.google.com/view/thedancespace/home
+URL:https://sites.google.com/view/thedancespace/home
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-20-1900-dancespace-sundayweeklydanceballroo-c08233@rvadance
+DTSTAMP:20261214T165958Z
+DTSTART;TZID=America/New_York:20261220T190000
+DTEND;TZID=America/New_York:20261220T210000
+SUMMARY:Sunday Weekly Dance — Ballroom Mix with Bill Irwin
+LOCATION:The Dance Space\, 6004 West Broad St\, Richmond\, VA 23230
+DESCRIPTION:Ballroom Mix with Bill Irwin. Weekly Sunday social dance at The
+  Dance Space\, 7pm–9pm.\n\nSocial • Ballroom\n\nCost: $10 (includes 6p
+ m beginner class)\n\nMore info: https://sites.google.com/view/thedancespac
+ e/home
+URL:https://sites.google.com/view/thedancespace/home
+STATUS:TENTATIVE
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-20-1900-dancespace-sundayweeklydancecalifor-be5296@rvadance
+DTSTAMP:20261214T165958Z
+DTSTART;TZID=America/New_York:20261220T190000
+DTEND;TZID=America/New_York:20261220T210000
+SUMMARY:Sunday Weekly Dance — California Mix with Mike Recant
+LOCATION:The Dance Space\, 6004 West Broad St\, Richmond\, VA 23230
+DESCRIPTION:California Mix with Mike Recant. Weekly Sunday social dance at 
+ The Dance Space\, 7pm–9pm.\n\nSocial • Ballroom\n\nCost: $10 (includes
+  6pm beginner class)\n\nMore info: https://sites.google.com/view/thedances
+ pace/home
+URL:https://sites.google.com/view/thedancespace/home
+STATUS:TENTATIVE
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-20-1900-dancespace-sundayweeklydancecountry-49b63c@rvadance
+DTSTAMP:20261214T165958Z
+DTSTART;TZID=America/New_York:20261220T190000
+DTEND;TZID=America/New_York:20261220T210000
+SUMMARY:Sunday Weekly Dance — Country Mix with Becky Feuerborn
+LOCATION:The Dance Space\, 6004 West Broad St\, Richmond\, VA 23230
+DESCRIPTION:Country Mix with Becky Feuerborn. Weekly Sunday social dance at
+  The Dance Space\, 7pm–9pm.\n\nSocial • Two Step\n\nCost: $10 (include
+ s 6pm beginner class)\n\nMore info: https://sites.google.com/view/thedance
+ space/home
+URL:https://sites.google.com/view/thedancespace/home
+STATUS:TENTATIVE
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-20-1900-dancespace-sundayweeklydanceholiday-995479@rvadance
+DTSTAMP:20261214T165958Z
+DTSTART;TZID=America/New_York:20261220T190000
+DTEND;TZID=America/New_York:20261220T210000
+SUMMARY:Sunday Weekly Dance — Holiday Mix with Bing Bing Brown
+LOCATION:The Dance Space\, 6004 West Broad St\, Richmond\, VA 23230
+DESCRIPTION:Holiday Mix with Bing Bing Brown. Weekly Sunday social dance at
+  The Dance Space\, 7pm–9pm.\n\nSocial • Ballroom\n\nCost: $10 (include
+ s 6pm beginner class)\n\nMore info: https://sites.google.com/view/thedance
+ space/home
+URL:https://sites.google.com/view/thedancespace/home
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-21-1945-arthurmurray-bronze23class-7206f8@rvadance
+DTSTAMP:20261214T165958Z
+DTSTART;TZID=America/New_York:20261221T194500
+DTEND;TZID=America/New_York:20261221T214500
+SUMMARY:Bronze 2&3 Class
+LOCATION:Arthur Murray Richmond\, 3983 Deep Rock Rd\, Richmond\, VA 23233
+DESCRIPTION:Bronze 2 & 3 group dance class.\n\nClass • Ballroom • Inter
+ mediate\n\nCost: See website\n\nMore info: https://arthurmurrayrichmond.co
+ m/events.php
+URL:https://arthurmurrayrichmond.com/events.php
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-22-1900-arthurmurray-beginnerslevelgroupclass-51acd4@rvadance
+DTSTAMP:20261214T165958Z
+DTSTART;TZID=America/New_York:20261222T190000
+DTEND;TZID=America/New_York:20261222T210000
+SUMMARY:Beginners Level Group Class
+LOCATION:Arthur Murray Richmond\, 3983 Deep Rock Rd\, Richmond\, VA 23233
+DESCRIPTION:Beginners level group class.\n\nClass • Ballroom • Beginner
+ \n\nCost: See website\n\nMore info: https://arthurmurrayrichmond.com/event
+ s.php
+URL:https://arthurmurrayrichmond.com/events.php
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-23-2030-arthurmurray-bronze12class-51526f@rvadance
+DTSTAMP:20261214T165958Z
+DTSTART;TZID=America/New_York:20261223T203000
+DTEND;TZID=America/New_York:20261223T223000
+SUMMARY:Bronze 1&2 Class
+LOCATION:Arthur Murray Richmond\, 3983 Deep Rock Rd\, Richmond\, VA 23233
+DESCRIPTION:Bronze 1 & 2 level group dance class.\n\nClass • Ballroom\n\n
+ Cost: See website\n\nMore info: https://arthurmurrayrichmond.com/events.ph
+ p
+URL:https://arthurmurrayrichmond.com/events.php
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-23-2300-parkrva-line-linedancing-a4bb29@rvadance
+DTSTAMP:20261214T165958Z
+DTSTART;TZID=America/New_York:20261223T230000
+DTEND;TZID=America/New_York:20261224T010000
+SUMMARY:Line Dancing
+LOCATION:The Park RVA\, 1407 Cummings Drive\, Richmond\, VA 23220
+DESCRIPTION:The Park is a food and entertainment hall in Richmond\, VA. Com
+ e see us for a variety of food\, virtual golf\, bowling\, and more!\n\nSoc
+ ial • Line Dancing\n\nCost: Free\n\nMore info: https://www.thepark.com/l
+ ine-dancing/
+URL:https://www.thepark.com/line-dancing/
+STATUS:TENTATIVE
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-24-1930-rigbysjig-5danceparty-4ae00a@rvadance
+DTSTAMP:20261214T165958Z
+DTSTART;TZID=America/New_York:20261224T193000
+DTEND;TZID=America/New_York:20261224T210000
+SUMMARY:$5 Dance Party
+LOCATION:Rigby's Jig Dance Studio\, 2880 Mountain Road\, Glen Allen\, Virgi
+ nia 23060
+DESCRIPTION:$5 Dance Party every Thursday 7:30 to 9pm at Rigby's Jig Dance 
+ Studio\n\nSocial • Other\n\nCost: $5\n\nMore info: https://rigbysjig.com
+ /pages/calendar.php
+URL:https://rigbysjig.com/pages/calendar.php
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-25-2030-rvadance-fridays-rvadancestudiollc-0c3d8c@rvadance
+DTSTAMP:20261214T165958Z
+DTSTART;TZID=America/New_York:20261225T203000
+DTEND;TZID=America/New_York:20261226T000000
+SUMMARY:RVA Dance Studio LLC
+LOCATION:ALOFT Richmond\, 3939 Duckling Drive\, Glen Allen\, VA 23060
+DESCRIPTION:• Fridays 8:30pm-12am\n• Playing Bachata\, Salsa\, Merengue
+  and Kizomba\n• Smooth dance floor\n• Ambient lighting set up\n• Int
+ ro Lesson 8:30-9pm $7 cash\n$7.29 credit/debit card 3939 Duckling Dr\, Gle
+ n Allen\, VA 23060\n\nSocial • Salsa\n\nCost: $7\n\nMore info: https://w
+ ww.rvadance.net/fridays
+URL:https://www.rvadance.net/fridays
+STATUS:TENTATIVE
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-26-0000-tadams-no4thsaturdaydance122620-01281f@rvadance
+DTSTAMP:20261214T165958Z
+DTSTART;TZID=America/New_York:20261226T000000
+DTEND;TZID=America/New_York:20261226T235900
+SUMMARY:No 4th Saturday Dance 12/26/2026
+LOCATION:West End Ballroom\, 2300 John Rolfe Parkway\, Henrico\, VA\, 23233
+DESCRIPTION:<p>There will be no 4th Saturday dance this month. Please enjoy
+  time with your loved ones. Stay safe and warm\, friends! We\\'ll see you 
+ in 2027 for two January dances: 2nd Sunday afternoon dance at LGRA 4th Sat
+ urday evening dance at WEB!</p>\\n\n\nSocial • Contra\n\nCost: Unknown\n
+ \nMore info: https://tadamsva.org/dance/no-dance-saturday-12-26-2026/
+URL:https://tadamsva.org/dance/no-dance-saturday-12-26-2026/
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-26-2030-rvadance-saturdays-rvadancestudiollc-0c3d8c@rvadance
+DTSTAMP:20261214T165958Z
+DTSTART;TZID=America/New_York:20261226T203000
+DTEND;TZID=America/New_York:20261227T000000
+SUMMARY:RVA Dance Studio LLC
+LOCATION:ALOFT Richmond\, 3939 Duckling Drive\, Glen Allen\, VA 23060
+DESCRIPTION:• Saturdays 8:30pm-12am\n• Playing Salsa\, Bachata\, Mereng
+ ue and Kizomba\n• Smooth dance floor\n• Ambient lighting set up\n• I
+ ntro Lesson 8:30-9pm $7.29 credit/debit card 3939 Duckling Dr\, Glen Allen
+ \, VA 23060\n\nSocial • Salsa\n\nCost: $7\n\nMore info: https://www.rvad
+ ance.net/saturdays
+URL:https://www.rvadance.net/saturdays
+STATUS:TENTATIVE
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-27-1800-dancespace-sundaybeginnerclassbegin-ec38af@rvadance
+DTSTAMP:20261214T165958Z
+DTSTART;TZID=America/New_York:20261227T180000
+DTEND;TZID=America/New_York:20261227T190000
+SUMMARY:Sunday Beginner Class: Beginner East Coast Swing
+LOCATION:The Dance Space\, 6004 West Broad St\, Richmond\, VA 23230
+DESCRIPTION:Beginner East Coast Swing. $5 Beginner Level 1 Ballroom/Latin/S
+ wing drop-in class at The Dance Space.\n\nClass • East Coast Swing • B
+ eginner\n\nCost: $5\n\nMore info: https://sites.google.com/view/thedancesp
+ ace/home
+URL:https://sites.google.com/view/thedancespace/home
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-27-1800-dancespace-sundaybeginnerclassbegin-5c7c8d@rvadance
+DTSTAMP:20261214T165958Z
+DTSTART;TZID=America/New_York:20261227T180000
+DTEND;TZID=America/New_York:20261227T190000
+SUMMARY:Sunday Beginner Class: Beginner Hustle/Disco with Michele Trembly
+LOCATION:The Dance Space\, 6004 West Broad St\, Richmond\, VA 23230
+DESCRIPTION:Beginner Hustle/Disco with Michele Trembly. $5 Beginner Level 1
+  Ballroom/Latin/Swing drop-in class at The Dance Space.\n\nClass • Hustl
+ e • Beginner\n\nCost: $5\n\nMore info: https://sites.google.com/view/the
+ dancespace/home
+URL:https://sites.google.com/view/thedancespace/home
+STATUS:TENTATIVE
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-27-1800-dancespace-sundaybeginnerclassbegin-7cb36d@rvadance
+DTSTAMP:20261214T165958Z
+DTSTART;TZID=America/New_York:20261227T180000
+DTEND;TZID=America/New_York:20261227T190000
+SUMMARY:Sunday Beginner Class: Beginner Waltz
+LOCATION:The Dance Space\, 6004 West Broad St\, Richmond\, VA 23230
+DESCRIPTION:Beginner Waltz. $5 Beginner Level 1 Ballroom/Latin/Swing drop-i
+ n class at The Dance Space.\n\nClass • Ballroom • Beginner\n\nCost: $5
+ \n\nMore info: https://sites.google.com/view/thedancespace/home
+URL:https://sites.google.com/view/thedancespace/home
+STATUS:TENTATIVE
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-27-1800-dancespace-sundaybeginnerclassbegin-446beb@rvadance
+DTSTAMP:20261214T165958Z
+DTSTART;TZID=America/New_York:20261227T180000
+DTEND;TZID=America/New_York:20261227T190000
+SUMMARY:Sunday Beginner Class: Beginner West Coast Swing
+LOCATION:The Dance Space\, 6004 West Broad St\, Richmond\, VA 23230
+DESCRIPTION:Beginner West Coast Swing. $5 Beginner Level 1 Ballroom/Latin/S
+ wing drop-in class at The Dance Space.\n\nClass • West Coast Swing • B
+ eginner\n\nCost: $5\n\nMore info: https://sites.google.com/view/thedancesp
+ ace/home
+URL:https://sites.google.com/view/thedancespace/home
+STATUS:TENTATIVE
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-27-1900-dancespace-sundayweeklydanceballroo-c08233@rvadance
+DTSTAMP:20261214T165958Z
+DTSTART;TZID=America/New_York:20261227T190000
+DTEND;TZID=America/New_York:20261227T210000
+SUMMARY:Sunday Weekly Dance — Ballroom Mix with Bill Irwin
+LOCATION:The Dance Space\, 6004 West Broad St\, Richmond\, VA 23230
+DESCRIPTION:Ballroom Mix with Bill Irwin. Weekly Sunday social dance at The
+  Dance Space\, 7pm–9pm.\n\nSocial • Ballroom\n\nCost: $10 (includes 6p
+ m beginner class)\n\nMore info: https://sites.google.com/view/thedancespac
+ e/home
+URL:https://sites.google.com/view/thedancespace/home
+STATUS:TENTATIVE
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-27-1900-dancespace-sundayweeklydancecalifor-be5296@rvadance
+DTSTAMP:20261214T165958Z
+DTSTART;TZID=America/New_York:20261227T190000
+DTEND;TZID=America/New_York:20261227T210000
+SUMMARY:Sunday Weekly Dance — California Mix with Mike Recant
+LOCATION:The Dance Space\, 6004 West Broad St\, Richmond\, VA 23230
+DESCRIPTION:California Mix with Mike Recant. Weekly Sunday social dance at 
+ The Dance Space\, 7pm–9pm.\n\nSocial • Ballroom\n\nCost: $10 (includes
+  6pm beginner class)\n\nMore info: https://sites.google.com/view/thedances
+ pace/home
+URL:https://sites.google.com/view/thedancespace/home
+STATUS:TENTATIVE
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-27-1900-dancespace-sundayweeklydancecountry-49b63c@rvadance
+DTSTAMP:20261214T165958Z
+DTSTART;TZID=America/New_York:20261227T190000
+DTEND;TZID=America/New_York:20261227T210000
+SUMMARY:Sunday Weekly Dance — Country Mix with Becky Feuerborn
+LOCATION:The Dance Space\, 6004 West Broad St\, Richmond\, VA 23230
+DESCRIPTION:Country Mix with Becky Feuerborn. Weekly Sunday social dance at
+  The Dance Space\, 7pm–9pm.\n\nSocial • Two Step\n\nCost: $10 (include
+ s 6pm beginner class)\n\nMore info: https://sites.google.com/view/thedance
+ space/home
+URL:https://sites.google.com/view/thedancespace/home
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-27-1900-dancespace-sundayweeklydanceholiday-995479@rvadance
+DTSTAMP:20261214T165958Z
+DTSTART;TZID=America/New_York:20261227T190000
+DTEND;TZID=America/New_York:20261227T210000
+SUMMARY:Sunday Weekly Dance — Holiday Mix with Bing Bing Brown
+LOCATION:The Dance Space\, 6004 West Broad St\, Richmond\, VA 23230
+DESCRIPTION:Holiday Mix with Bing Bing Brown. Weekly Sunday social dance at
+  The Dance Space\, 7pm–9pm.\n\nSocial • Ballroom\n\nCost: $10 (include
+ s 6pm beginner class)\n\nMore info: https://sites.google.com/view/thedance
+ space/home
+URL:https://sites.google.com/view/thedancespace/home
+STATUS:TENTATIVE
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-28-1945-arthurmurray-bronze23class-7206f8@rvadance
+DTSTAMP:20261214T165958Z
+DTSTART;TZID=America/New_York:20261228T194500
+DTEND;TZID=America/New_York:20261228T214500
+SUMMARY:Bronze 2&3 Class
+LOCATION:Arthur Murray Richmond\, 3983 Deep Rock Rd\, Richmond\, VA 23233
+DESCRIPTION:Bronze 2 & 3 group dance class.\n\nClass • Ballroom • Inter
+ mediate\n\nCost: See website\n\nMore info: https://arthurmurrayrichmond.co
+ m/events.php
+URL:https://arthurmurrayrichmond.com/events.php
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-29-1900-arthurmurray-beginnerslevelgroupclass-51acd4@rvadance
+DTSTAMP:20261214T165958Z
+DTSTART;TZID=America/New_York:20261229T190000
+DTEND;TZID=America/New_York:20261229T210000
+SUMMARY:Beginners Level Group Class
+LOCATION:Arthur Murray Richmond\, 3983 Deep Rock Rd\, Richmond\, VA 23233
+DESCRIPTION:Beginners level group class.\n\nClass • Ballroom • Beginner
+ \n\nCost: See website\n\nMore info: https://arthurmurrayrichmond.com/event
+ s.php
+URL:https://arthurmurrayrichmond.com/events.php
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-30-2030-arthurmurray-bronze12class-51526f@rvadance
+DTSTAMP:20261214T165958Z
+DTSTART;TZID=America/New_York:20261230T203000
+DTEND;TZID=America/New_York:20261230T223000
+SUMMARY:Bronze 1&2 Class
+LOCATION:Arthur Murray Richmond\, 3983 Deep Rock Rd\, Richmond\, VA 23233
+DESCRIPTION:Bronze 1 & 2 level group dance class.\n\nClass • Ballroom\n\n
+ Cost: See website\n\nMore info: https://arthurmurrayrichmond.com/events.ph
+ p
+URL:https://arthurmurrayrichmond.com/events.php
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-30-2300-parkrva-line-linedancing-a4bb29@rvadance
+DTSTAMP:20261214T165958Z
+DTSTART;TZID=America/New_York:20261230T230000
+DTEND;TZID=America/New_York:20261231T010000
+SUMMARY:Line Dancing
+LOCATION:The Park RVA\, 1407 Cummings Drive\, Richmond\, VA 23220
+DESCRIPTION:The Park is a food and entertainment hall in Richmond\, VA. Com
+ e see us for a variety of food\, virtual golf\, bowling\, and more!\n\nSoc
+ ial • Line Dancing\n\nCost: Free\n\nMore info: https://www.thepark.com/l
+ ine-dancing/
+URL:https://www.thepark.com/line-dancing/
+STATUS:TENTATIVE
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-31-1930-rigbysjig-5danceparty-4ae00a@rvadance
+DTSTAMP:20261214T165958Z
+DTSTART;TZID=America/New_York:20261231T193000
+DTEND;TZID=America/New_York:20261231T210000
+SUMMARY:$5 Dance Party
+LOCATION:Rigby's Jig Dance Studio\, 2880 Mountain Road\, Glen Allen\, Virgi
+ nia 23060
+DESCRIPTION:$5 Dance Party every Thursday 7:30 to 9pm at Rigby's Jig Dance 
+ Studio\n\nSocial • Other\n\nCost: $5\n\nMore info: https://rigbysjig.com
+ /pages/calendar.php
+URL:https://rigbysjig.com/pages/calendar.php
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-01-2030-rvadance-fridays-rvadancestudiollc-0c3d8c@rvadance
+DTSTAMP:20261214T165958Z
+DTSTART;TZID=America/New_York:20270101T203000
+DTEND;TZID=America/New_York:20270102T000000
+SUMMARY:RVA Dance Studio LLC
+LOCATION:ALOFT Richmond\, 3939 Duckling Drive\, Glen Allen\, VA 23060
+DESCRIPTION:• Fridays 8:30pm-12am\n• Playing Bachata\, Salsa\, Merengue
+  and Kizomba\n• Smooth dance floor\n• Ambient lighting set up\n• Int
+ ro Lesson 8:30-9pm $7 cash\n$7.29 credit/debit card 3939 Duckling Dr\, Gle
+ n Allen\, VA 23060\n\nSocial • Salsa\n\nCost: $7\n\nMore info: https://w
+ ww.rvadance.net/fridays
+URL:https://www.rvadance.net/fridays
+STATUS:TENTATIVE
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-02-1930-tadams-williamsburgnorgecontrad-58a5a1@rvadance
+DTSTAMP:20261214T165958Z
+DTSTART;TZID=America/New_York:20270102T193000
+DTEND;TZID=America/New_York:20270102T223000
+SUMMARY:Williamsburg/Norge Contra Dance\, Saturday\, 1/2/2027
+LOCATION:Our Saviour’s Lutheran Church\, 7479 Richmond Road\, Williamsbur
+ g\, Virginia\, 23188
+DESCRIPTION:<p>First Saturdays\, every month September-June to music by the
+  Friends of Appalachian Music. Each evening traditionally ends with the Vi
+ rginia Reel! This evening\\'s contra dances will be taught and called by B
+ en Allbrandt of Norfolk\, VA. Role Terms are Larks and Robins</p>\\n\n\nSo
+ cial • Contra\n\nCost: $10\n\nMore info: https://tadamsva.org/dance/will
+ iamsburg-norge-contra-dance-saturday-1-2-2027/
+URL:https://tadamsva.org/dance/williamsburg-norge-contra-dance-saturday-1-2
+ -2027/
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-02-1930-tadams-williamsburgnorgecontrad-5478aa@rvadance
+DTSTAMP:20261214T165958Z
+DTSTART;TZID=America/New_York:20270102T193000
+DTEND;TZID=America/New_York:20270102T223000
+SUMMARY:Williamsburg/Norge Contra Dance\, Saturday\, 2/6/2027
+LOCATION:Our Saviour’s Lutheran Church\, 7479 Richmond Road\, Williamsbur
+ g\, Virginia\, 23188
+DESCRIPTION:<p>First Saturdays\, every month September-June to music by the
+  Friends of Appalachian Music. Each evening traditionally ends with the Vi
+ rginia Reel! This evening\\'s contra dances will be taught and called by K
+ appy Laning of Maryland. Role Terms are Larks and Robins</p>\\n\n\nSocial 
+ • Contra\n\nCost: $10\n\nMore info: https://tadamsva.org/dance/williamsb
+ urg-norge-contra-dance-saturday-2-6-2027/
+URL:https://tadamsva.org/dance/williamsburg-norge-contra-dance-saturday-2-6
+ -2027/
+STATUS:TENTATIVE
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-02-2030-rvadance-saturdays-rvadancestudiollc-0c3d8c@rvadance
+DTSTAMP:20261214T165958Z
+DTSTART;TZID=America/New_York:20270102T203000
+DTEND;TZID=America/New_York:20270103T000000
+SUMMARY:RVA Dance Studio LLC
+LOCATION:ALOFT Richmond\, 3939 Duckling Drive\, Glen Allen\, VA 23060
+DESCRIPTION:• Saturdays 8:30pm-12am\n• Playing Salsa\, Bachata\, Mereng
+ ue and Kizomba\n• Smooth dance floor\n• Ambient lighting set up\n• I
+ ntro Lesson 8:30-9pm $7.29 credit/debit card 3939 Duckling Dr\, Glen Allen
+ \, VA 23060\n\nSocial • Salsa\n\nCost: $7\n\nMore info: https://www.rvad
+ ance.net/saturdays
+URL:https://www.rvadance.net/saturdays
+STATUS:TENTATIVE
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-03-1800-dancespace-sundaybeginnerclassbegin-ec38af@rvadance
+DTSTAMP:20261214T165958Z
+DTSTART;TZID=America/New_York:20270103T180000
+DTEND;TZID=America/New_York:20270103T190000
+SUMMARY:Sunday Beginner Class: Beginner East Coast Swing
+LOCATION:The Dance Space\, 6004 West Broad St\, Richmond\, VA 23230
+DESCRIPTION:Beginner East Coast Swing. $5 Beginner Level 1 Ballroom/Latin/S
+ wing drop-in class at The Dance Space.\n\nClass • East Coast Swing • B
+ eginner\n\nCost: $5\n\nMore info: https://sites.google.com/view/thedancesp
+ ace/home
+URL:https://sites.google.com/view/thedancespace/home
+STATUS:TENTATIVE
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-03-1800-dancespace-sundaybeginnerclassbegin-5c7c8d@rvadance
+DTSTAMP:20261214T165958Z
+DTSTART;TZID=America/New_York:20270103T180000
+DTEND;TZID=America/New_York:20270103T190000
+SUMMARY:Sunday Beginner Class: Beginner Hustle/Disco with Michele Trembly
+LOCATION:The Dance Space\, 6004 West Broad St\, Richmond\, VA 23230
+DESCRIPTION:Beginner Hustle/Disco with Michele Trembly. $5 Beginner Level 1
+  Ballroom/Latin/Swing drop-in class at The Dance Space.\n\nClass • Hustl
+ e • Beginner\n\nCost: $5\n\nMore info: https://sites.google.com/view/the
+ dancespace/home
+URL:https://sites.google.com/view/thedancespace/home
+STATUS:TENTATIVE
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-03-1800-dancespace-sundaybeginnerclassbegin-7cb36d@rvadance
+DTSTAMP:20261214T165958Z
+DTSTART;TZID=America/New_York:20270103T180000
+DTEND;TZID=America/New_York:20270103T190000
+SUMMARY:Sunday Beginner Class: Beginner Waltz
+LOCATION:The Dance Space\, 6004 West Broad St\, Richmond\, VA 23230
+DESCRIPTION:Beginner Waltz. $5 Beginner Level 1 Ballroom/Latin/Swing drop-i
+ n class at The Dance Space.\n\nClass • Ballroom • Beginner\n\nCost: $5
+ \n\nMore info: https://sites.google.com/view/thedancespace/home
+URL:https://sites.google.com/view/thedancespace/home
+STATUS:TENTATIVE
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-03-1800-dancespace-sundaybeginnerclassbegin-446beb@rvadance
+DTSTAMP:20261214T165958Z
+DTSTART;TZID=America/New_York:20270103T180000
+DTEND;TZID=America/New_York:20270103T190000
+SUMMARY:Sunday Beginner Class: Beginner West Coast Swing
+LOCATION:The Dance Space\, 6004 West Broad St\, Richmond\, VA 23230
+DESCRIPTION:Beginner West Coast Swing. $5 Beginner Level 1 Ballroom/Latin/S
+ wing drop-in class at The Dance Space.\n\nClass • West Coast Swing • B
+ eginner\n\nCost: $5\n\nMore info: https://sites.google.com/view/thedancesp
+ ace/home
+URL:https://sites.google.com/view/thedancespace/home
+STATUS:TENTATIVE
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-03-1900-dancespace-sundayweeklydanceballroo-c08233@rvadance
+DTSTAMP:20261214T165958Z
+DTSTART;TZID=America/New_York:20270103T190000
+DTEND;TZID=America/New_York:20270103T210000
+SUMMARY:Sunday Weekly Dance — Ballroom Mix with Bill Irwin
+LOCATION:The Dance Space\, 6004 West Broad St\, Richmond\, VA 23230
+DESCRIPTION:Ballroom Mix with Bill Irwin. Weekly Sunday social dance at The
+  Dance Space\, 7pm–9pm.\n\nSocial • Ballroom\n\nCost: $10 (includes 6p
+ m beginner class)\n\nMore info: https://sites.google.com/view/thedancespac
+ e/home
+URL:https://sites.google.com/view/thedancespace/home
+STATUS:TENTATIVE
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-03-1900-dancespace-sundayweeklydancecalifor-be5296@rvadance
+DTSTAMP:20261214T165958Z
+DTSTART;TZID=America/New_York:20270103T190000
+DTEND;TZID=America/New_York:20270103T210000
+SUMMARY:Sunday Weekly Dance — California Mix with Mike Recant
+LOCATION:The Dance Space\, 6004 West Broad St\, Richmond\, VA 23230
+DESCRIPTION:California Mix with Mike Recant. Weekly Sunday social dance at 
+ The Dance Space\, 7pm–9pm.\n\nSocial • Ballroom\n\nCost: $10 (includes
+  6pm beginner class)\n\nMore info: https://sites.google.com/view/thedances
+ pace/home
+URL:https://sites.google.com/view/thedancespace/home
+STATUS:TENTATIVE
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-03-1900-dancespace-sundayweeklydancecountry-49b63c@rvadance
+DTSTAMP:20261214T165958Z
+DTSTART;TZID=America/New_York:20270103T190000
+DTEND;TZID=America/New_York:20270103T210000
+SUMMARY:Sunday Weekly Dance — Country Mix with Becky Feuerborn
+LOCATION:The Dance Space\, 6004 West Broad St\, Richmond\, VA 23230
+DESCRIPTION:Country Mix with Becky Feuerborn. Weekly Sunday social dance at
+  The Dance Space\, 7pm–9pm.\n\nSocial • Two Step\n\nCost: $10 (include
+ s 6pm beginner class)\n\nMore info: https://sites.google.com/view/thedance
+ space/home
+URL:https://sites.google.com/view/thedancespace/home
+STATUS:TENTATIVE
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-03-1900-dancespace-sundayweeklydanceholiday-995479@rvadance
+DTSTAMP:20261214T165958Z
+DTSTART;TZID=America/New_York:20270103T190000
+DTEND;TZID=America/New_York:20270103T210000
+SUMMARY:Sunday Weekly Dance — Holiday Mix with Bing Bing Brown
+LOCATION:The Dance Space\, 6004 West Broad St\, Richmond\, VA 23230
+DESCRIPTION:Holiday Mix with Bing Bing Brown. Weekly Sunday social dance at
+  The Dance Space\, 7pm–9pm.\n\nSocial • Ballroom\n\nCost: $10 (include
+ s 6pm beginner class)\n\nMore info: https://sites.google.com/view/thedance
+ space/home
+URL:https://sites.google.com/view/thedancespace/home
+STATUS:TENTATIVE
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-04-2015-rvaswing-collegiateshag-c2f7b9@rvadance
+DTSTAMP:20261214T165958Z
+DTSTART;TZID=America/New_York:20270104T201500
+DTEND;TZID=America/New_York:20270104T221500
+SUMMARY:Collegiate Shag
+LOCATION:RVA Swing\, 6114 Lakeside Ave Suite C\, Henrico\, VA 23228
+DESCRIPTION:Collegiate Shag 4 week series for current Lindy/Bal students Mo
+ ndays at 8:15pm starting Jan 4th at least 1 month Lindy 2 or Bal 2 require
+ d Class Info & Registration\n\nClass • East Coast Swing\, Lindy Hop\n\nC
+ ost: See website\n\nMore info: https://rvaswing.blogspot.com/p/collegiate-
+ shag.html
+URL:https://rvaswing.blogspot.com/p/collegiate-shag.html
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-05-1800-rvaswing-introtojazzdance-ddf2ed@rvadance
+DTSTAMP:20261214T165958Z
+DTSTART;TZID=America/New_York:20270105T180000
+DTEND;TZID=America/New_York:20270105T200000
+SUMMARY:Intro to Jazz Dance
+LOCATION:RVA Swing\, 6114 Lakeside Ave Suite C\, Henrico\, VA 23228
+DESCRIPTION:🌻Intro to Jazz Dance🌻 4 week beginner-level non-partnered
+  series Tuesdays at 6pm starting Jan 5th no dance experience needed Class 
+ Info & Registration\n\nClass • Lindy Hop\, East Coast Swing • Beginner
+ \n\nCost: See website\n\nMore info: https://rvaswing.blogspot.com/p/beginn
+ er-solo-jazz.html
+URL:https://rvaswing.blogspot.com/p/beginner-solo-jazz.html
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-05-1900-rvaswing-lindy3improvertopics-682bd6@rvadance
+DTSTAMP:20261214T165958Z
+DTSTART;TZID=America/New_York:20270105T190000
+DTEND;TZID=America/New_York:20270105T210000
 SUMMARY:Lindy 3: Improver Topics
 LOCATION:RVA Swing\, 6114 Lakeside Ave Suite C\, Henrico\, VA 23228
-DESCRIPTION:Lindy 3: Improver Topics just added! 4 week Intermediate series
-  Tuesdays at 7pm starting June 2nd completion of Lindy 2A\, 2B and 2C requ
- ired Class Info & Registration\n\nClass • Lindy Hop\, East Coast Swing • I
- ntermediate\n\nCost: See website\n\nMore info: https://rvaswing.blogspot.c
- om/p/intermediate-classes_3.html
+DESCRIPTION:Lindy 3: Improver Topics 4 week intermediate series Tuesdays at
+  7pm starting Jan 5th completion of Lindy 2A\, 2B and 2C required Class In
+ fo & Registration\n\nClass • Lindy Hop\, East Coast Swing • Intermedia
+ te\n\nCost: See website\n\nMore info: https://rvaswing.blogspot.com/p/inte
+ rmediate-classes_3.html
 URL:https://rvaswing.blogspot.com/p/intermediate-classes_3.html
-STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-06-03-1900-parkrva-salsa-salsadancing-7f97d7@rvadance
-DTSTAMP:20260526T194929Z
-DTSTART:20260603T190000
-DTEND:20260603T220000
-SUMMARY:Salsa Dancing
-LOCATION:The Park RVA\, 1407 Cummings Drive\, Richmond\, VA 23220
-DESCRIPTION:Salsa dancing social with DJ Inferno every other Wednesday 7–10
- PM at The Park RVA Beer Garden.\n\nSocial • Salsa\n\nCost: See Eventbrite\
- n\nMore info: https://www.eventbrite.com/e/salsa-dancing-at-the-park-rva-t
- ickets-1989300894526?aff=oddtdtcreator
-URL:https://www.eventbrite.com/e/salsa-dancing-at-the-park-rva-tickets-1989300894526?aff=oddtdtcreator
-STATUS:CONFIRMED
-END:VEVENT
-BEGIN:VEVENT
-UID:2026-06-03-1930-westendballroom-wednesdaylatindanceclass-c41882@rvadance
-DTSTAMP:20260526T194929Z
-DTSTART:20260603T193000
-DTEND:20260603T213000
-SUMMARY:Wednesday Latin Dance Classes
-LOCATION:West End Ballroom\, 2300 John Rolfe Pkwy\, Richmond\, VA 23233
-DESCRIPTION:Recurring weekly dance event at West End Ballroom. Wednesday La
- tin Dance Classes.\n\nClass • Salsa\, Ballroom\n\nCost: See website\n\nMor
- e info: https://www.westendballroom.org/wed-latin
-URL:https://www.westendballroom.org/wed-latin
-STATUS:CONFIRMED
-END:VEVENT
-BEGIN:VEVENT
-UID:2026-06-03-1930-westendballroom-wednesdayswingdanceclass-8f5d4d@rvadance
-DTSTAMP:20260526T194929Z
-DTSTART:20260603T193000
-DTEND:20260603T213000
-SUMMARY:Wednesday Swing Dance Classes
-LOCATION:West End Ballroom\, 2300 John Rolfe Pkwy\, Richmond\, VA 23233
-DESCRIPTION:Recurring weekly dance event at West End Ballroom. Wednesday Sw
- ing Dance Classes.\n\nClass • East Coast Swing\, Lindy Hop\n\nCost: See we
- bsite\n\nMore info: https://www.westendballroom.org/wed-swing
-URL:https://www.westendballroom.org/wed-swing
-STATUS:CONFIRMED
-END:VEVENT
-BEGIN:VEVENT
-UID:2026-06-03-2200-parkrva-line-linedancing-a4bb29@rvadance
-DTSTAMP:20260526T194929Z
-DTSTART:20260603T220000
-DTEND:20260603T000000
-SUMMARY:Line Dancing
-LOCATION:The Park RVA\, 1407 Cummings Drive\, Richmond\, VA 23220
-DESCRIPTION:UPCOMING DATES\n\nSocial • Line Dancing\n\nCost: Free\n\nMore i
- nfo: https://www.thepark.com/line-dancing/
-URL:https://www.thepark.com/line-dancing/
-STATUS:TENTATIVE
-END:VEVENT
-BEGIN:VEVENT
-UID:2026-06-04-1930-rigbysjig-5danceparty-4ae00a@rvadance
-DTSTAMP:20260526T194929Z
-DTSTART:20260604T193000
-DTEND:20260604T210000
-SUMMARY:$5 Dance Party
-LOCATION:Rigby's Jig Dance Studio\, 2880 Mountain Road\, Glen Allen\, Virgi
- nia 23060
-DESCRIPTION:$5 Dance Party every Thursday 7:30 to 9pm at Rigby's Jig Dance 
- Studio\n\nSocial • Other\n\nCost: $5\n\nMore info: https://rigbysjig.com/p
- ages/calendar.php
-URL:https://rigbysjig.com/pages/calendar.php
-STATUS:CONFIRMED
-END:VEVENT
-BEGIN:VEVENT
-UID:2026-06-05-1930-westendballroom-fridayclasspractice-d90d7c@rvadance
-DTSTAMP:20260526T194929Z
-DTSTART:20260605T193000
-DTEND:20260605T213000
-SUMMARY:Friday Class & Practice
-LOCATION:West End Ballroom\, 2300 John Rolfe Pkwy\, Richmond\, VA 23233
-DESCRIPTION:Recurring weekly dance event at West End Ballroom. Friday Class
-  & Practice.\n\nClass • Ballroom\, Salsa\, East Coast Swing\n\nCost: See w
- ebsite\n\nMore info: https://www.westendballroom.org/fri-730pm-class-a-pra
- ctice
-URL:https://www.westendballroom.org/fri-730pm-class-a-practice
-STATUS:CONFIRMED
-END:VEVENT
-BEGIN:VEVENT
-UID:2026-06-05-2030-rvadance-fridays-rvadancestudiollc-0c3d8c@rvadance
-DTSTAMP:20260526T194929Z
-DTSTART:20260605T203000
-DTEND:20260605T000000
-SUMMARY:RVA Dance Studio LLC
-LOCATION:ALOFT Richmond\, 3939 Duckling Drive\, Glen Allen\, VA 23060
-DESCRIPTION:• Fridays 8:30pm-12am\n• Playing Bachata\, Salsa\, Merengue and
-  Kizomba\n• Smooth dance floor\n• Ambient lighting set up\n• Intro Lesson 
- 8:30-9pm Tickets:\nat the door\n$5 cash\n$5.99 credit/debit card © 2022 RV
- A Dance Studio LLC by Salsa with Boris.\n\nSocial • Salsa\n\nCost: $5\n\nM
- ore info: https://www.rvadance.net/fridays
-URL:https://www.rvadance.net/fridays
-STATUS:TENTATIVE
-END:VEVENT
-BEGIN:VEVENT
-UID:2026-06-06-1930-tadams-williamsburgnorgecontrad-060fda@rvadance
-DTSTAMP:20260526T194929Z
-DTSTART:20260606T193000
-DTEND:20260606T223000
-SUMMARY:Williamsburg/Norge Contra Dance\, Saturday\, 6/6/2026
-LOCATION:Our Saviour&#8217\;s Lutheran Church\, 7479 Richmond Road\, Willia
- msburg\, Virginia\, 23188
-DESCRIPTION:&lt\;p&gt\;CHECK THE WILLIAMSBURG CONTRA DANCE WEBSITE FOR LOCA
- TION CONFIRMATION First Saturdays\, every month September-June to music by
-  the Friends of Appalachian Music. Each evening traditionally ends with th
- e Virginia Reel! Role Terms are Caller\\'s Choice. This evening\\'s contra
-  dances will be taught and called by Ben Allbrandt (Norfolk).&lt\;/p&gt\;\
- \n\n\nSocial • Contra\n\nCost: $10\n\nMore info: https://tadamsva.org/danc
- e/williamsburg-norge-contra-dance-saturday-6-6-2026/
-URL:https://tadamsva.org/dance/williamsburg-norge-contra-dance-saturday-6-6-2026/
-STATUS:CONFIRMED
-END:VEVENT
-BEGIN:VEVENT
-UID:2026-06-06-2030-rvadance-saturdays-rvadancestudiollc-0c3d8c@rvadance
-DTSTAMP:20260526T194929Z
-DTSTART:20260606T203000
-DTEND:20260606T000000
-SUMMARY:RVA Dance Studio LLC
-LOCATION:ALOFT Richmond\, 3939 Duckling Drive\, Glen Allen\, VA 23060
-DESCRIPTION:• Saturdays 8:30pm-12am\n• Playing Salsa\, Bachata\, Merengue a
- nd Kizomba\n• Smooth dance floor\n• Ambient lighting set up\n• Intro Lesso
- n 8:30-9pm Tickets:\nat the door\n$5 cash\n$5.99 credit/debit card 3939 Du
- ckling Dr\, Glen Allen\, VA 23060\n\nSocial • Salsa\n\nCost: $5\n\nMore in
- fo: https://www.rvadance.net/saturdays
-URL:https://www.rvadance.net/saturdays
-STATUS:TENTATIVE
-END:VEVENT
-BEGIN:VEVENT
-UID:2026-06-07-1930-westendballroom-sundaysocialdances-68bd54@rvadance
-DTSTAMP:20260526T194929Z
-DTSTART:20260607T193000
-DTEND:20260607T213000
-SUMMARY:Sunday Social Dances
-LOCATION:West End Ballroom\, 2300 John Rolfe Pkwy\, Richmond\, VA 23233
-DESCRIPTION:Recurring weekly dance event at West End Ballroom. Sunday Socia
- l Dances.\n\nSocial • Ballroom\, Salsa\, East Coast Swing\n\nCost: See web
- site\n\nMore info: https://www.westendballroom.org/sun-social-dances
-URL:https://www.westendballroom.org/sun-social-dances
-STATUS:CONFIRMED
-END:VEVENT
-BEGIN:VEVENT
-UID:2026-06-07-1930-westendballroom-sundaybeginnerballroomda-ba19aa@rvadance
-DTSTAMP:20260526T194929Z
-DTSTART:20260607T193000
-DTEND:20260607T213000
-SUMMARY:Sunday Beginner Ballroom Dance Class
-LOCATION:West End Ballroom\, 2300 John Rolfe Pkwy\, Richmond\, VA 23233
-DESCRIPTION:Recurring weekly dance event at West End Ballroom. Sunday Begin
- ner Ballroom Dance Class.\n\nClass • Ballroom\, Salsa\, East Coast Swing •
-  Beginner\n\nCost: $10 per person\n\nMore info: https://www.westendballroo
- m.org/sun-730-serious-students
-URL:https://www.westendballroom.org/sun-730-serious-students
-STATUS:CONFIRMED
-END:VEVENT
-BEGIN:VEVENT
-UID:2026-06-10-1930-westendballroom-wednesdaylatindanceclass-c41882@rvadance
-DTSTAMP:20260526T194929Z
-DTSTART:20260610T193000
-DTEND:20260610T213000
-SUMMARY:Wednesday Latin Dance Classes
-LOCATION:West End Ballroom\, 2300 John Rolfe Pkwy\, Richmond\, VA 23233
-DESCRIPTION:Recurring weekly dance event at West End Ballroom. Wednesday La
- tin Dance Classes.\n\nClass • Salsa\, Ballroom\n\nCost: See website\n\nMor
- e info: https://www.westendballroom.org/wed-latin
-URL:https://www.westendballroom.org/wed-latin
-STATUS:CONFIRMED
-END:VEVENT
-BEGIN:VEVENT
-UID:2026-06-10-1930-westendballroom-wednesdayswingdanceclass-8f5d4d@rvadance
-DTSTAMP:20260526T194929Z
-DTSTART:20260610T193000
-DTEND:20260610T213000
-SUMMARY:Wednesday Swing Dance Classes
-LOCATION:West End Ballroom\, 2300 John Rolfe Pkwy\, Richmond\, VA 23233
-DESCRIPTION:Recurring weekly dance event at West End Ballroom. Wednesday Sw
- ing Dance Classes.\n\nClass • East Coast Swing\, Lindy Hop\n\nCost: See we
- bsite\n\nMore info: https://www.westendballroom.org/wed-swing
-URL:https://www.westendballroom.org/wed-swing
-STATUS:CONFIRMED
-END:VEVENT
-BEGIN:VEVENT
-UID:2026-06-10-2000-rvaswing-lindy2cputtingitalltoget-2152f5@rvadance
-DTSTAMP:20260526T194929Z
-DTSTART:20260610T200000
-DTEND:20260610T220000
-SUMMARY:Lindy 2C: Putting It All Together
+UID:2027-01-05-2015-rvaswing-lindy2aswingoutsturns-c9972a@rvadance
+DTSTAMP:20261214T165958Z
+DTSTART;TZID=America/New_York:20270105T201500
+DTEND;TZID=America/New_York:20270105T221500
+SUMMARY:Lindy 2A: Swingouts & Turns
 LOCATION:RVA Swing\, 6114 Lakeside Ave Suite C\, Henrico\, VA 23228
-DESCRIPTION:Lindy 2C: Putting It All Together just added! 4 week continuing
- -level series Wednesdays at 8:15pm starting June 10th completion of Lindy 
- 2A & 2B required Class Info & Registration RVA Swing Special EventsJumpin'
-  at the Lakesideour monthly social danceSaturday May 30thbeginner lesson a
- t 7pm sha\n\nClass • Lindy Hop\, East Coast Swing\n\nCost: sliding scale $
- 5/$8/$10\n\nMore info: https://rvaswing.blogspot.com/p/lindy-2c.html
-URL:https://rvaswing.blogspot.com/p/lindy-2c.html
-STATUS:CONFIRMED
+DESCRIPTION:Lindy 2A: Swingouts & Turns 4 week continuing-level series Tues
+ days at 8:15pm starting Jan 5th completion of Intro to Swing: Lindy Hop re
+ quired Class Info & Registration\n\nClass • Lindy Hop\, East Coast Swing
+  • Beginner\n\nCost: See website\n\nMore info: https://rvaswing.blogspot
+ .com/p/lindy-two.html
+URL:https://rvaswing.blogspot.com/p/lindy-two.html
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-06-10-2200-parkrva-line-linedancing-a4bb29@rvadance
-DTSTAMP:20260526T194929Z
-DTSTART:20260610T220000
-DTEND:20260610T000000
+UID:2027-01-06-2300-parkrva-line-linedancing-a4bb29@rvadance
+DTSTAMP:20261214T165958Z
+DTSTART;TZID=America/New_York:20270106T230000
+DTEND;TZID=America/New_York:20270107T010000
 SUMMARY:Line Dancing
 LOCATION:The Park RVA\, 1407 Cummings Drive\, Richmond\, VA 23220
-DESCRIPTION:UPCOMING DATES\n\nSocial • Line Dancing\n\nCost: Free\n\nMore i
- nfo: https://www.thepark.com/line-dancing/
-URL:https://www.thepark.com/line-dancing/
-STATUS:CONFIRMED
-END:VEVENT
-BEGIN:VEVENT
-UID:2026-06-11-1930-rigbysjig-5danceparty-4ae00a@rvadance
-DTSTAMP:20260526T194929Z
-DTSTART:20260611T193000
-DTEND:20260611T210000
-SUMMARY:$5 Dance Party
-LOCATION:Rigby's Jig Dance Studio\, 2880 Mountain Road\, Glen Allen\, Virgi
- nia 23060
-DESCRIPTION:$5 Dance Party every Thursday 7:30 to 9pm at Rigby's Jig Dance 
- Studio\n\nSocial • Other\n\nCost: $5\n\nMore info: https://rigbysjig.com/p
- ages/calendar.php
-URL:https://rigbysjig.com/pages/calendar.php
-STATUS:CONFIRMED
-END:VEVENT
-BEGIN:VEVENT
-UID:2026-06-12-1930-westendballroom-fridayclasspractice-d90d7c@rvadance
-DTSTAMP:20260526T194929Z
-DTSTART:20260612T193000
-DTEND:20260612T213000
-SUMMARY:Friday Class & Practice
-LOCATION:West End Ballroom\, 2300 John Rolfe Pkwy\, Richmond\, VA 23233
-DESCRIPTION:Recurring weekly dance event at West End Ballroom. Friday Class
-  & Practice.\n\nClass • Ballroom\, Salsa\, East Coast Swing\n\nCost: See w
- ebsite\n\nMore info: https://www.westendballroom.org/fri-730pm-class-a-pra
- ctice
-URL:https://www.westendballroom.org/fri-730pm-class-a-practice
-STATUS:CONFIRMED
-END:VEVENT
-BEGIN:VEVENT
-UID:2026-06-12-2030-rvadance-fridays-rvadancestudiollc-0c3d8c@rvadance
-DTSTAMP:20260526T194929Z
-DTSTART:20260612T203000
-DTEND:20260612T000000
-SUMMARY:RVA Dance Studio LLC
-LOCATION:ALOFT Richmond\, 3939 Duckling Drive\, Glen Allen\, VA 23060
-DESCRIPTION:• Fridays 8:30pm-12am\n• Playing Bachata\, Salsa\, Merengue and
-  Kizomba\n• Smooth dance floor\n• Ambient lighting set up\n• Intro Lesson 
- 8:30-9pm Tickets:\nat the door\n$5 cash\n$5.99 credit/debit card © 2022 RV
- A Dance Studio LLC by Salsa with Boris.\n\nSocial • Salsa\n\nCost: $5\n\nM
- ore info: https://www.rvadance.net/fridays
-URL:https://www.rvadance.net/fridays
-STATUS:TENTATIVE
-END:VEVENT
-BEGIN:VEVENT
-UID:2026-06-13-2030-rvadance-saturdays-rvadancestudiollc-0c3d8c@rvadance
-DTSTAMP:20260526T194929Z
-DTSTART:20260613T203000
-DTEND:20260613T000000
-SUMMARY:RVA Dance Studio LLC
-LOCATION:ALOFT Richmond\, 3939 Duckling Drive\, Glen Allen\, VA 23060
-DESCRIPTION:• Saturdays 8:30pm-12am\n• Playing Salsa\, Bachata\, Merengue a
- nd Kizomba\n• Smooth dance floor\n• Ambient lighting set up\n• Intro Lesso
- n 8:30-9pm Tickets:\nat the door\n$5 cash\n$5.99 credit/debit card 3939 Du
- ckling Dr\, Glen Allen\, VA 23060\n\nSocial • Salsa\n\nCost: $5\n\nMore in
- fo: https://www.rvadance.net/saturdays
-URL:https://www.rvadance.net/saturdays
-STATUS:TENTATIVE
-END:VEVENT
-BEGIN:VEVENT
-UID:2026-06-14-1430-tadams-sundaycontradancelgra614-b089c4@rvadance
-DTSTAMP:20260526T194929Z
-DTSTART:20260614T143000
-DTEND:20260614T173000
-SUMMARY:Sunday Contra Dance (LGRA)\, 6/14/2026 with Rhythmajigs &amp\; Greg
-  Frock
-LOCATION:Lewis Ginter Recreation Association\, 3421 Hawthorne Ave\, Richmon
- d\, VA\, 23222
-DESCRIPTION:&lt\;p&gt\;Location: Lewis Ginter Recreation Association Music:
-  Rhythmajigs with Jack Maus on piano\, Michael Giordano on fiddle\, and Pa
- ttie Reum on flute and whistles (Charlottesville\, VA) Caller: Greg Frock 
- (Baltimore\, MD) Admission: $10 members/students\, $15 non-members\, 14 & 
- under free. Beginner Lesson: Arrive early at 1:45pm to learn or review bas
- ic steps. Role Terms: Larks and Robins Please note: [&hellip\;]&lt\;/p&gt\
- ;\\n\n\nSocial • Contra\n\nCost: $10 members/students\, $15 non-members\, 
- 14 & under free\n\nMore info: https://tadamsva.org/dance/sunday-contra-dan
- ce-lgra-5-14-2026/
-URL:https://tadamsva.org/dance/sunday-contra-dance-lgra-5-14-2026/
-STATUS:CONFIRMED
-END:VEVENT
-BEGIN:VEVENT
-UID:2026-06-14-1430-tadams-sundaycontradancelgra913-b31a83@rvadance
-DTSTAMP:20260526T194929Z
-DTSTART:20260614T143000
-DTEND:20260614T173000
-SUMMARY:Sunday Contra Dance (LGRA)\, 9/13/2026
-LOCATION:Lewis Ginter Recreation Association\, 3421 Hawthorne Ave\, Richmon
- d\, VA\, 23222
-DESCRIPTION:&lt\;p&gt\;Location: Lewis Ginter Recreation Association Music:
-  The McKenzies with Marcia McKenzie on piano\, guitar\, whistles\, and Woo
- dy McKenzie on fiddle (Roanoke\, VA) Caller: TBA Admission: $10 members/st
- udents\, $15 non-members\, 14 & under free. Beginner Lesson: Arrive early 
- at 1:45pm to learn or review basic steps. Role Terms: Larks and Robins&lt\
- ;/p&gt\;\\n\n\nSocial • Contra\n\nCost: $10 members/students\, $15 non-mem
- bers\, 14 & under free\n\nMore info: https://tadamsva.org/dance/sunday-con
- tra-dance-lgra-9-13-2026/
-URL:https://tadamsva.org/dance/sunday-contra-dance-lgra-9-13-2026/
-STATUS:TENTATIVE
-END:VEVENT
-BEGIN:VEVENT
-UID:2026-06-14-1930-westendballroom-sundaysocialdances-68bd54@rvadance
-DTSTAMP:20260526T194929Z
-DTSTART:20260614T193000
-DTEND:20260614T213000
-SUMMARY:Sunday Social Dances
-LOCATION:West End Ballroom\, 2300 John Rolfe Pkwy\, Richmond\, VA 23233
-DESCRIPTION:Recurring weekly dance event at West End Ballroom. Sunday Socia
- l Dances.\n\nSocial • Ballroom\, Salsa\, East Coast Swing\n\nCost: See web
- site\n\nMore info: https://www.westendballroom.org/sun-social-dances
-URL:https://www.westendballroom.org/sun-social-dances
-STATUS:CONFIRMED
-END:VEVENT
-BEGIN:VEVENT
-UID:2026-06-14-1930-westendballroom-sundaybeginnerballroomda-ba19aa@rvadance
-DTSTAMP:20260526T194929Z
-DTSTART:20260614T193000
-DTEND:20260614T213000
-SUMMARY:Sunday Beginner Ballroom Dance Class
-LOCATION:West End Ballroom\, 2300 John Rolfe Pkwy\, Richmond\, VA 23233
-DESCRIPTION:Recurring weekly dance event at West End Ballroom. Sunday Begin
- ner Ballroom Dance Class.\n\nClass • Ballroom\, Salsa\, East Coast Swing •
-  Beginner\n\nCost: $10 per person\n\nMore info: https://www.westendballroo
- m.org/sun-730-serious-students
-URL:https://www.westendballroom.org/sun-730-serious-students
-STATUS:CONFIRMED
-END:VEVENT
-BEGIN:VEVENT
-UID:2026-06-17-1900-parkrva-salsa-salsadancing-7f97d7@rvadance
-DTSTAMP:20260526T194929Z
-DTSTART:20260617T190000
-DTEND:20260617T220000
-SUMMARY:Salsa Dancing
-LOCATION:The Park RVA\, 1407 Cummings Drive\, Richmond\, VA 23220
-DESCRIPTION:Salsa dancing social with DJ Inferno every other Wednesday 7–10
- PM at The Park RVA Beer Garden.\n\nSocial • Salsa\n\nCost: See Eventbrite\
- n\nMore info: https://www.eventbrite.com/e/salsa-dancing-at-the-park-rva-t
- ickets-1989300894526?aff=oddtdtcreator
-URL:https://www.eventbrite.com/e/salsa-dancing-at-the-park-rva-tickets-1989300894526?aff=oddtdtcreator
-STATUS:CONFIRMED
-END:VEVENT
-BEGIN:VEVENT
-UID:2026-06-17-1930-westendballroom-wednesdaylatindanceclass-c41882@rvadance
-DTSTAMP:20260526T194929Z
-DTSTART:20260617T193000
-DTEND:20260617T213000
-SUMMARY:Wednesday Latin Dance Classes
-LOCATION:West End Ballroom\, 2300 John Rolfe Pkwy\, Richmond\, VA 23233
-DESCRIPTION:Recurring weekly dance event at West End Ballroom. Wednesday La
- tin Dance Classes.\n\nClass • Salsa\, Ballroom\n\nCost: See website\n\nMor
- e info: https://www.westendballroom.org/wed-latin
-URL:https://www.westendballroom.org/wed-latin
-STATUS:CONFIRMED
-END:VEVENT
-BEGIN:VEVENT
-UID:2026-06-17-1930-westendballroom-wednesdayswingdanceclass-8f5d4d@rvadance
-DTSTAMP:20260526T194929Z
-DTSTART:20260617T193000
-DTEND:20260617T213000
-SUMMARY:Wednesday Swing Dance Classes
-LOCATION:West End Ballroom\, 2300 John Rolfe Pkwy\, Richmond\, VA 23233
-DESCRIPTION:Recurring weekly dance event at West End Ballroom. Wednesday Sw
- ing Dance Classes.\n\nClass • East Coast Swing\, Lindy Hop\n\nCost: See we
- bsite\n\nMore info: https://www.westendballroom.org/wed-swing
-URL:https://www.westendballroom.org/wed-swing
-STATUS:CONFIRMED
-END:VEVENT
-BEGIN:VEVENT
-UID:2026-06-17-2200-parkrva-line-linedancing-a4bb29@rvadance
-DTSTAMP:20260526T194929Z
-DTSTART:20260617T220000
-DTEND:20260617T000000
-SUMMARY:Line Dancing
-LOCATION:The Park RVA\, 1407 Cummings Drive\, Richmond\, VA 23220
-DESCRIPTION:UPCOMING DATES\n\nSocial • Line Dancing\n\nCost: Free\n\nMore i
- nfo: https://www.thepark.com/line-dancing/
+DESCRIPTION:The Park is a food and entertainment hall in Richmond\, VA. Com
+ e see us for a variety of food\, virtual golf\, bowling\, and more!\n\nSoc
+ ial • Line Dancing\n\nCost: Free\n\nMore info: https://www.thepark.com/l
+ ine-dancing/
 URL:https://www.thepark.com/line-dancing/
 STATUS:TENTATIVE
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-06-18-1930-rigbysjig-5danceparty-4ae00a@rvadance
-DTSTAMP:20260526T194929Z
-DTSTART:20260618T193000
-DTEND:20260618T210000
+UID:2027-01-07-1930-rigbysjig-5danceparty-4ae00a@rvadance
+DTSTAMP:20261214T165958Z
+DTSTART;TZID=America/New_York:20270107T193000
+DTEND;TZID=America/New_York:20270107T210000
 SUMMARY:$5 Dance Party
 LOCATION:Rigby's Jig Dance Studio\, 2880 Mountain Road\, Glen Allen\, Virgi
  nia 23060
 DESCRIPTION:$5 Dance Party every Thursday 7:30 to 9pm at Rigby's Jig Dance 
- Studio\n\nSocial • Other\n\nCost: $5\n\nMore info: https://rigbysjig.com/p
- ages/calendar.php
+ Studio\n\nSocial • Other\n\nCost: $5\n\nMore info: https://rigbysjig.com
+ /pages/calendar.php
 URL:https://rigbysjig.com/pages/calendar.php
-STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-06-19-1930-westendballroom-fridayclasspractice-d90d7c@rvadance
-DTSTAMP:20260526T194929Z
-DTSTART:20260619T193000
-DTEND:20260619T213000
-SUMMARY:Friday Class & Practice
-LOCATION:West End Ballroom\, 2300 John Rolfe Pkwy\, Richmond\, VA 23233
-DESCRIPTION:Recurring weekly dance event at West End Ballroom. Friday Class
-  & Practice.\n\nClass • Ballroom\, Salsa\, East Coast Swing\n\nCost: See w
- ebsite\n\nMore info: https://www.westendballroom.org/fri-730pm-class-a-pra
- ctice
-URL:https://www.westendballroom.org/fri-730pm-class-a-practice
-STATUS:CONFIRMED
+UID:2027-01-07-2015-rvaswing-balboa2aturnstransitions-e3bdaa@rvadance
+DTSTAMP:20261214T165958Z
+DTSTART;TZID=America/New_York:20270107T201500
+DTEND;TZID=America/New_York:20270107T221500
+SUMMARY:Balboa 2A: Turns & Transitions
+LOCATION:RVA Swing\, 6114 Lakeside Ave Suite C\, Henrico\, VA 23228
+DESCRIPTION:Balboa 2A: Turns & Transitions 4 week continuing-level series T
+ hursdays at 8:15pm starting Jan 7th successful completion of Intro to Bal 
+ AND Bal-Swing Basics required (still struggling with footwork and basic fi
+ gures? Take the Intro again) Class Info & Registration\n\nClass • East C
+ oast Swing\, Lindy Hop • Intermediate\n\nCost: See website\n\nMore info:
+  https://rvaswing.blogspot.com/p/balboa-2.html
+URL:https://rvaswing.blogspot.com/p/balboa-2.html
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-06-19-2030-rvadance-fridays-rvadancestudiollc-0c3d8c@rvadance
-DTSTAMP:20260526T194929Z
-DTSTART:20260619T203000
-DTEND:20260619T000000
+UID:2027-01-08-2030-rvadance-fridays-rvadancestudiollc-0c3d8c@rvadance
+DTSTAMP:20261214T165958Z
+DTSTART;TZID=America/New_York:20270108T203000
+DTEND;TZID=America/New_York:20270109T000000
 SUMMARY:RVA Dance Studio LLC
 LOCATION:ALOFT Richmond\, 3939 Duckling Drive\, Glen Allen\, VA 23060
-DESCRIPTION:• Fridays 8:30pm-12am\n• Playing Bachata\, Salsa\, Merengue and
-  Kizomba\n• Smooth dance floor\n• Ambient lighting set up\n• Intro Lesson 
- 8:30-9pm Tickets:\nat the door\n$5 cash\n$5.99 credit/debit card © 2022 RV
- A Dance Studio LLC by Salsa with Boris.\n\nSocial • Salsa\n\nCost: $5\n\nM
- ore info: https://www.rvadance.net/fridays
+DESCRIPTION:• Fridays 8:30pm-12am\n• Playing Bachata\, Salsa\, Merengue
+  and Kizomba\n• Smooth dance floor\n• Ambient lighting set up\n• Int
+ ro Lesson 8:30-9pm $7 cash\n$7.29 credit/debit card 3939 Duckling Dr\, Gle
+ n Allen\, VA 23060\n\nSocial • Salsa\n\nCost: $7\n\nMore info: https://w
+ ww.rvadance.net/fridays
 URL:https://www.rvadance.net/fridays
 STATUS:TENTATIVE
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-06-20-2030-rvadance-saturdays-rvadancestudiollc-0c3d8c@rvadance
-DTSTAMP:20260526T194929Z
-DTSTART:20260620T203000
-DTEND:20260620T000000
+UID:2027-01-09-2030-rvadance-saturdays-rvadancestudiollc-0c3d8c@rvadance
+DTSTAMP:20261214T165958Z
+DTSTART;TZID=America/New_York:20270109T203000
+DTEND;TZID=America/New_York:20270110T000000
 SUMMARY:RVA Dance Studio LLC
 LOCATION:ALOFT Richmond\, 3939 Duckling Drive\, Glen Allen\, VA 23060
-DESCRIPTION:• Saturdays 8:30pm-12am\n• Playing Salsa\, Bachata\, Merengue a
- nd Kizomba\n• Smooth dance floor\n• Ambient lighting set up\n• Intro Lesso
- n 8:30-9pm Tickets:\nat the door\n$5 cash\n$5.99 credit/debit card 3939 Du
- ckling Dr\, Glen Allen\, VA 23060\n\nSocial • Salsa\n\nCost: $5\n\nMore in
- fo: https://www.rvadance.net/saturdays
+DESCRIPTION:• Saturdays 8:30pm-12am\n• Playing Salsa\, Bachata\, Mereng
+ ue and Kizomba\n• Smooth dance floor\n• Ambient lighting set up\n• I
+ ntro Lesson 8:30-9pm $7.29 credit/debit card 3939 Duckling Dr\, Glen Allen
+ \, VA 23060\n\nSocial • Salsa\n\nCost: $7\n\nMore info: https://www.rvad
+ ance.net/saturdays
 URL:https://www.rvadance.net/saturdays
 STATUS:TENTATIVE
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-06-21-1930-westendballroom-sundaysocialdances-68bd54@rvadance
-DTSTAMP:20260526T194929Z
-DTSTART:20260621T193000
-DTEND:20260621T213000
-SUMMARY:Sunday Social Dances
-LOCATION:West End Ballroom\, 2300 John Rolfe Pkwy\, Richmond\, VA 23233
-DESCRIPTION:Recurring weekly dance event at West End Ballroom. Sunday Socia
- l Dances.\n\nSocial • Ballroom\, Salsa\, East Coast Swing\n\nCost: See web
- site\n\nMore info: https://www.westendballroom.org/sun-social-dances
-URL:https://www.westendballroom.org/sun-social-dances
-STATUS:CONFIRMED
-END:VEVENT
-BEGIN:VEVENT
-UID:2026-06-21-1930-westendballroom-sundaybeginnerballroomda-ba19aa@rvadance
-DTSTAMP:20260526T194929Z
-DTSTART:20260621T193000
-DTEND:20260621T213000
-SUMMARY:Sunday Beginner Ballroom Dance Class
-LOCATION:West End Ballroom\, 2300 John Rolfe Pkwy\, Richmond\, VA 23233
-DESCRIPTION:Recurring weekly dance event at West End Ballroom. Sunday Begin
- ner Ballroom Dance Class.\n\nClass • Ballroom\, Salsa\, East Coast Swing •
-  Beginner\n\nCost: $10 per person\n\nMore info: https://www.westendballroo
- m.org/sun-730-serious-students
-URL:https://www.westendballroom.org/sun-730-serious-students
-STATUS:CONFIRMED
-END:VEVENT
-BEGIN:VEVENT
-UID:2026-06-27-1930-tadams-saturdaycontradanceweb62-d6a29b@rvadance
-DTSTAMP:20260526T194929Z
-DTSTART:20260627T193000
-DTEND:20260627T223000
-SUMMARY:Saturday Contra Dance (WEB)\, 6/27/2026 with Gaye Fifer &amp\; Audi
- otones
-LOCATION:West End Ballroom\, 2300 John Rolfe Parkway\, Henrico\, VA\, 23233
-DESCRIPTION:&lt\;p&gt\;Location: West End Ballroom Music: Audiotones with B
- ruce Young on fiddle & Henry Koretsky on guitar (Pennsylvania) Caller: Gay
- e Fifer!!! Admission: $10 members/students\, $15 non-members\, 14 & under 
- free. Beginner’s Workshop: Arrive early at 6:45pm to learn or review basic
-  steps. Role Terms: Larks and Robins&lt\;/p&gt\;\\n\n\nSocial • Contra\n\n
- Cost: $10 members/students\, $15 non-members\, 14 & under free\n\nMore inf
- o: https://tadamsva.org/dance/saturday-contra-dance-web-6-27-2026/
-URL:https://tadamsva.org/dance/saturday-contra-dance-web-6-27-2026/
-STATUS:CONFIRMED
-END:VEVENT
-BEGIN:VEVENT
-UID:2026-07-25-0000-tadams-no4thsaturdaydance725202-de24cd@rvadance
-DTSTAMP:20260526T194929Z
-DTSTART:20260725T000000
-DTEND:20260725T235900
-SUMMARY:No 4th SATURDAY DANCE\, 7/25/2026
-LOCATION:West End Ballroom\, 2300 John Rolfe Parkway\, Henrico\, VA\, 23233
-DESCRIPTION:&lt\;p&gt\;There will be no 4th Saturday dance this month. Plea
- se join us instead on Friday\, July 31st for a specially scheduled dance w
- ith an awesome touring band and caller! Schedule notes: There is no regula
- rly scheduled WEB 4th Saturday evening or LGRA 2nd Sunday afternoon dance 
- this month. 2nd Sunday afternoon dances at LGRA will [&hellip\;]&lt\;/p&gt
- \;\\n\n\nSocial • Contra\n\nCost: Unknown\n\nMore info: https://tadamsva.o
- rg/dance/no-4th-saturday-dance-7-25-2026/
-URL:https://tadamsva.org/dance/no-4th-saturday-dance-7-25-2026/
-STATUS:CONFIRMED
-END:VEVENT
-BEGIN:VEVENT
-UID:2026-07-31-1930-tadams-fridaycontradanceweb7312-3aadde@rvadance
-DTSTAMP:20260526T194929Z
-DTSTART:20260731T193000
-DTEND:20260731T223000
-SUMMARY:Friday Contra Dance (WEB)\, 7/31/2026 with Adina Gordon &amp\; musi
- c by Oliver Scanlon &amp\; Alex Fortier
-LOCATION:West End Ballroom\, 2300 John Rolfe Parkway\, Henrico\, VA\, 23233
-DESCRIPTION:&lt\;p&gt\;SPECIAL 5th FRIDAY Dance- One time only! Location: W
- est End Ballroom Music: Oliver Scanlon & Alex Fortier (Touring!) Caller: A
- dina Gordon (Touring!) Admission: $10 members/students\, $15 non-members\,
-  14 & under free. Beginner’s Workshop: Arrive early at 6:45pm to learn or 
- review basic steps. Role Terms: Larks and Robins Schedule notes: There is 
- no regularly scheduled WEB 4th Saturday [&hellip\;]&lt\;/p&gt\;\\n\n\nSoci
- al • Contra\n\nCost: $10 members/students\, $15 non-members\, 14 & under f
- ree\n\nMore info: https://tadamsva.org/dance/saturday-contra-dance-web-6-2
- 7-2025/
-URL:https://tadamsva.org/dance/saturday-contra-dance-web-6-27-2025/
-STATUS:CONFIRMED
-END:VEVENT
-BEGIN:VEVENT
-UID:2026-08-22-1930-tadams-saturdaycontradanceweb82-a961f1@rvadance
-DTSTAMP:20260526T194929Z
-DTSTART:20260822T193000
-DTEND:20260822T223000
-SUMMARY:Saturday Contra Dance (WEB)\, 8/22/2026 with Petrichord &amp\; Virg
- inia Varland
-LOCATION:West End Ballroom\, 2300 John Rolfe Parkway\, Henrico\, VA\, 23233
-DESCRIPTION:&lt\;p&gt\;Location: West End Ballroom Music: Petrichord with C
- olleen Holroyd on fiddle and feet\, Sophie Chang on cello\, and Bobby LaRo
- se on piano and mandolin (Washington\, DC) Caller: Virginia Varland O\\'Ne
- ill (Richmond\, VA) Admission: $10 members/students\, $15 non-members\, 14
-  & under free. Beginner’s Workshop: Arrive early at 6:45pm to learn or rev
- iew basic steps. Role Terms: Larks and Robins [&hellip\;]&lt\;/p&gt\;\\n\n
- \nSocial • Contra\n\nCost: $10 members/students\, $15 non-members\, 14 & u
- nder free\n\nMore info: https://tadamsva.org/dance/saturday-contra-dance-w
- eb-8-22-2025/
-URL:https://tadamsva.org/dance/saturday-contra-dance-web-8-22-2025/
-STATUS:CONFIRMED
-END:VEVENT
-BEGIN:VEVENT
-UID:2026-09-13-1430-tadams-sundaycontradancelgra913-b31a83@rvadance
-DTSTAMP:20260526T194929Z
-DTSTART:20260913T143000
-DTEND:20260913T173000
-SUMMARY:Sunday Contra Dance (LGRA)\, 9/13/2026
+UID:2027-01-10-1430-tadams-sundaycontradance1102027-0c74a4@rvadance
+DTSTAMP:20261214T165958Z
+DTSTART;TZID=America/New_York:20270110T143000
+DTEND;TZID=America/New_York:20270110T173000
+SUMMARY:Sunday Contra Dance 1/10/2027 (LGRA)
 LOCATION:Lewis Ginter Recreation Association\, 3421 Hawthorne Ave\, Richmon
  d\, VA\, 23222
-DESCRIPTION:&lt\;p&gt\;Location: Lewis Ginter Recreation Association Music:
-  The McKenzies with Marcia McKenzie on piano\, guitar\, whistles\, and Woo
- dy McKenzie on fiddle (Roanoke\, VA) Caller: TBA Admission: $10 members/st
- udents\, $15 non-members\, 14 & under free. Beginner Lesson: Arrive early 
- at 1:45pm to learn or review basic steps. Role Terms: Larks and Robins&lt\
- ;/p&gt\;\\n\n\nSocial • Contra\n\nCost: $10 members/students\, $15 non-mem
+DESCRIPTION:<p>Lesson: 2pm\, newcomers are always welcome! Location: Lewis 
+ Ginter Recreation Association Music: TBA Caller: TBA Admission: $10 member
+ s/students\, $15 non-members\, 14 & under free. Role Terms: Larks and Robi
+ ns</p>\\n\n\nSocial • Contra\n\nCost: $10 members/students\, $15 non-mem
  bers\, 14 & under free\n\nMore info: https://tadamsva.org/dance/sunday-con
- tra-dance-lgra-9-13-2026/
-URL:https://tadamsva.org/dance/sunday-contra-dance-lgra-9-13-2026/
-STATUS:CONFIRMED
+ tra-dance-1-10-2027-lgra/
+URL:https://tadamsva.org/dance/sunday-contra-dance-1-10-2027-lgra/
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-09-26-1930-tadams-saturdaycontradanceweb92-915a6c@rvadance
-DTSTAMP:20260526T194929Z
-DTSTART:20260926T193000
-DTEND:20260926T223000
-SUMMARY:Saturday Contra Dance (WEB)\, 9/26/2026
+UID:2027-01-10-1800-dancespace-sundaybeginnerclassbegin-ec38af@rvadance
+DTSTAMP:20261214T165958Z
+DTSTART;TZID=America/New_York:20270110T180000
+DTEND;TZID=America/New_York:20270110T190000
+SUMMARY:Sunday Beginner Class: Beginner East Coast Swing
+LOCATION:The Dance Space\, 6004 West Broad St\, Richmond\, VA 23230
+DESCRIPTION:Beginner East Coast Swing. $5 Beginner Level 1 Ballroom/Latin/S
+ wing drop-in class at The Dance Space.\n\nClass • East Coast Swing • B
+ eginner\n\nCost: $5\n\nMore info: https://sites.google.com/view/thedancesp
+ ace/home
+URL:https://sites.google.com/view/thedancespace/home
+STATUS:TENTATIVE
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-10-1800-dancespace-sundaybeginnerclassbegin-5c7c8d@rvadance
+DTSTAMP:20261214T165958Z
+DTSTART;TZID=America/New_York:20270110T180000
+DTEND;TZID=America/New_York:20270110T190000
+SUMMARY:Sunday Beginner Class: Beginner Hustle/Disco with Michele Trembly
+LOCATION:The Dance Space\, 6004 West Broad St\, Richmond\, VA 23230
+DESCRIPTION:Beginner Hustle/Disco with Michele Trembly. $5 Beginner Level 1
+  Ballroom/Latin/Swing drop-in class at The Dance Space.\n\nClass • Hustl
+ e • Beginner\n\nCost: $5\n\nMore info: https://sites.google.com/view/the
+ dancespace/home
+URL:https://sites.google.com/view/thedancespace/home
+STATUS:TENTATIVE
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-10-1800-dancespace-sundaybeginnerclassbegin-7cb36d@rvadance
+DTSTAMP:20261214T165958Z
+DTSTART;TZID=America/New_York:20270110T180000
+DTEND;TZID=America/New_York:20270110T190000
+SUMMARY:Sunday Beginner Class: Beginner Waltz
+LOCATION:The Dance Space\, 6004 West Broad St\, Richmond\, VA 23230
+DESCRIPTION:Beginner Waltz. $5 Beginner Level 1 Ballroom/Latin/Swing drop-i
+ n class at The Dance Space.\n\nClass • Ballroom • Beginner\n\nCost: $5
+ \n\nMore info: https://sites.google.com/view/thedancespace/home
+URL:https://sites.google.com/view/thedancespace/home
+STATUS:TENTATIVE
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-10-1800-dancespace-sundaybeginnerclassbegin-446beb@rvadance
+DTSTAMP:20261214T165958Z
+DTSTART;TZID=America/New_York:20270110T180000
+DTEND;TZID=America/New_York:20270110T190000
+SUMMARY:Sunday Beginner Class: Beginner West Coast Swing
+LOCATION:The Dance Space\, 6004 West Broad St\, Richmond\, VA 23230
+DESCRIPTION:Beginner West Coast Swing. $5 Beginner Level 1 Ballroom/Latin/S
+ wing drop-in class at The Dance Space.\n\nClass • West Coast Swing • B
+ eginner\n\nCost: $5\n\nMore info: https://sites.google.com/view/thedancesp
+ ace/home
+URL:https://sites.google.com/view/thedancespace/home
+STATUS:TENTATIVE
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-10-1900-dancespace-sundayweeklydanceballroo-c08233@rvadance
+DTSTAMP:20261214T165958Z
+DTSTART;TZID=America/New_York:20270110T190000
+DTEND;TZID=America/New_York:20270110T210000
+SUMMARY:Sunday Weekly Dance — Ballroom Mix with Bill Irwin
+LOCATION:The Dance Space\, 6004 West Broad St\, Richmond\, VA 23230
+DESCRIPTION:Ballroom Mix with Bill Irwin. Weekly Sunday social dance at The
+  Dance Space\, 7pm–9pm.\n\nSocial • Ballroom\n\nCost: $10 (includes 6p
+ m beginner class)\n\nMore info: https://sites.google.com/view/thedancespac
+ e/home
+URL:https://sites.google.com/view/thedancespace/home
+STATUS:TENTATIVE
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-10-1900-dancespace-sundayweeklydancecalifor-be5296@rvadance
+DTSTAMP:20261214T165958Z
+DTSTART;TZID=America/New_York:20270110T190000
+DTEND;TZID=America/New_York:20270110T210000
+SUMMARY:Sunday Weekly Dance — California Mix with Mike Recant
+LOCATION:The Dance Space\, 6004 West Broad St\, Richmond\, VA 23230
+DESCRIPTION:California Mix with Mike Recant. Weekly Sunday social dance at 
+ The Dance Space\, 7pm–9pm.\n\nSocial • Ballroom\n\nCost: $10 (includes
+  6pm beginner class)\n\nMore info: https://sites.google.com/view/thedances
+ pace/home
+URL:https://sites.google.com/view/thedancespace/home
+STATUS:TENTATIVE
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-10-1900-dancespace-sundayweeklydancecountry-49b63c@rvadance
+DTSTAMP:20261214T165958Z
+DTSTART;TZID=America/New_York:20270110T190000
+DTEND;TZID=America/New_York:20270110T210000
+SUMMARY:Sunday Weekly Dance — Country Mix with Becky Feuerborn
+LOCATION:The Dance Space\, 6004 West Broad St\, Richmond\, VA 23230
+DESCRIPTION:Country Mix with Becky Feuerborn. Weekly Sunday social dance at
+  The Dance Space\, 7pm–9pm.\n\nSocial • Two Step\n\nCost: $10 (include
+ s 6pm beginner class)\n\nMore info: https://sites.google.com/view/thedance
+ space/home
+URL:https://sites.google.com/view/thedancespace/home
+STATUS:TENTATIVE
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-10-1900-dancespace-sundayweeklydanceholiday-995479@rvadance
+DTSTAMP:20261214T165958Z
+DTSTART;TZID=America/New_York:20270110T190000
+DTEND;TZID=America/New_York:20270110T210000
+SUMMARY:Sunday Weekly Dance — Holiday Mix with Bing Bing Brown
+LOCATION:The Dance Space\, 6004 West Broad St\, Richmond\, VA 23230
+DESCRIPTION:Holiday Mix with Bing Bing Brown. Weekly Sunday social dance at
+  The Dance Space\, 7pm–9pm.\n\nSocial • Ballroom\n\nCost: $10 (include
+ s 6pm beginner class)\n\nMore info: https://sites.google.com/view/thedance
+ space/home
+URL:https://sites.google.com/view/thedancespace/home
+STATUS:TENTATIVE
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-23-1930-tadams-saturdaycontradance12320-93e745@rvadance
+DTSTAMP:20261214T165958Z
+DTSTART;TZID=America/New_York:20270123T193000
+DTEND;TZID=America/New_York:20270123T223000
+SUMMARY:Saturday Contra Dance 1/23/2027 (WEB)
 LOCATION:West End Ballroom\, 2300 John Rolfe Parkway\, Henrico\, VA\, 23233
-DESCRIPTION:&lt\;p&gt\;Location: West End Ballroom Music: TBD Caller: TBD A
- dmission: $10 members/students\, $15 non-members\, 14 & under free. Beginn
- er’s Workshop: Arrive early at 6:45pm to learn or review basic steps. Role
-  Terms: Larks and Robins&lt\;/p&gt\;\\n\n\nSocial • Contra\n\nCost: $10 me
- mbers/students\, $15 non-members\, 14 & under free\n\nMore info: https://t
- adamsva.org/dance/saturday-contra-dance-web-9-26-2025/
-URL:https://tadamsva.org/dance/saturday-contra-dance-web-9-26-2025/
-STATUS:CONFIRMED
+DESCRIPTION:<p>Lesson: 7pm\, newcomers are always welcome! Location: West E
+ nd Ballroom Music: TBA Caller: TBA Admission: $10 members/students\, $15 n
+ on-members\, 14 & under free. Role Terms: Larks and Robins</p>\\n\n\nSocia
+ l • Contra\n\nCost: $10 members/students\, $15 non-members\, 14 & under 
+ free\n\nMore info: https://tadamsva.org/dance/saturday-contra-dance-1-23-2
+ 027-web/
+URL:https://tadamsva.org/dance/saturday-contra-dance-1-23-2027-web/
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-27-2015-rvaswing-introtoswingdancinglindy-59ecce@rvadance
+DTSTAMP:20261214T165958Z
+DTSTART;TZID=America/New_York:20270127T201500
+DTEND;TZID=America/New_York:20270127T221500
+SUMMARY:Intro to Swing Dancing: Lindy Hop
+LOCATION:RVA Swing\, 6114 Lakeside Ave Suite C\, Henrico\, VA 23228
+DESCRIPTION:🌻Intro to Swing Dancing: Lindy Hop🌻 6 week beginner-level
+  partnered series Wednesdays at 8:15pm starting Jan 27th no dance experien
+ ce or partner needed Class Info & Registration\n\nClass • Lindy Hop\, Ea
+ st Coast Swing • Beginner\n\nCost: See website\n\nMore info: https://rva
+ swing.blogspot.com/p/swing-intro-series.html
+URL:https://rvaswing.blogspot.com/p/swing-intro-series.html
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-28-1900-rvaswing-introtoswingdancingbalbo-f15cd2@rvadance
+DTSTAMP:20261214T165958Z
+DTSTART;TZID=America/New_York:20270128T190000
+DTEND;TZID=America/New_York:20270128T210000
+SUMMARY:Intro to Swing Dancing: Balboa
+LOCATION:RVA Swing\, 6114 Lakeside Ave Suite C\, Henrico\, VA 23228
+DESCRIPTION:🌻Intro to Swing Dancing: Balboa 🌻 6 week beginner-level p
+ artnered series Thursdays at 7pm starting Jan 28th no dance experience or 
+ partner needed no dance experience or partner needed Class Info & Registra
+ tion\n\nClass • East Coast Swing\, Lindy Hop • Beginner\n\nCost: See w
+ ebsite\n\nMore info: https://rvaswing.blogspot.com/p/intro-to-swing-dancin
+ g.html
+URL:https://rvaswing.blogspot.com/p/intro-to-swing-dancing.html
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-02-06-1930-tadams-williamsburgnorgecontrad-5478aa@rvadance
+DTSTAMP:20261214T165958Z
+DTSTART;TZID=America/New_York:20270206T193000
+DTEND;TZID=America/New_York:20270206T223000
+SUMMARY:Williamsburg/Norge Contra Dance\, Saturday\, 2/6/2027
+LOCATION:Our Saviour’s Lutheran Church\, 7479 Richmond Road\, Williamsbur
+ g\, Virginia\, 23188
+DESCRIPTION:<p>First Saturdays\, every month September-June to music by the
+  Friends of Appalachian Music. Each evening traditionally ends with the Vi
+ rginia Reel! This evening\\'s contra dances will be taught and called by K
+ appy Laning of Maryland. Role Terms are Larks and Robins</p>\\n\n\nSocial 
+ • Contra\n\nCost: $10\n\nMore info: https://tadamsva.org/dance/williamsb
+ urg-norge-contra-dance-saturday-2-6-2027/
+URL:https://tadamsva.org/dance/williamsburg-norge-contra-dance-saturday-2-6
+ -2027/
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-02-14-1430-tadams-sundaycontradance2142027-631241@rvadance
+DTSTAMP:20261214T165958Z
+DTSTART;TZID=America/New_York:20270214T143000
+DTEND;TZID=America/New_York:20270214T173000
+SUMMARY:Sunday Contra Dance 2/14/2027 (LGRA)
+LOCATION:Lewis Ginter Recreation Association\, 3421 Hawthorne Ave\, Richmon
+ d\, VA\, 23222
+DESCRIPTION:<p>Lesson: 2pm\, newcomers are always welcome! Location: Lewis 
+ Ginter Recreation Association Music: TBA Caller: TBA Admission: $10 member
+ s/students\, $15 non-members\, 14 & under free. Role Terms: Larks and Robi
+ ns</p>\\n\n\nSocial • Contra\n\nCost: $10 members/students\, $15 non-mem
+ bers\, 14 & under free\n\nMore info: https://tadamsva.org/dance/sunday-con
+ tra-dance-2-14-2027-lgra/
+URL:https://tadamsva.org/dance/sunday-contra-dance-2-14-2027-lgra/
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-02-27-1930-tadams-saturdaycontradance22720-da6c22@rvadance
+DTSTAMP:20261214T165958Z
+DTSTART;TZID=America/New_York:20270227T193000
+DTEND;TZID=America/New_York:20270227T223000
+SUMMARY:Saturday Contra Dance 2/27/2027 (WEB)\, with Hollertones and TBA
+LOCATION:West End Ballroom\, 2300 John Rolfe Parkway\, Henrico\, VA\, 23233
+DESCRIPTION:<p>Lesson: 7pm\, newcomers are always welcome! Location: West E
+ nd Ballroom Music: Hollertones (Ohio) Caller: TBA Admission: $10 members/s
+ tudents\, $15 non-members\, 14 & under free. Role Terms: Larks and Robins<
+ /p>\\n\n\nSocial • Contra\n\nCost: $10 members/students\, $15 non-member
+ s\, 14 & under free\n\nMore info: https://tadamsva.org/dance/saturday-cont
+ ra-dance-2-27-2027-web-with-hollertones-and-tba/
+URL:https://tadamsva.org/dance/saturday-contra-dance-2-27-2027-web-with-hol
+ lertones-and-tba/
 END:VEVENT
 END:VCALENDAR

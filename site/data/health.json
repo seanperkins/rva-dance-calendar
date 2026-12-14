@@ -1,0 +1,85 @@
+{
+  "lastUpdated": "2026-12-14T16:59:58Z",
+  "sources": [
+    {
+      "id": "arthurmurray",
+      "status": "ok",
+      "eventCount": 11,
+      "lastSuccessAt": "2026-12-14T16:59:58Z",
+      "quarantined": 0
+    },
+    {
+      "id": "dancespace",
+      "status": "ok",
+      "eventCount": 34,
+      "lastSuccessAt": "2026-12-14T16:59:58Z",
+      "quarantined": 0
+    },
+    {
+      "id": "eventbrite",
+      "status": "failed",
+      "eventCount": 0,
+      "lastSuccessAt": null,
+      "quarantined": 0,
+      "error": "scrape failed (ScrapeError)"
+    },
+    {
+      "id": "parkrva-line",
+      "status": "ok",
+      "eventCount": 5,
+      "lastSuccessAt": "2026-12-14T16:59:58Z",
+      "quarantined": 0
+    },
+    {
+      "id": "parkrva-salsa",
+      "status": "failed",
+      "eventCount": 0,
+      "lastSuccessAt": null,
+      "quarantined": 0,
+      "error": "scrape failed (ScrapeError)"
+    },
+    {
+      "id": "rigbysjig",
+      "status": "ok",
+      "eventCount": 4,
+      "lastSuccessAt": "2026-12-14T16:59:58Z",
+      "quarantined": 0
+    },
+    {
+      "id": "rvadance-fridays",
+      "status": "ok",
+      "eventCount": 4,
+      "lastSuccessAt": "2026-12-14T16:59:58Z",
+      "quarantined": 0
+    },
+    {
+      "id": "rvadance-saturdays",
+      "status": "ok",
+      "eventCount": 4,
+      "lastSuccessAt": "2026-12-14T16:59:58Z",
+      "quarantined": 0
+    },
+    {
+      "id": "rvaswing",
+      "status": "ok",
+      "eventCount": 7,
+      "lastSuccessAt": "2026-12-14T16:59:58Z",
+      "quarantined": 0
+    },
+    {
+      "id": "tadams",
+      "status": "ok",
+      "eventCount": 8,
+      "lastSuccessAt": "2026-12-14T16:59:58Z",
+      "quarantined": 0
+    },
+    {
+      "id": "westendballroom",
+      "status": "failed",
+      "eventCount": 0,
+      "lastSuccessAt": null,
+      "quarantined": 0,
+      "error": "scrape failed (ScrapeError)"
+    }
+  ]
+}

@@ -2,16 +2,40 @@
   {
     "source": "tadams",
     "sourceUrl": "https://tadamsva.org/dances/",
-    "title": "Williamsburg/Norge Contra Dance, Saturday, 6/6/2026",
-    "date": "2026-06-06",
+    "title": "No 4th Saturday Dance 12/26/2026",
+    "date": "2026-12-26",
+    "startTime": "00:00",
+    "endTime": "23:59",
+    "location": "West End Ballroom",
+    "address": "2300 John Rolfe Parkway, Henrico, VA, 23233",
+    "cost": "Unknown",
+    "costValue": null,
+    "url": "https://tadamsva.org/dance/no-dance-saturday-12-26-2026/",
+    "description": "<p>There will be no 4th Saturday dance this month. Please enjoy time with your loved ones. Stay safe and warm, friends! We\\'ll see you in 2027 for two January dances: 2nd Sunday afternoon dance at LGRA 4th Saturday evening dance at WEB!</p>\\n",
+    "danceStyles": [
+      "contra"
+    ],
+    "eventType": "social",
+    "level": "all-levels",
+    "status": "confirmed",
+    "registrationStatus": "unknown",
+    "recurring": false,
+    "recurringSchedule": null,
+    "endDate": null
+  },
+  {
+    "source": "tadams",
+    "sourceUrl": "https://tadamsva.org/dances/",
+    "title": "Williamsburg/Norge Contra Dance, Saturday, 1/2/2027",
+    "date": "2027-01-02",
     "startTime": "19:30",
     "endTime": "22:30",
-    "location": "Our Saviour&#8217;s Lutheran Church",
+    "location": "Our Saviour’s Lutheran Church",
     "address": "7479 Richmond Road, Williamsburg, Virginia, 23188",
     "cost": "$10",
     "costValue": 10,
-    "url": "https://tadamsva.org/dance/williamsburg-norge-contra-dance-saturday-6-6-2026/",
-    "description": "&lt;p&gt;CHECK THE WILLIAMSBURG CONTRA DANCE WEBSITE FOR LOCATION CONFIRMATION First Saturdays, every month September-June to music by the Friends of Appalachian Music. Each evening traditionally ends with the Virginia Reel! Role Terms are Caller\\'s Choice. This evening\\'s contra dances will be taught and called by Ben Allbrandt (Norfolk).&lt;/p&gt;\\n",
+    "url": "https://tadamsva.org/dance/williamsburg-norge-contra-dance-saturday-1-2-2027/",
+    "description": "<p>First Saturdays, every month September-June to music by the Friends of Appalachian Music. Each evening traditionally ends with the Virginia Reel! This evening\\'s contra dances will be taught and called by Ben Allbrandt of Norfolk, VA. Role Terms are Larks and Robins</p>\\n",
     "danceStyles": [
       "contra"
     ],
@@ -20,67 +44,22 @@
     "status": "confirmed",
     "registrationStatus": "available",
     "recurring": true,
-    "recurringSchedule": "1st-saturday"
+    "recurringSchedule": "1st-saturday",
+    "endDate": null
   },
   {
     "source": "tadams",
     "sourceUrl": "https://tadamsva.org/dances/",
-    "title": "Sunday Contra Dance (LGRA), 6/14/2026 with Rhythmajigs &amp; Greg Frock",
-    "date": "2026-06-14",
+    "title": "Sunday Contra Dance 1/10/2027 (LGRA)",
+    "date": "2027-01-10",
     "startTime": "14:30",
     "endTime": "17:30",
     "location": "Lewis Ginter Recreation Association",
     "address": "3421 Hawthorne Ave, Richmond, VA, 23222",
     "cost": "$10 members/students, $15 non-members, 14 & under free",
     "costValue": 10,
-    "url": "https://tadamsva.org/dance/sunday-contra-dance-lgra-5-14-2026/",
-    "description": "&lt;p&gt;Location: Lewis Ginter Recreation Association Music: Rhythmajigs with Jack Maus on piano, Michael Giordano on fiddle, and Pattie Reum on flute and whistles (Charlottesville, VA) Caller: Greg Frock (Baltimore, MD) Admission: $10 members/students, $15 non-members, 14 & under free. Beginner Lesson: Arrive early at 1:45pm to learn or review basic steps. Role Terms: Larks and Robins Please note: [&hellip;]&lt;/p&gt;\\n",
-    "danceStyles": [
-      "contra"
-    ],
-    "eventType": "social",
-    "level": "all-levels",
-    "status": "confirmed",
-    "registrationStatus": "unknown",
-    "recurring": true,
-    "recurringSchedule": "2nd-sunday"
-  },
-  {
-    "source": "tadams",
-    "sourceUrl": "https://tadamsva.org/dances/",
-    "title": "Saturday Contra Dance (WEB), 6/27/2026 with Gaye Fifer &amp; Audiotones",
-    "date": "2026-06-27",
-    "startTime": "19:30",
-    "endTime": "22:30",
-    "location": "West End Ballroom",
-    "address": "2300 John Rolfe Parkway, Henrico, VA, 23233",
-    "cost": "$10 members/students, $15 non-members, 14 & under free",
-    "costValue": 10,
-    "url": "https://tadamsva.org/dance/saturday-contra-dance-web-6-27-2026/",
-    "description": "&lt;p&gt;Location: West End Ballroom Music: Audiotones with Bruce Young on fiddle & Henry Koretsky on guitar (Pennsylvania) Caller: Gaye Fifer!!! Admission: $10 members/students, $15 non-members, 14 & under free. Beginner\u2019s Workshop: Arrive early at 6:45pm to learn or review basic steps. Role Terms: Larks and Robins&lt;/p&gt;\\n",
-    "danceStyles": [
-      "contra"
-    ],
-    "eventType": "social",
-    "level": "all-levels",
-    "status": "confirmed",
-    "registrationStatus": "unknown",
-    "recurring": true,
-    "recurringSchedule": "4th-saturday"
-  },
-  {
-    "source": "tadams",
-    "sourceUrl": "https://tadamsva.org/dances/",
-    "title": "No 4th SATURDAY DANCE, 7/25/2026",
-    "date": "2026-07-25",
-    "startTime": "00:00",
-    "endTime": "23:59",
-    "location": "West End Ballroom",
-    "address": "2300 John Rolfe Parkway, Henrico, VA, 23233",
-    "cost": "Unknown",
-    "costValue": null,
-    "url": "https://tadamsva.org/dance/no-4th-saturday-dance-7-25-2026/",
-    "description": "&lt;p&gt;There will be no 4th Saturday dance this month. Please join us instead on Friday, July 31st for a specially scheduled dance with an awesome touring band and caller! Schedule notes: There is no regularly scheduled WEB 4th Saturday evening or LGRA 2nd Sunday afternoon dance this month. 2nd Sunday afternoon dances at LGRA will [&hellip;]&lt;/p&gt;\\n",
+    "url": "https://tadamsva.org/dance/sunday-contra-dance-1-10-2027-lgra/",
+    "description": "<p>Lesson: 2pm, newcomers are always welcome! Location: Lewis Ginter Recreation Association Music: TBA Caller: TBA Admission: $10 members/students, $15 non-members, 14 & under free. Role Terms: Larks and Robins</p>\\n",
     "danceStyles": [
       "contra"
     ],
@@ -89,21 +68,22 @@
     "status": "confirmed",
     "registrationStatus": "unknown",
     "recurring": false,
-    "recurringSchedule": null
+    "recurringSchedule": null,
+    "endDate": null
   },
   {
     "source": "tadams",
     "sourceUrl": "https://tadamsva.org/dances/",
-    "title": "Friday Contra Dance (WEB), 7/31/2026 with Adina Gordon &amp; music by Oliver Scanlon &amp; Alex Fortier",
-    "date": "2026-07-31",
+    "title": "Saturday Contra Dance 1/23/2027 (WEB)",
+    "date": "2027-01-23",
     "startTime": "19:30",
     "endTime": "22:30",
     "location": "West End Ballroom",
     "address": "2300 John Rolfe Parkway, Henrico, VA, 23233",
     "cost": "$10 members/students, $15 non-members, 14 & under free",
     "costValue": 10,
-    "url": "https://tadamsva.org/dance/saturday-contra-dance-web-6-27-2025/",
-    "description": "&lt;p&gt;SPECIAL 5th FRIDAY Dance- One time only! Location: West End Ballroom Music: Oliver Scanlon & Alex Fortier (Touring!) Caller: Adina Gordon (Touring!) Admission: $10 members/students, $15 non-members, 14 & under free. Beginner\u2019s Workshop: Arrive early at 6:45pm to learn or review basic steps. Role Terms: Larks and Robins Schedule notes: There is no regularly scheduled WEB 4th Saturday [&hellip;]&lt;/p&gt;\\n",
+    "url": "https://tadamsva.org/dance/saturday-contra-dance-1-23-2027-web/",
+    "description": "<p>Lesson: 7pm, newcomers are always welcome! Location: West End Ballroom Music: TBA Caller: TBA Admission: $10 members/students, $15 non-members, 14 & under free. Role Terms: Larks and Robins</p>\\n",
     "danceStyles": [
       "contra"
     ],
@@ -112,44 +92,46 @@
     "status": "confirmed",
     "registrationStatus": "unknown",
     "recurring": false,
-    "recurringSchedule": null
+    "recurringSchedule": null,
+    "endDate": null
   },
   {
     "source": "tadams",
     "sourceUrl": "https://tadamsva.org/dances/",
-    "title": "Saturday Contra Dance (WEB), 8/22/2026 with Petrichord &amp; Virginia Varland",
-    "date": "2026-08-22",
+    "title": "Williamsburg/Norge Contra Dance, Saturday, 2/6/2027",
+    "date": "2027-02-06",
     "startTime": "19:30",
     "endTime": "22:30",
-    "location": "West End Ballroom",
-    "address": "2300 John Rolfe Parkway, Henrico, VA, 23233",
-    "cost": "$10 members/students, $15 non-members, 14 & under free",
+    "location": "Our Saviour’s Lutheran Church",
+    "address": "7479 Richmond Road, Williamsburg, Virginia, 23188",
+    "cost": "$10",
     "costValue": 10,
-    "url": "https://tadamsva.org/dance/saturday-contra-dance-web-8-22-2025/",
-    "description": "&lt;p&gt;Location: West End Ballroom Music: Petrichord with Colleen Holroyd on fiddle and feet, Sophie Chang on cello, and Bobby LaRose on piano and mandolin (Washington, DC) Caller: Virginia Varland O\\'Neill (Richmond, VA) Admission: $10 members/students, $15 non-members, 14 & under free. Beginner\u2019s Workshop: Arrive early at 6:45pm to learn or review basic steps. Role Terms: Larks and Robins [&hellip;]&lt;/p&gt;\\n",
+    "url": "https://tadamsva.org/dance/williamsburg-norge-contra-dance-saturday-2-6-2027/",
+    "description": "<p>First Saturdays, every month September-June to music by the Friends of Appalachian Music. Each evening traditionally ends with the Virginia Reel! This evening\\'s contra dances will be taught and called by Kappy Laning of Maryland. Role Terms are Larks and Robins</p>\\n",
     "danceStyles": [
       "contra"
     ],
     "eventType": "social",
     "level": "all-levels",
     "status": "confirmed",
-    "registrationStatus": "unknown",
+    "registrationStatus": "available",
     "recurring": true,
-    "recurringSchedule": "4th-saturday"
+    "recurringSchedule": "1st-saturday",
+    "endDate": null
   },
   {
     "source": "tadams",
     "sourceUrl": "https://tadamsva.org/dances/",
-    "title": "Sunday Contra Dance (LGRA), 9/13/2026",
-    "date": "2026-09-13",
+    "title": "Sunday Contra Dance 2/14/2027 (LGRA)",
+    "date": "2027-02-14",
     "startTime": "14:30",
     "endTime": "17:30",
     "location": "Lewis Ginter Recreation Association",
     "address": "3421 Hawthorne Ave, Richmond, VA, 23222",
     "cost": "$10 members/students, $15 non-members, 14 & under free",
     "costValue": 10,
-    "url": "https://tadamsva.org/dance/sunday-contra-dance-lgra-9-13-2026/",
-    "description": "&lt;p&gt;Location: Lewis Ginter Recreation Association Music: The McKenzies with Marcia McKenzie on piano, guitar, whistles, and Woody McKenzie on fiddle (Roanoke, VA) Caller: TBA Admission: $10 members/students, $15 non-members, 14 & under free. Beginner Lesson: Arrive early at 1:45pm to learn or review basic steps. Role Terms: Larks and Robins&lt;/p&gt;\\n",
+    "url": "https://tadamsva.org/dance/sunday-contra-dance-2-14-2027-lgra/",
+    "description": "<p>Lesson: 2pm, newcomers are always welcome! Location: Lewis Ginter Recreation Association Music: TBA Caller: TBA Admission: $10 members/students, $15 non-members, 14 & under free. Role Terms: Larks and Robins</p>\\n",
     "danceStyles": [
       "contra"
     ],
@@ -157,22 +139,23 @@
     "level": "all-levels",
     "status": "confirmed",
     "registrationStatus": "unknown",
-    "recurring": true,
-    "recurringSchedule": "2nd-sunday"
+    "recurring": false,
+    "recurringSchedule": null,
+    "endDate": null
   },
   {
     "source": "tadams",
     "sourceUrl": "https://tadamsva.org/dances/",
-    "title": "Saturday Contra Dance (WEB), 9/26/2026",
-    "date": "2026-09-26",
+    "title": "Saturday Contra Dance 2/27/2027 (WEB), with Hollertones and TBA",
+    "date": "2027-02-27",
     "startTime": "19:30",
     "endTime": "22:30",
     "location": "West End Ballroom",
     "address": "2300 John Rolfe Parkway, Henrico, VA, 23233",
     "cost": "$10 members/students, $15 non-members, 14 & under free",
     "costValue": 10,
-    "url": "https://tadamsva.org/dance/saturday-contra-dance-web-9-26-2025/",
-    "description": "&lt;p&gt;Location: West End Ballroom Music: TBD Caller: TBD Admission: $10 members/students, $15 non-members, 14 & under free. Beginner\u2019s Workshop: Arrive early at 6:45pm to learn or review basic steps. Role Terms: Larks and Robins&lt;/p&gt;\\n",
+    "url": "https://tadamsva.org/dance/saturday-contra-dance-2-27-2027-web-with-hollertones-and-tba/",
+    "description": "<p>Lesson: 7pm, newcomers are always welcome! Location: West End Ballroom Music: Hollertones (Ohio) Caller: TBA Admission: $10 members/students, $15 non-members, 14 & under free. Role Terms: Larks and Robins</p>\\n",
     "danceStyles": [
       "contra"
     ],
@@ -180,7 +163,8 @@
     "level": "all-levels",
     "status": "confirmed",
     "registrationStatus": "unknown",
-    "recurring": true,
-    "recurringSchedule": "4th-saturday"
+    "recurring": false,
+    "recurringSchedule": null,
+    "endDate": null
   }
 ]

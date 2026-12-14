@@ -25,8 +25,8 @@ try {
     try {
       const title = event.name || '';
 
-      // Skip board meetings — not dance events
-      if (title.toLowerCase().includes('board meeting')) continue;
+      // Skip board/business meetings — not dance events
+      if (/\b(?:board\s+)?meeting\b/i.test(title) || /board-meeting/i.test(event.url || '')) continue;
 
       const date = parseISODate(event.startDate);
       const startTime = parseISOTime(event.startDate);
@@ -44,6 +44,7 @@ try {
         addr.postalCode
       ].filter(Boolean);
       const address = addressParts.length > 0 ? addressParts.join(', ') : defaults.defaultAddress;
+      if (!location || !address) continue;
 
       // Skip events outside Richmond metro ZIP range (230xx-233xx = 23000-23399)
       const zip = addr.postalCode || '';

@@ -1,9 +1,83 @@
 BEGIN:VCALENDAR
 VERSION:2.0
-PRODID:-//RVA Dance Calendar//EN
+PRODID:-//RVA Dance Calendar//Calendar//EN
 CALSCALE:GREGORIAN
 METHOD:PUBLISH
-X-WR-CALNAME:RVA Dance — West Coast Swing only
-X-WR-CALDESC:Social dance events in Richmond, VA
+X-WR-CALNAME:RVA Dance Calendar — West Coast Swing only
+X-WR-CALDESC:Social dance events in Richmond\, VA — salsa\, swing\, ballr
+ oom\, contra\, and more.
 X-WR-TIMEZONE:America/New_York
+BEGIN:VTIMEZONE
+TZID:America/New_York
+BEGIN:DAYLIGHT
+TZOFFSETFROM:-0500
+TZOFFSETTO:-0400
+TZNAME:EDT
+DTSTART:20070311T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:-0400
+TZOFFSETTO:-0500
+TZNAME:EST
+DTSTART:20071104T020000
+RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:2026-12-20-1800-dancespace-sundaybeginnerclassbegin-446beb@rvadance
+DTSTAMP:20261214T165958Z
+DTSTART;TZID=America/New_York:20261220T180000
+DTEND;TZID=America/New_York:20261220T190000
+SUMMARY:Sunday Beginner Class: Beginner West Coast Swing
+LOCATION:The Dance Space\, 6004 West Broad St\, Richmond\, VA 23230
+DESCRIPTION:Beginner West Coast Swing. $5 Beginner Level 1 Ballroom/Latin/S
+ wing drop-in class at The Dance Space.\n\nClass • West Coast Swing • B
+ eginner\n\nCost: $5\n\nMore info: https://sites.google.com/view/thedancesp
+ ace/home
+URL:https://sites.google.com/view/thedancespace/home
+STATUS:TENTATIVE
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-27-1800-dancespace-sundaybeginnerclassbegin-446beb@rvadance
+DTSTAMP:20261214T165958Z
+DTSTART;TZID=America/New_York:20261227T180000
+DTEND;TZID=America/New_York:20261227T190000
+SUMMARY:Sunday Beginner Class: Beginner West Coast Swing
+LOCATION:The Dance Space\, 6004 West Broad St\, Richmond\, VA 23230
+DESCRIPTION:Beginner West Coast Swing. $5 Beginner Level 1 Ballroom/Latin/S
+ wing drop-in class at The Dance Space.\n\nClass • West Coast Swing • B
+ eginner\n\nCost: $5\n\nMore info: https://sites.google.com/view/thedancesp
+ ace/home
+URL:https://sites.google.com/view/thedancespace/home
+STATUS:TENTATIVE
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-03-1800-dancespace-sundaybeginnerclassbegin-446beb@rvadance
+DTSTAMP:20261214T165958Z
+DTSTART;TZID=America/New_York:20270103T180000
+DTEND;TZID=America/New_York:20270103T190000
+SUMMARY:Sunday Beginner Class: Beginner West Coast Swing
+LOCATION:The Dance Space\, 6004 West Broad St\, Richmond\, VA 23230
+DESCRIPTION:Beginner West Coast Swing. $5 Beginner Level 1 Ballroom/Latin/S
+ wing drop-in class at The Dance Space.\n\nClass • West Coast Swing • B
+ eginner\n\nCost: $5\n\nMore info: https://sites.google.com/view/thedancesp
+ ace/home
+URL:https://sites.google.com/view/thedancespace/home
+STATUS:TENTATIVE
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-10-1800-dancespace-sundaybeginnerclassbegin-446beb@rvadance
+DTSTAMP:20261214T165958Z
+DTSTART;TZID=America/New_York:20270110T180000
+DTEND;TZID=America/New_York:20270110T190000
+SUMMARY:Sunday Beginner Class: Beginner West Coast Swing
+LOCATION:The Dance Space\, 6004 West Broad St\, Richmond\, VA 23230
+DESCRIPTION:Beginner West Coast Swing. $5 Beginner Level 1 Ballroom/Latin/S
+ wing drop-in class at The Dance Space.\n\nClass • West Coast Swing • B
+ eginner\n\nCost: $5\n\nMore info: https://sites.google.com/view/thedancesp
+ ace/home
+URL:https://sites.google.com/view/thedancespace/home
+STATUS:TENTATIVE
+END:VEVENT
 END:VCALENDAR

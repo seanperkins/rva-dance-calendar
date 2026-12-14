@@ -1,124 +1,127 @@
 BEGIN:VCALENDAR
 VERSION:2.0
-PRODID:-//RVA Dance Calendar//EN
+PRODID:-//RVA Dance Calendar//Calendar//EN
 CALSCALE:GREGORIAN
 METHOD:PUBLISH
-X-WR-CALNAME:RVA Dance — Lindy Hop only
-X-WR-CALDESC:Social dance events in Richmond, VA
+X-WR-CALNAME:RVA Dance Calendar — Lindy Hop only
+X-WR-CALDESC:Social dance events in Richmond\, VA — salsa\, swing\, ballr
+ oom\, contra\, and more.
 X-WR-TIMEZONE:America/New_York
+BEGIN:VTIMEZONE
+TZID:America/New_York
+BEGIN:DAYLIGHT
+TZOFFSETFROM:-0500
+TZOFFSETTO:-0400
+TZNAME:EDT
+DTSTART:20070311T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:-0400
+TZOFFSETTO:-0500
+TZNAME:EST
+DTSTART:20071104T020000
+RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
+END:STANDARD
+END:VTIMEZONE
 BEGIN:VEVENT
-UID:2026-05-27-1930-westendballroom-wednesdayswingdanceclass-8f5d4d@rvadance
-DTSTAMP:20260526T194929Z
-DTSTART:20260527T193000
-DTEND:20260527T213000
-SUMMARY:Wednesday Swing Dance Classes
-LOCATION:West End Ballroom\, 2300 John Rolfe Pkwy\, Richmond\, VA 23233
-DESCRIPTION:Recurring weekly dance event at West End Ballroom. Wednesday Sw
- ing Dance Classes.\n\nClass • East Coast Swing\, Lindy Hop\n\nCost: See we
- bsite\n\nMore info: https://www.westendballroom.org/wed-swing
-URL:https://www.westendballroom.org/wed-swing
-STATUS:CONFIRMED
-END:VEVENT
-BEGIN:VEVENT
-UID:2026-05-28-2015-rvaswing-balboa2deepcutsbsides-4e3167@rvadance
-DTSTAMP:20260526T194929Z
-DTSTART:20260528T201500
-DTEND:20260528T221500
-SUMMARY:Balboa 2: Deep Cuts & B-Sides
+UID:2027-01-04-2015-rvaswing-collegiateshag-c2f7b9@rvadance
+DTSTAMP:20261214T165958Z
+DTSTART;TZID=America/New_York:20270104T201500
+DTEND;TZID=America/New_York:20270104T221500
+SUMMARY:Collegiate Shag
 LOCATION:RVA Swing\, 6114 Lakeside Ave Suite C\, Henrico\, VA 23228
-DESCRIPTION:Balboa 2: Deep Cuts & B-Sides 4 week intermediate series Thursd
- ays at 8:15pm starting May 28th completion of Bal-Swing Basics & Intro to 
- Swing: Balboa required Class Info & Registration\n\nClass • East Coast Swi
- ng\, Lindy Hop • Intermediate\n\nCost: See website\n\nMore info: https://r
- vaswing.blogspot.com/p/balboa-2.html
-URL:https://rvaswing.blogspot.com/p/balboa-2.html
-STATUS:CONFIRMED
+DESCRIPTION:Collegiate Shag 4 week series for current Lindy/Bal students Mo
+ ndays at 8:15pm starting Jan 4th at least 1 month Lindy 2 or Bal 2 require
+ d Class Info & Registration\n\nClass • East Coast Swing\, Lindy Hop\n\nC
+ ost: See website\n\nMore info: https://rvaswing.blogspot.com/p/collegiate-
+ shag.html
+URL:https://rvaswing.blogspot.com/p/collegiate-shag.html
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-05-30-2000-rvaswing-jumpinatthelakeside-fd4ba8@rvadance
-DTSTAMP:20260526T194929Z
-DTSTART:20260530T200000
-DTEND:20260530T220000
-SUMMARY:Jumpin' at the Lakeside
+UID:2027-01-05-1800-rvaswing-introtojazzdance-ddf2ed@rvadance
+DTSTAMP:20261214T165958Z
+DTSTART;TZID=America/New_York:20270105T180000
+DTEND;TZID=America/New_York:20270105T200000
+SUMMARY:Intro to Jazz Dance
 LOCATION:RVA Swing\, 6114 Lakeside Ave Suite C\, Henrico\, VA 23228
-DESCRIPTION:Jumpin' at the Lakeside our monthly social dance Saturday May 3
- 0th beginner lesson at 7pm sharp DJ'd social dancing from 8pm - 10pm slidi
- ng scale $5/$8/$10 at the door Next dance socials: June 20th\, July 18th C
- lasses & Events from our renters renters set their own prices and policies
-  and han\n\nClass • Lindy Hop\, East Coast Swing\n\nCost: sliding scale $5
- /$8/$10\n\nMore info: https://rvaswing.blogspot.com/2025/09/upcoming-event
- s.html
-URL:https://rvaswing.blogspot.com/2025/09/upcoming-events.html
-STATUS:CONFIRMED
+DESCRIPTION:🌻Intro to Jazz Dance🌻 4 week beginner-level non-partnered
+  series Tuesdays at 6pm starting Jan 5th no dance experience needed Class 
+ Info & Registration\n\nClass • Lindy Hop\, East Coast Swing • Beginner
+ \n\nCost: See website\n\nMore info: https://rvaswing.blogspot.com/p/beginn
+ er-solo-jazz.html
+URL:https://rvaswing.blogspot.com/p/beginner-solo-jazz.html
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-06-02-1900-rvaswing-lindy3improvertopics-682bd6@rvadance
-DTSTAMP:20260526T194929Z
-DTSTART:20260602T190000
-DTEND:20260602T210000
+UID:2027-01-05-1900-rvaswing-lindy3improvertopics-682bd6@rvadance
+DTSTAMP:20261214T165958Z
+DTSTART;TZID=America/New_York:20270105T190000
+DTEND;TZID=America/New_York:20270105T210000
 SUMMARY:Lindy 3: Improver Topics
 LOCATION:RVA Swing\, 6114 Lakeside Ave Suite C\, Henrico\, VA 23228
-DESCRIPTION:Lindy 3: Improver Topics just added! 4 week Intermediate series
-  Tuesdays at 7pm starting June 2nd completion of Lindy 2A\, 2B and 2C requ
- ired Class Info & Registration\n\nClass • Lindy Hop\, East Coast Swing • I
- ntermediate\n\nCost: See website\n\nMore info: https://rvaswing.blogspot.c
- om/p/intermediate-classes_3.html
+DESCRIPTION:Lindy 3: Improver Topics 4 week intermediate series Tuesdays at
+  7pm starting Jan 5th completion of Lindy 2A\, 2B and 2C required Class In
+ fo & Registration\n\nClass • Lindy Hop\, East Coast Swing • Intermedia
+ te\n\nCost: See website\n\nMore info: https://rvaswing.blogspot.com/p/inte
+ rmediate-classes_3.html
 URL:https://rvaswing.blogspot.com/p/intermediate-classes_3.html
-STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-06-03-1930-westendballroom-wednesdayswingdanceclass-8f5d4d@rvadance
-DTSTAMP:20260526T194929Z
-DTSTART:20260603T193000
-DTEND:20260603T213000
-SUMMARY:Wednesday Swing Dance Classes
-LOCATION:West End Ballroom\, 2300 John Rolfe Pkwy\, Richmond\, VA 23233
-DESCRIPTION:Recurring weekly dance event at West End Ballroom. Wednesday Sw
- ing Dance Classes.\n\nClass • East Coast Swing\, Lindy Hop\n\nCost: See we
- bsite\n\nMore info: https://www.westendballroom.org/wed-swing
-URL:https://www.westendballroom.org/wed-swing
-STATUS:CONFIRMED
-END:VEVENT
-BEGIN:VEVENT
-UID:2026-06-10-1930-westendballroom-wednesdayswingdanceclass-8f5d4d@rvadance
-DTSTAMP:20260526T194929Z
-DTSTART:20260610T193000
-DTEND:20260610T213000
-SUMMARY:Wednesday Swing Dance Classes
-LOCATION:West End Ballroom\, 2300 John Rolfe Pkwy\, Richmond\, VA 23233
-DESCRIPTION:Recurring weekly dance event at West End Ballroom. Wednesday Sw
- ing Dance Classes.\n\nClass • East Coast Swing\, Lindy Hop\n\nCost: See we
- bsite\n\nMore info: https://www.westendballroom.org/wed-swing
-URL:https://www.westendballroom.org/wed-swing
-STATUS:CONFIRMED
-END:VEVENT
-BEGIN:VEVENT
-UID:2026-06-10-2000-rvaswing-lindy2cputtingitalltoget-2152f5@rvadance
-DTSTAMP:20260526T194929Z
-DTSTART:20260610T200000
-DTEND:20260610T220000
-SUMMARY:Lindy 2C: Putting It All Together
+UID:2027-01-05-2015-rvaswing-lindy2aswingoutsturns-c9972a@rvadance
+DTSTAMP:20261214T165958Z
+DTSTART;TZID=America/New_York:20270105T201500
+DTEND;TZID=America/New_York:20270105T221500
+SUMMARY:Lindy 2A: Swingouts & Turns
 LOCATION:RVA Swing\, 6114 Lakeside Ave Suite C\, Henrico\, VA 23228
-DESCRIPTION:Lindy 2C: Putting It All Together just added! 4 week continuing
- -level series Wednesdays at 8:15pm starting June 10th completion of Lindy 
- 2A & 2B required Class Info & Registration RVA Swing Special EventsJumpin'
-  at the Lakesideour monthly social danceSaturday May 30thbeginner lesson a
- t 7pm sha\n\nClass • Lindy Hop\, East Coast Swing\n\nCost: sliding scale $
- 5/$8/$10\n\nMore info: https://rvaswing.blogspot.com/p/lindy-2c.html
-URL:https://rvaswing.blogspot.com/p/lindy-2c.html
-STATUS:CONFIRMED
+DESCRIPTION:Lindy 2A: Swingouts & Turns 4 week continuing-level series Tues
+ days at 8:15pm starting Jan 5th completion of Intro to Swing: Lindy Hop re
+ quired Class Info & Registration\n\nClass • Lindy Hop\, East Coast Swing
+  • Beginner\n\nCost: See website\n\nMore info: https://rvaswing.blogspot
+ .com/p/lindy-two.html
+URL:https://rvaswing.blogspot.com/p/lindy-two.html
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-06-17-1930-westendballroom-wednesdayswingdanceclass-8f5d4d@rvadance
-DTSTAMP:20260526T194929Z
-DTSTART:20260617T193000
-DTEND:20260617T213000
-SUMMARY:Wednesday Swing Dance Classes
-LOCATION:West End Ballroom\, 2300 John Rolfe Pkwy\, Richmond\, VA 23233
-DESCRIPTION:Recurring weekly dance event at West End Ballroom. Wednesday Sw
- ing Dance Classes.\n\nClass • East Coast Swing\, Lindy Hop\n\nCost: See we
- bsite\n\nMore info: https://www.westendballroom.org/wed-swing
-URL:https://www.westendballroom.org/wed-swing
-STATUS:CONFIRMED
+UID:2027-01-07-2015-rvaswing-balboa2aturnstransitions-e3bdaa@rvadance
+DTSTAMP:20261214T165958Z
+DTSTART;TZID=America/New_York:20270107T201500
+DTEND;TZID=America/New_York:20270107T221500
+SUMMARY:Balboa 2A: Turns & Transitions
+LOCATION:RVA Swing\, 6114 Lakeside Ave Suite C\, Henrico\, VA 23228
+DESCRIPTION:Balboa 2A: Turns & Transitions 4 week continuing-level series T
+ hursdays at 8:15pm starting Jan 7th successful completion of Intro to Bal 
+ AND Bal-Swing Basics required (still struggling with footwork and basic fi
+ gures? Take the Intro again) Class Info & Registration\n\nClass • East C
+ oast Swing\, Lindy Hop • Intermediate\n\nCost: See website\n\nMore info:
+  https://rvaswing.blogspot.com/p/balboa-2.html
+URL:https://rvaswing.blogspot.com/p/balboa-2.html
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-27-2015-rvaswing-introtoswingdancinglindy-59ecce@rvadance
+DTSTAMP:20261214T165958Z
+DTSTART;TZID=America/New_York:20270127T201500
+DTEND;TZID=America/New_York:20270127T221500
+SUMMARY:Intro to Swing Dancing: Lindy Hop
+LOCATION:RVA Swing\, 6114 Lakeside Ave Suite C\, Henrico\, VA 23228
+DESCRIPTION:🌻Intro to Swing Dancing: Lindy Hop🌻 6 week beginner-level
+  partnered series Wednesdays at 8:15pm starting Jan 27th no dance experien
+ ce or partner needed Class Info & Registration\n\nClass • Lindy Hop\, Ea
+ st Coast Swing • Beginner\n\nCost: See website\n\nMore info: https://rva
+ swing.blogspot.com/p/swing-intro-series.html
+URL:https://rvaswing.blogspot.com/p/swing-intro-series.html
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-28-1900-rvaswing-introtoswingdancingbalbo-f15cd2@rvadance
+DTSTAMP:20261214T165958Z
+DTSTART;TZID=America/New_York:20270128T190000
+DTEND;TZID=America/New_York:20270128T210000
+SUMMARY:Intro to Swing Dancing: Balboa
+LOCATION:RVA Swing\, 6114 Lakeside Ave Suite C\, Henrico\, VA 23228
+DESCRIPTION:🌻Intro to Swing Dancing: Balboa 🌻 6 week beginner-level p
+ artnered series Thursdays at 7pm starting Jan 28th no dance experience or 
+ partner needed no dance experience or partner needed Class Info & Registra
+ tion\n\nClass • East Coast Swing\, Lindy Hop • Beginner\n\nCost: See w
+ ebsite\n\nMore info: https://rvaswing.blogspot.com/p/intro-to-swing-dancin
+ g.html
+URL:https://rvaswing.blogspot.com/p/intro-to-swing-dancing.html
 END:VEVENT
 END:VCALENDAR

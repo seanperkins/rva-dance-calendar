@@ -1,34 +1,48 @@
 const events = [];
-const currentYear = new Date().getFullYear();
+const now = new Date();
+const todayUtc = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
 
 const months = {
-  'january':'01','february':'02','march':'03','april':'04','may':'05','june':'06',
-  'july':'07','august':'08','september':'09','october':'10','november':'11','december':'12',
-  'jan':'01','feb':'02','mar':'03','apr':'04','jun':'06','jul':'07',
-  'aug':'08','sep':'09','oct':'10','nov':'11','dec':'12'
+  january: 1, february: 2, march: 3, april: 4, may: 5, june: 6,
+  july: 7, august: 8, september: 9, october: 10, november: 11, december: 12,
+  jan: 1, feb: 2, mar: 3, apr: 4, jun: 6, jul: 7,
+  aug: 8, sep: 9, sept: 9, oct: 10, nov: 11, dec: 12,
 };
+
+const MONTH_PAT = '(?:January|February|March|April|May|June|July|August|September|October|November|December|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sept?|Oct|Nov|Dec)';
 
 function parseTime(str) {
   if (!str) return null;
   const m = str.trim().match(/^(\d{1,2})(?::(\d{2}))?\s*(am|pm)$/i);
   if (!m) return null;
-  let h = parseInt(m[1]);
-  const min = m[2] ? parseInt(m[2]) : 0;
+  let h = parseInt(m[1], 10);
+  const min = m[2] ? parseInt(m[2], 10) : 0;
   const mer = m[3].toLowerCase();
   if (mer === 'pm' && h !== 12) h += 12;
   if (mer === 'am' && h === 12) h = 0;
-  return `${String(h).padStart(2,'0')}:${String(min).padStart(2,'0')}`;
+  return `${String(h).padStart(2, '0')}:${String(min).padStart(2, '0')}`;
 }
 
-function parseDate(str) {
+function inferYear(monthNum, dayNum, explicitYear, contextYear) {
+  if (explicitYear) return parseInt(explicitYear, 10);
+  if (contextYear) return contextYear;
+  const curYear = now.getFullYear();
+  const candidate = Date.UTC(curYear, monthNum - 1, dayNum);
+  // Roll forward to next year if the month/day is more than 30 days in the past.
+  const year = (todayUtc - candidate) > 30 * 86400000 ? curYear + 1 : curYear;
+  return year;
+}
+
+function parseDate(str, contextYear) {
   if (!str) return null;
-  const m = str.match(/(January|February|March|April|May|June|July|August|September|October|November|December)\s+(\d{1,2})(?:st|nd|rd|th)?(?:[,\s]+(\d{4}))?/i);
+  const re = new RegExp(`\\b(${MONTH_PAT})\\.?\\s+(\\d{1,2})(?:st|nd|rd|th)?(?:[,\\s]+(\\d{4}))?`, 'i');
+  const m = str.match(re);
   if (!m) return null;
   const mo = months[m[1].toLowerCase()];
   if (!mo) return null;
-  const day = String(parseInt(m[2])).padStart(2,'0');
-  const yr = m[3] || currentYear;
-  return `${yr}-${mo}-${day}`;
+  const day = parseInt(m[2], 10);
+  const yr = inferYear(mo, day, m[3], contextYear);
+  return `${yr}-${String(mo).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
 }
 
 function getEventTitle(div) {
@@ -56,8 +70,11 @@ function getEventTitle(div) {
   if (!isTitleSize) return null;
   if (div.querySelector('u')) return null;
   if (/yoga|burlesque|scarlet|jacqueline/i.test(text)) return null;
+  if (/^(?:january|february|march|april|may|june|july|august|september|october|november|december)\s+\d{4}\s+classes:?$/i.test(text)) {
+    return null;
+  }
 
-  return text.replace(/\s*just added!?\s*/gi, '').trim();
+  return text.replace(/\s*just added!?\s*/gi, '').replace(/🌻/g, '').trim();
 }
 
 let pageLocation = 'RVA Swing';
@@ -74,7 +91,7 @@ if (contactWidget) {
   for (let i = 0; i < lines.length; i++) {
     if (/\d{5}/.test(lines[i]) && /\d+\s+\w/.test(lines[i]) && /VA|Virginia/i.test(lines[i])) {
       pageAddress = lines[i];
-      if (i > 0 && lines[i-1].length > 2 && lines[i-1].length < 60) pageLocation = lines[i-1];
+      if (i > 0 && lines[i - 1].length > 2 && lines[i - 1].length < 60) pageLocation = lines[i - 1];
       break;
     }
   }
@@ -92,28 +109,43 @@ const postUrl = postTitleEl ? postTitleEl.href : defaults.sourceUrl;
 const allDivs = Array.from(postBody.querySelectorAll('div'));
 const sections = [];
 let cur = null;
+let headingYear = null;
 
 for (const div of allDivs) {
+  const rawText = div.textContent.replace(/\u00a0/g, ' ').trim();
+  const yrHeading = rawText.match(/\b(?:January|February|March|April|May|June|July|August|September|October|November|December)\s+(20\d{2})\s+classes/i);
+  if (yrHeading) {
+    headingYear = parseInt(yrHeading[1], 10);
+    if (cur) { sections.push(cur); cur = null; }
+    continue;
+  }
+  if (/classes\s*&\s*events\s*from\s*our\s*renters/i.test(rawText)) {
+    if (cur) { sections.push(cur); cur = null; }
+    break;
+  }
   const title = getEventTitle(div);
   if (title) {
     if (cur) sections.push(cur);
-    cur = { title, divs: [div] };
+    cur = { title, contextYear: headingYear, divs: [div] };
   } else if (cur) {
     cur.divs.push(div);
   }
 }
 if (cur) sections.push(cur);
 
+const startDateRe = new RegExp(`starting\\s+(?:(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)\\s+)?${MONTH_PAT}\\.?\\s+\\d{1,2}(?:st|nd|rd|th)?(?:[,\\s]+\\d{4})?`, 'i');
+const anyDateRe = new RegExp(`(?:(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday|Mon|Tue|Wed|Thu|Fri|Sat|Sun)\\s+)?${MONTH_PAT}\\.?\\s+\\d{1,2}(?:st|nd|rd|th)?(?:[,\\s]+\\d{4})?`, 'i');
+
 for (const section of sections) {
   try {
     const sectionText = section.divs.map(d => d.textContent).join('\n').replace(/\u00a0/g, ' ');
 
     let date = null;
-    const startM = sectionText.match(/starting\s+(?:(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)\s+)?(January|February|March|April|May|June|July|August|September|October|November|December)\s+\d{1,2}(?:st|nd|rd|th)?/i);
-    if (startM) date = parseDate(startM[0]);
+    const startM = sectionText.match(startDateRe);
+    if (startM) date = parseDate(startM[0], section.contextYear);
     if (!date) {
-      const dateM = sectionText.match(/(?:(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)\s+)?(January|February|March|April|May|June|July|August|September|October|November|December)\s+\d{1,2}(?:st|nd|rd|th)?/i);
-      if (dateM) date = parseDate(dateM[0]);
+      const dateM = sectionText.match(anyDateRe);
+      if (dateM) date = parseDate(dateM[0], section.contextYear);
     }
     if (!date) continue;
 
@@ -125,16 +157,18 @@ for (const section of sections) {
       const singleT = sectionText.match(/(?:at|from)\s+(\d{1,2}(?::\d{2})?\s*(?:am|pm))/i);
       if (singleT) startTime = parseTime(singleT[1]);
     }
+    if (!startTime) continue;
 
     let cost = 'See website';
     let costValue = null;
-    const costNums = Array.from(sectionText.matchAll(/\$(\d+(?:\.\d{2})?)/g)).map(function(m) { return parseFloat(m[1]); });
+    const costNums = Array.from(sectionText.matchAll(/\$(\d+(?:\.\d{2})?)/g)).map(m => parseFloat(m[1]));
     if (costNums.length > 0) {
-      costValue = Math.min.apply(null, costNums);
-      const unique = Array.from(new Set(costNums)).sort(function(a, b) { return a - b; });
+      costValue = Math.min(...costNums);
+      const unique = Array.from(new Set(costNums)).sort((a, b) => a - b);
       cost = unique.length > 1 ? 'sliding scale $' + unique.join('/$') : '$' + unique[0];
     } else if (/\bfree\b/i.test(sectionText)) {
-      cost = 'Free'; costValue = 0;
+      cost = 'Free';
+      costValue = 0;
     }
 
     let eventType = 'social';
@@ -143,15 +177,15 @@ for (const section of sections) {
 
     const fullText = section.title + ' ' + sectionText;
     const danceStyles = [];
-    if (/balboa/i.test(fullText)) danceStyles.push('east-coast-swing');
-    if (/lindy/i.test(fullText)) danceStyles.push('lindy-hop');
+    if (/balboa|shag/i.test(fullText)) danceStyles.push('east-coast-swing');
+    if (/lindy|jazz/i.test(fullText)) danceStyles.push('lindy-hop');
     if (!danceStyles.includes('lindy-hop') && /swing/i.test(fullText)) danceStyles.push('lindy-hop');
     if (danceStyles.includes('lindy-hop') && !danceStyles.includes('east-coast-swing')) danceStyles.push('east-coast-swing');
     if (danceStyles.length === 0) danceStyles.push('lindy-hop', 'east-coast-swing');
 
     let level = 'all-levels';
-    if (/\bbeginner\b/i.test(section.title)) level = 'beginner';
-    else if (/\b(?:intermediate|improver)\b/i.test(section.title + ' ' + sectionText.slice(0, 150))) level = 'intermediate';
+    if (/\b(?:beginner|intro)\b/i.test(section.title + ' ' + sectionText.slice(0, 120))) level = 'beginner';
+    else if (/\b(?:intermediate|improver|continuing)\b/i.test(section.title + ' ' + sectionText.slice(0, 150))) level = 'intermediate';
     else if (/\badvanced\b/i.test(section.title)) level = 'advanced';
 
     let eventUrl = postUrl || defaults.sourceUrl;
@@ -164,35 +198,39 @@ for (const section of sections) {
     }
     if (!eventUrl) eventUrl = defaults.sourceUrl;
 
-    const recurring = /every\s+(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday)|\bweekly\b/i.test(sectionText);
+    let recurring = false;
     let recurringSchedule = null;
-    if (recurring) {
-      const dayM = sectionText.match(/every\s+(monday|tuesday|wednesday|thursday|friday|saturday|sunday)/i);
-      if (dayM) recurringSchedule = 'every-' + dayM[1].toLowerCase();
+    const dayPlural = sectionText.match(/\b(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)s\s+at\b/i);
+    const everyDay = sectionText.match(/every\s+(monday|tuesday|wednesday|thursday|friday|saturday|sunday)/i);
+    if (everyDay) {
+      recurring = true;
+      recurringSchedule = 'every-' + everyDay[1].toLowerCase();
+    } else if (dayPlural && /\b(?:4|6)\s*week\s+series\b/i.test(sectionText)) {
+      recurring = false;
     }
 
     events.push({
       source: defaults.source,
       sourceUrl: defaults.sourceUrl,
       title: section.title,
-      date: date,
-      startTime: startTime,
-      endTime: endTime,
-      location: location,
-      address: address,
-      cost: cost,
-      costValue: costValue,
+      date,
+      startTime,
+      endTime,
+      location,
+      address,
+      cost,
+      costValue,
       url: eventUrl,
       description: sectionText.slice(0, 300).trim().replace(/\s+/g, ' '),
-      danceStyles: danceStyles,
-      eventType: eventType,
-      level: level,
+      danceStyles,
+      eventType,
+      level,
       status: 'confirmed',
       registrationStatus: 'available',
-      recurring: recurring,
-      recurringSchedule: recurringSchedule
+      recurring,
+      recurringSchedule,
     });
-  } catch(e) {
+  } catch (e) {
     // skip malformed section
   }
 }

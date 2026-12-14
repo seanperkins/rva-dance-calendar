@@ -3,7 +3,7 @@
     "source": "rigbysjig",
     "sourceUrl": "https://rigbysjig.com/pages/calendar.php",
     "title": "$5 Dance Party",
-    "date": "2026-05-28",
+    "date": "2026-12-17",
     "startTime": "19:30",
     "endTime": "21:00",
     "location": "Rigby's Jig Dance Studio",
@@ -20,13 +20,14 @@
     "status": "confirmed",
     "registrationStatus": "unknown",
     "recurring": true,
-    "recurringSchedule": "every-thursday"
+    "recurringSchedule": "every-thursday",
+    "endDate": null
   },
   {
     "source": "rigbysjig",
     "sourceUrl": "https://rigbysjig.com/pages/calendar.php",
     "title": "$5 Dance Party",
-    "date": "2026-06-04",
+    "date": "2026-12-24",
     "startTime": "19:30",
     "endTime": "21:00",
     "location": "Rigby's Jig Dance Studio",
@@ -43,13 +44,14 @@
     "status": "confirmed",
     "registrationStatus": "unknown",
     "recurring": true,
-    "recurringSchedule": "every-thursday"
+    "recurringSchedule": "every-thursday",
+    "endDate": null
   },
   {
     "source": "rigbysjig",
     "sourceUrl": "https://rigbysjig.com/pages/calendar.php",
     "title": "$5 Dance Party",
-    "date": "2026-06-11",
+    "date": "2026-12-31",
     "startTime": "19:30",
     "endTime": "21:00",
     "location": "Rigby's Jig Dance Studio",
@@ -66,13 +68,14 @@
     "status": "confirmed",
     "registrationStatus": "unknown",
     "recurring": true,
-    "recurringSchedule": "every-thursday"
+    "recurringSchedule": "every-thursday",
+    "endDate": null
   },
   {
     "source": "rigbysjig",
     "sourceUrl": "https://rigbysjig.com/pages/calendar.php",
     "title": "$5 Dance Party",
-    "date": "2026-06-18",
+    "date": "2027-01-07",
     "startTime": "19:30",
     "endTime": "21:00",
     "location": "Rigby's Jig Dance Studio",
@@ -89,6 +92,7 @@
     "status": "confirmed",
     "registrationStatus": "unknown",
     "recurring": true,
-    "recurringSchedule": "every-thursday"
+    "recurringSchedule": "every-thursday",
+    "endDate": null
   }
 ]

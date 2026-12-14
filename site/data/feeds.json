@@ -3,37 +3,37 @@
     "slug": null,
     "name": "All events",
     "file": "calendar.ics",
-    "count": 51
+    "count": 77
   },
   {
     "slug": "latin",
     "name": "Latin (Salsa + Bachata + Kizomba + Zouk)",
     "file": "calendar-latin.ics",
-    "count": 26
+    "count": 8
   },
   {
     "slug": "swing",
     "name": "Swing (Lindy + ECS + WCS + Blues)",
     "file": "calendar-swing.ics",
-    "count": 20
+    "count": 15
   },
   {
     "slug": "ballroom",
     "name": "Ballroom + Tango",
     "file": "calendar-ballroom.ics",
-    "count": 16
+    "count": 28
   },
   {
     "slug": "country",
     "name": "Country (Two-Step + Line + Carolina Shag)",
     "file": "calendar-country.ics",
-    "count": 4
+    "count": 10
   },
   {
     "slug": "salsa",
     "name": "Salsa only",
     "file": "calendar-salsa.ics",
-    "count": 26
+    "count": 8
   },
   {
     "slug": "bachata",
@@ -57,19 +57,19 @@
     "slug": "lindy-hop",
     "name": "Lindy Hop only",
     "file": "calendar-lindy-hop.ics",
-    "count": 8
+    "count": 7
   },
   {
     "slug": "east-coast-swing",
     "name": "East Coast Swing only",
     "file": "calendar-east-coast-swing.ics",
-    "count": 20
+    "count": 11
   },
   {
     "slug": "west-coast-swing",
     "name": "West Coast Swing only",
     "file": "calendar-west-coast-swing.ics",
-    "count": 0
+    "count": 4
   },
   {
     "slug": "blues",
@@ -87,19 +87,19 @@
     "slug": "contra",
     "name": "Contra only",
     "file": "calendar-contra.ics",
-    "count": 9
+    "count": 8
   },
   {
     "slug": "two-step",
     "name": "Two-Step only",
     "file": "calendar-two-step.ics",
-    "count": 0
+    "count": 5
   },
   {
     "slug": "line-dancing",
     "name": "Line Dancing only",
     "file": "calendar-line-dancing.ics",
-    "count": 4
+    "count": 6
   },
   {
     "slug": "carolina-shag",
@@ -117,7 +117,7 @@
     "slug": "hustle",
     "name": "Hustle only",
     "file": "calendar-hustle.ics",
-    "count": 0
+    "count": 4
   },
   {
     "slug": "fusion",

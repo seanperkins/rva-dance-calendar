@@ -2,11 +2,11 @@
   {
     "id": "dancespace",
     "name": "The Dance Space",
-    "startUrl": "https://sites.google.com/view/thedancespace/calendar",
+    "startUrl": "https://sites.google.com/view/thedancespace/home",
     "navigation": [
       {
         "action": "goto",
-        "url": "https://sites.google.com/view/thedancespace/calendar"
+        "url": "https://sites.google.com/view/thedancespace/home"
       }
     ],
     "pageType": "list",
@@ -18,7 +18,7 @@
     "defaultLocation": "The Dance Space",
     "defaultAddress": "6004 West Broad St, Richmond, VA 23230",
     "bestEffort": false,
-    "lastLearned": "2026-05-26T10:38:35"
+    "lastLearned": "2026-12-14T16:58:00Z"
   },
   {
     "id": "rvaswing",
@@ -80,7 +80,7 @@
     ],
     "defaultLocation": null,
     "defaultAddress": null,
-    "bestEffort": false,
+    "bestEffort": true,
     "lastLearned": "2026-03-24"
   },
   {
@@ -107,11 +107,15 @@
   {
     "id": "arthurmurray",
     "name": "Arthur Murray Richmond",
-    "startUrl": "https://arthurmurrayrichmond.com/event-calendar/",
+    "startUrl": "https://arthurmurrayrichmond.com/events.php",
     "navigation": [
       {
         "action": "goto",
-        "url": "https://arthurmurrayrichmond.com/event-calendar/"
+        "url": "https://arthurmurrayrichmond.com/events.php"
+      },
+      {
+        "action": "wait",
+        "selector": ".events-list .event-item-wrap"
       }
     ],
     "pageType": "list",
@@ -123,7 +127,7 @@
     "defaultLocation": "Arthur Murray Richmond",
     "defaultAddress": "3983 Deep Rock Rd, Richmond, VA 23233",
     "bestEffort": false,
-    "lastLearned": "2026-05-26"
+    "lastLearned": "2026-12-14T16:58:00Z"
   },
   {
     "id": "rigbysjig",
@@ -165,7 +169,7 @@
     ],
     "defaultLocation": "The Park RVA",
     "defaultAddress": "1407 Cummings Drive, Richmond, VA 23220",
-    "bestEffort": false,
+    "bestEffort": true,
     "lastLearned": "2026-05-26"
   },
   {
