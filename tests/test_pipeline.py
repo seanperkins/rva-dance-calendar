@@ -9,6 +9,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest import mock
 from dataclasses import replace
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
@@ -208,7 +209,8 @@ class PipelineTests(TempProject):
                            scrape=lambda source: rows)
 
         self.assertEqual(code, 0)
-        self.assertEqual(read_events(self.data / "sources" / "dancespace.json"), rows)
+        saved = read_events(self.data / "sources" / "dancespace.json")
+        self.assertEqual([{k: v for k, v in row.items() if k != "endDate"} for row in saved], rows)
         self.assertEqual(len(merge_snapshots(self.config, SOURCES)), 2)
 
     def test_scrape_shim_fails_when_every_source_fails(self):
@@ -400,15 +402,115 @@ class UpdateScriptTests(TempProject):
         self.assertNotIn("auto-repair", self.git("log", "-1", "--format=%s"))
         self.assertFalse(self.notices.exists())
 
-    def test_failed_run_notifies_and_keeps_data_uncommitted(self):
+    def test_failed_run_notifies_and_keeps_data_and_local_drafts_uncommitted(self):
+        (self.root / "scripts" / "extractors" / "local-draft.js").write_text("local draft")
         result = self.update("echo x >> site/data/events.json\n"
                              "echo '// fixed' >> scripts/extractors/tadams.js\nexit 1")
 
         self.assertEqual(result.returncode, 1)
-        self.assertEqual(self.git("show", "--name-only", "--format=", "HEAD").split(),
-                         ["scripts/extractors/tadams.js"])
+        self.assertEqual(self.git("log", "--oneline", "origin/main").splitlines().__len__(), 1)
+        self.assertIn("local-draft.js", self.git("status", "--porcelain"))
         self.assertIn("site/data/events.json", self.git("status", "--porcelain"))
         self.assertIn("Update failed", self.notices.read_text(encoding="utf-8"))
+
+    def test_overlapping_updates_are_rejected_by_lock(self):
+        lock_dir = self.root / ".cache" / "update.lock"
+        lock_dir.mkdir(parents=True, exist_ok=True)
+        (lock_dir / "pid").write_text(f"{os.getpid()}\n", encoding="utf-8")
+        result = self.update("echo x >> site/data/events.json")
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("another update holds", result.stdout + result.stderr)
+
+    def test_stranded_commit_is_pushed_on_clean_retry(self):
+        hook = self.remote / "hooks" / "pre-receive"
+        hook.write_text("#!/bin/bash\nexit 1\n", encoding="utf-8")
+        hook.chmod(0o755)
+        first = self.update("echo x >> site/data/events.json")
+        self.assertNotEqual(first.returncode, 0)
+        hook.unlink()
+        retry = self.update("exit 0")
+        self.assertEqual(retry.returncode, 0, retry.stdout + retry.stderr)
+        self.assertEqual(self.git("rev-list", "--count", "origin/main..HEAD").strip(), "0")
+
+    def test_scrape_and_merge_enforce_regression_guard_and_atomic_snapshot(self):
+        import scrape as scrape_mod
+        import merge as merge_mod
+        from rva_calendar_core.cache import ScraperCache
+
+        config = replace(CONFIG, root=self.root)
+        source_file = self.root / "site" / "data" / "sources" / "dancespace.json"
+        source_file.parent.mkdir(parents=True, exist_ok=True)
+        six = [
+            make_event(
+                "dancespace", date.today() + timedelta(days=5 + i),
+                title=f"Class {i}", startTime=f"{10 + i:02d}:00", endTime=f"{12 + i:02d}:00",
+            )
+            for i in range(6)
+        ]
+        source_file.write_text(json.dumps(six), encoding="utf-8")
+        events_file = self.root / "site" / "data" / "events.json"
+        events_file.write_text(
+            json.dumps({"lastUpdated": "2026-12-14T12:00:00Z", "events": six}),
+            encoding="utf-8",
+        )
+        cache = ScraperCache(self.root / ".cache" / "scraper_cache.json")
+        cache.set("dancespace", six, url="https://sites.google.com/view/thedancespace/calendar")
+
+        # 6 -> 1 drop rejected by scrape.py regression guard
+        rc = scrape_mod.main(["--source", "dancespace"], config=config,
+                             scrape=lambda s: [six[0]])
+        self.assertEqual(rc, 1)
+        self.assertEqual(len(json.loads(source_file.read_text())), 6)
+
+        # Mid-batch cache write failure rolls back snapshot cleanly
+        real_replace = os.replace
+        swaps = [0]
+
+        def fail_second(src, dst):
+            swaps[0] += 1
+            if swaps[0] == 2:
+                raise OSError("disk full")
+            return real_replace(src, dst)
+
+        four = six[:4]
+        with mock.patch("rva_calendar_core.cache.os.replace", side_effect=fail_second):
+            with self.assertRaises(OSError):
+                scrape_mod.main(["--source", "dancespace"], config=config,
+                                scrape=lambda s: four)
+        self.assertEqual(len(json.loads(source_file.read_text())), 6)
+
+        # Standalone merge.py rejects 6 -> 1 drop against active events.json
+        source_file.write_text(json.dumps([six[0]]), encoding="utf-8")
+        self.assertEqual(merge_mod.main([], config=config), 1)
+        self.assertEqual(len(json.loads(events_file.read_text())["events"]), 6)
+
+    def test_single_event_ics_handles_cancelled_overnight_and_octet_folding(self):
+        app_js = (ROOT / "site" / "app.js").read_text(encoding="utf-8")
+        fn_block = re.search(
+            r"  function safeHref\(url\) \{.*?\n  function buildGoogleCalUrl\(event\) \{.*?\n  \}\n",
+            app_js, re.S,
+        )
+        self.assertIsNotNone(fn_block)
+        ev = {
+            "source": "tadams", "title": "É" * 50, "date": "2027-01-03",
+            "startTime": "23:00", "endTime": "01:00", "status": "cancelled",
+            "location": "Hall", "address": "1 Main St, Richmond, VA 23220",
+            "url": "https://tadamsva.org/e",
+        }
+        script = (
+            f"{fn_block[0]}\n"
+            f"const ev = {json.dumps(ev)};\n"
+            "const ics = buildSingleEventICS(ev);\n"
+            "const gcal = buildGoogleCalUrl(ev);\n"
+            "console.log(JSON.stringify({ics, gcal}));\n"
+        )
+        res = subprocess.run(["node", "-e", script], capture_output=True, text=True, check=True)
+        out = json.loads(res.stdout)
+        self.assertIn("STATUS:CANCELLED\r\n", out["ics"])
+        self.assertIn("DTEND;TZID=America/New_York:20270104T010000\r\n", out["ics"])
+        for line in out["ics"].split("\r\n"):
+            self.assertLessEqual(len(line.encode("utf-8")), 75)
+        self.assertIn("20270103T230000%2F20270104T010000", out["gcal"])
 
 
 class SiteTests(unittest.TestCase):

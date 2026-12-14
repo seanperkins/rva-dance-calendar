@@ -1,5 +1,5 @@
 #!/bin/bash
-# Failure-only macOS notifications for RVA Dance update jobs.
+# macOS notifications for RVA Dance update jobs.
 # Source this file then call: notify_error "Title" "Message" "/path/to/log"
 
 notify_error() {

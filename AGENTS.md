@@ -2,24 +2,26 @@
 
 ## Project Description
 
-RVA Dance Calendar is a static site that aggregates social dance events across Richmond, VA into a single filterable calendar. It uses Claude CLI with Playwright MCP to scrape 8 venue and aggregator websites, normalize events into a standard JSON schema, and serve the result via GitHub Pages. The frontend is zero-build vanilla HTML/CSS/JS with no frameworks or bundlers.
+RVA Dance Calendar is a static site that aggregates social dance events across Richmond, VA into a single filterable calendar. The scripts under `scripts/` are thin shims over `rva_calendar_core` (resolved from `RVA_CALENDAR_CORE_PATH`, an installed package, or the sibling `../rva-arts-hub` checkout), running per-source Playwright JS extractors with a gated Claude repair loop and serving zero-build vanilla HTML/CSS/JS on GitHub Pages.
 
 ## Architecture
 
 ```
-Claude CLI + Playwright MCP  -->  per-source JSON files  -->  merge.py  -->  events.json  -->  Static Site (GitHub Pages)
+Playwright + JS extractors (rva_calendar_core)  -->  site/data/sources/*.json  -->  events.json + 21 ICS + RSS + health.json  -->  GitHub Pages
 ```
 
-- **Scraping**: Claude CLI reads `scripts/scrape-prompt.md` and uses Playwright MCP to visit each source URL, extracting events into per-source JSON files under `site/data/sources/`.
-- **Validation**: `scripts/validate.sh` checks syntax (jq), schema (required fields, enums, date validity, ZIP codes, URL allowlists), and regression (event count drops).
-- **Merge**: `scripts/merge.py` merges all source files, deduplicates using a deterministic composite key, projects recurring events 4 weeks out, prunes past events, and writes `site/data/events.json`.
+- **Shared engine**: `scripts/*.py` and `scripts/validate.sh` are thin shims over `rva_calendar_core` in the sibling `rva-arts-hub` checkout (or `RVA_CALENDAR_CORE_PATH`). Scripts exit non-zero if the core is unavailable.
+- **Scraping**: `scripts/run_pipeline.py` (or `scripts/scrape.py`) runs `PlaywrightJsDriver` over `scripts/sources.json` and `scripts/extractors/*.js`, writing validated snapshots under `site/data/sources/`.
+- **Validation**: `scripts/validate.sh` delegates to `scripts/validate.py` -> `rva_calendar_core.validate` (JSON syntax, schema, enums, Richmond geo check, `allowedDomains`, and active-window 50% regression guard).
+- **Merge & Feeds**: `rva_calendar_core` deduplicates, projects recurring events 4 weeks out, prunes ended events in UTC, writes `site/data/events.json`, 21 ICS feeds (`DANCE_FEEDS` in `scripts/calendar_config.py`), `feed.rss`, `venues.json`, and `health.json`.
 - **Serving**: GitHub Pages serves the `site/` directory. No build step.
 
 ## Prerequisites
 
-- **Python 3** (ships with macOS)
-- **jq** (`brew install jq`)
-- **Claude CLI** with Playwright MCP configured
+- **Python 3** (with `.venv` containing `playwright`)
+- **`rva_calendar_core`** (sibling `../rva-arts-hub` checkout or `RVA_CALENDAR_CORE_PATH`)
+- **`node`** (fail-closed `node --check` gate for extractor repair)
+- **Claude CLI** (for self-healing extractor repair)
 
 ## Key Commands
 
@@ -45,9 +47,9 @@ rva-dance-calendar/
 ├── AGENTS.md                    # This file — project instructions
 ├── scripts/
 │   ├── scrape-prompt.md         # Scraping instructions for Claude CLI
-│   ├── update.sh                # Orchestrator: scrape -> validate -> merge -> commit -> push
-│   ├── validate.sh              # Schema + regression validation (bash + jq + date)
-│   └── merge.py                 # Merge, dedup, projection, pruning (Python 3)
+│   ├── update.sh                # Serialized orchestrator: run_pipeline.py -> commit -> push
+│   ├── validate.sh              # Thin wrapper calling scripts/validate.py (rva_calendar_core)
+│   └── merge.py                 # Thin shim delegating to rva_calendar_core merge + guard
 ├── site/
 │   ├── index.html               # Main page
 │   ├── app.js                   # Frontend rendering and filtering
@@ -88,7 +90,7 @@ No frameworks, no bundlers, no build step. All frontend code is plain HTML, CSS,
 - This applies to every `<a>` element that links to an external site.
 
 ### Deterministic Data Processing
-- Deduplication, recurring event projection, and past-event pruning are all done in `merge.py` (deterministic Python code).
+- Deduplication, recurring event projection, and past-event pruning all live in `rva_calendar_core` (deterministic Python, invoked via `scripts/run_pipeline.py` and `scripts/merge.py`).
 - The LLM (Claude) is NEVER involved in dedup or projection. Claude's only job is scraping and extracting what is on the page.
 - This separation is intentional — LLM output is non-deterministic and must not be trusted for data pipeline logic.
 
@@ -100,7 +102,7 @@ No frameworks, no bundlers, no build step. All frontend code is plain HTML, CSS,
 
 ## Pipeline Safety
 
-- **Atomic writes**: Scraper writes to `.tmp.json`, validation promotes to `.json`. A failed scrape never overwrites good data.
+- **Atomic writes**: `rva_calendar_core.cache.atomic_write_batch` stages every file in its target directory and swaps under a fenced lock with rollback on error. A failed scrape never overwrites good data.
 - **Partial failure tolerance**: If one source fails, the previous version of that source file is kept. The merge always uses the latest valid file for each source.
 - **Regression guard**: Validation aborts if total event count drops by more than 50%.
 - **URL allowlists**: Each source has an allowed domain list. Events with non-matching URLs are rejected during validation.

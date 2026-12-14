@@ -336,26 +336,57 @@
   // --- Per-event "Add to calendar" helpers ---
   function escapeICS(s) {
     if (!s) return '';
-    return s.replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\n/g, '\\n');
+    return String(s)
+      .replace(/\r\n?/g, '\n')
+      .replace(/[\x00-\x08\x0b-\x1f\x7f\u0085\u2028\u2029]/g, '')
+      .replace(/\\/g, '\\\\')
+      .replace(/;/g, '\\;')
+      .replace(/,/g, '\\,')
+      .replace(/\n/g, '\\n');
   }
 
   function foldICSLine(line) {
-    var max = 75;
-    if (line.length <= max) return line;
-    var out = line.slice(0, max);
-    var pos = max;
-    while (pos < line.length) {
-      out += '\r\n ' + line.slice(pos, pos + max - 1);
-      pos += max - 1;
+    var encoder = new TextEncoder();
+    var chunks = [];
+    var current = '';
+    var bytes = 0;
+    for (var ch of String(line)) {
+      var width = encoder.encode(ch).length;
+      var limit = chunks.length === 0 ? 75 : 74;
+      if (bytes + width > limit && current.length > 0) {
+        chunks.push(current);
+        current = '';
+        bytes = 0;
+      }
+      current += ch;
+      bytes += width;
     }
-    return out;
+    chunks.push(current);
+    return chunks.join('\r\n ');
   }
 
-  function addHoursToTime(t, h) {
-    if (!t) return null;
-    var parts = t.split(':');
-    var hr = (parseInt(parts[0], 10) + h) % 24;
-    return String(hr).padStart(2, '0') + ':' + parts[1];
+  function nextDay(dateStr) {
+    var d = new Date(dateStr + 'T12:00:00Z');
+    d.setUTCDate(d.getUTCDate() + 1);
+    return d.toISOString().split('T')[0];
+  }
+
+  function resolveEndDateTime(event) {
+    var start = event.startTime;
+    var endDate = event.endDate || event.date;
+    var endTime = event.endTime;
+    if (!endTime) {
+      var parts = start.split(':');
+      var totalMin = parseInt(parts[0], 10) * 60 + parseInt(parts[1], 10) + 120;
+      if (totalMin >= 1440) {
+        endDate = nextDay(endDate);
+        totalMin -= 1440;
+      }
+      endTime = String(Math.floor(totalMin / 60)).padStart(2, '0') + ':' + String(totalMin % 60).padStart(2, '0');
+    } else if (!event.endDate && endTime <= start) {
+      endDate = nextDay(event.date);
+    }
+    return { date: endDate, time: endTime };
   }
 
   function eventUID(event) {
@@ -368,6 +399,8 @@
   function buildSingleEventICS(event) {
     var dateOnly = !event.startTime;
     var fmtDate = function (d) { return d.replace(/-/g, ''); };
+    var summary = (event.status === 'cancelled' ? '[CANCELLED] ' : '') + (event.title || '');
+    var statusValue = event.status === 'cancelled' ? 'CANCELLED' : (event.status === 'projected' ? 'TENTATIVE' : 'CONFIRMED');
     var lines = [
       'BEGIN:VCALENDAR',
       'VERSION:2.0',
@@ -380,17 +413,15 @@
     ];
 
     if (!dateOnly) {
-      var endTime = event.endTime || addHoursToTime(event.startTime, 2) || event.startTime;
-      lines.push('DTSTART:' + fmtDate(event.date) + 'T' + event.startTime.replace(':', '') + '00');
-      lines.push('DTEND:' + fmtDate(event.date) + 'T' + endTime.replace(':', '') + '00');
+      var end = resolveEndDateTime(event);
+      lines.push('DTSTART;TZID=America/New_York:' + fmtDate(event.date) + 'T' + event.startTime.replace(':', '') + '00');
+      lines.push('DTEND;TZID=America/New_York:' + fmtDate(end.date) + 'T' + end.time.replace(':', '') + '00');
     } else {
-      var endDate = new Date(event.date + 'T12:00:00');
-      endDate.setDate(endDate.getDate() + 1);
       lines.push('DTSTART;VALUE=DATE:' + fmtDate(event.date));
-      lines.push('DTEND;VALUE=DATE:' + endDate.toISOString().split('T')[0].replace(/-/g, ''));
+      lines.push('DTEND;VALUE=DATE:' + fmtDate(nextDay(event.endDate || event.date)));
     }
 
-    lines.push(foldICSLine('SUMMARY:' + escapeICS(event.title)));
+    lines.push(foldICSLine('SUMMARY:' + escapeICS(summary)));
 
     var location = event.location || '';
     if (event.address) location = location ? location + ', ' + event.address : event.address;
@@ -404,8 +435,8 @@
     if (descParts.length) {
       lines.push(foldICSLine('DESCRIPTION:' + descParts.map(escapeICS).join(escapeICS('\n\n'))));
     }
-    if (link) lines.push('URL:' + link);
-    lines.push('STATUS:' + (event.status === 'projected' ? 'TENTATIVE' : 'CONFIRMED'));
+    if (link) lines.push(foldICSLine('URL:' + link));
+    lines.push('STATUS:' + statusValue);
     lines.push('END:VEVENT');
     lines.push('END:VCALENDAR');
     return lines.join('\r\n') + '\r\n';
@@ -419,13 +450,11 @@
     var start, end;
     if (event.startTime) {
       start = fmt(event.date, event.startTime);
-      var endTime = event.endTime || addHoursToTime(event.startTime, 2) || event.startTime;
-      end = fmt(event.date, endTime);
+      var endInfo = resolveEndDateTime(event);
+      end = fmt(endInfo.date, endInfo.time);
     } else {
       start = event.date.replace(/-/g, '');
-      var endDate = new Date(event.date + 'T12:00:00');
-      endDate.setDate(endDate.getDate() + 1);
-      end = endDate.toISOString().split('T')[0].replace(/-/g, '');
+      end = nextDay(event.endDate || event.date).replace(/-/g, '');
     }
 
     var location = event.location || '';
@@ -439,7 +468,7 @@
 
     var params = new URLSearchParams({
       action: 'TEMPLATE',
-      text: event.title || 'Event',
+      text: (event.status === 'cancelled' ? '[CANCELLED] ' : '') + (event.title || 'Event'),
       dates: start + '/' + end,
       details: details,
       location: location,

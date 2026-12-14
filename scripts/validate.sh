@@ -12,10 +12,6 @@ if [[ $# -lt 1 || $# -gt 2 ]]; then
   echo "Usage: $0 <json-file> [previous-events.json]" >&2
   exit 1
 fi
-if [[ ! -f "$1" ]]; then
-  echo "ERROR: File not found: $1" >&2
-  exit 1
-fi
 
 args=("$1")
 if [[ -n "${2:-}" ]]; then
@@ -26,4 +22,4 @@ if [[ -n "${2:-}" ]]; then
   fi
 fi
 
-exec "$PYTHON_BIN" "$SCRIPT_DIR/validate.py" --profile dance --require-array --strict "${args[@]}"
+exec "$PYTHON_BIN" "$SCRIPT_DIR/validate.py" --require-array --strict "${args[@]}"

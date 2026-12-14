@@ -4,7 +4,7 @@ A filterable calendar of social dance events around Richmond, Virginia.
 
 **Live site:** https://seanperkins.github.io/rva-dance-calendar/
 
-**Subscribe (ICS feed):** https://seanperkins.github.io/rva-dance-calendar/data/calendar.ics — works with Apple Calendar, Google Calendar, Outlook, and Fantastical. The site has Subscribe / Copy URL buttons at the top, plus a picker for filtered feeds (Latin, Swing, Ballroom, Contra, plus per-style feeds like Salsa or Lindy Hop). See `scripts/generate_ics.py` for the full list — add a row to `FEEDS` to introduce a new bundle.
+**Subscribe (ICS feed):** https://seanperkins.github.io/rva-dance-calendar/data/calendar.ics — works with Apple Calendar, Google Calendar, Outlook, and Fantastical. The site has Subscribe / Copy URL buttons at the top, plus a picker for filtered feeds (Latin, Swing, Ballroom, Contra, plus per-style feeds like Salsa or Lindy Hop). See `DANCE_FEEDS` in `scripts/calendar_config.py` for the full list — add a `FeedSpec` row there to introduce a new bundle.
 
 **RSS feed:** https://seanperkins.github.io/rva-dance-calendar/data/feed.rss — one item per upcoming event, sorted by date. Useful for feed readers (NetNewsWire, Feedly, Miniflux, etc.).
 
@@ -18,16 +18,10 @@ HTML, CSS, and JavaScript served from GitHub Pages.
 Playwright + JS extractors  →  per-source JSON  →  merge.py  →  events.json  →  GitHub Pages
 ```
 
-- `scripts/scrape.py` drives a headless browser through each source defined in
-  `scripts/sources.json`, running a per-source JS extractor against the page.
-- When an extractor fails, a self-healing repair loop asks Claude Sonnet to
-  patch it (with a `node --check` guard so prose responses can't corrupt the
-  extractor file).
-- `scripts/learn-source.py` bootstraps a new source: visits the URL, asks
-  Claude to design a navigation plan and extractor, and writes both into
-  `scripts/extractors/` and `sources.json`.
-- `scripts/merge.py` deduplicates, projects recurring events four weeks
-  forward, prunes the past, and writes `site/data/events.json`.
+- The scripts under `scripts/` are thin shims over `rva_calendar_core` in the sibling `rva-arts-hub` checkout (or `RVA_CALENDAR_CORE_PATH` / installed package).
+- `scripts/scrape.py` and `scripts/run_pipeline.py` drive headless Playwright through each source in `scripts/sources.json`, running per-source JS extractors with a gated Claude Sonnet self-healing repair loop (`node --check` + static deny-list + `page.route` containment).
+- `scripts/learn-source.py` bootstraps a new source: visits the URL, asks Claude to design a navigation plan and extractor, and writes both into `scripts/extractors/` and `sources.json`.
+- `scripts/merge.py` delegates to `rva_calendar_core` to deduplicate, project recurring events four weeks forward, prune ended events in UTC, enforce the active-window 50% regression guard, and write `site/data/events.json`.
 
 ## Local development
 
@@ -45,8 +39,7 @@ cd site && python -m http.server 8000
 .venv/bin/python scripts/learn-source.py "<url>" --id <slug> --name "<display>"
 ```
 
-Requires Python 3, `jq`, `node` (for the extractor syntax check), the Claude
-CLI, and a Python venv with `playwright` installed.
+Requires Python 3, `rva_calendar_core` (sibling `../rva-arts-hub` checkout or `RVA_CALENDAR_CORE_PATH`), `node` (for the extractor syntax check), the Claude CLI, and a Python venv with `playwright` installed.
 
 ## Adding a venue
 
