@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Run the pipeline, then commit and push data and any newly auto-repaired extractors.
+# Run the pipeline, then commit and push generated data and any verified auto-repaired extractors.
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
@@ -50,9 +50,18 @@ if ! command -v claude &>/dev/null; then
   log "WARNING: 'claude' CLI not found — self-healing repair will not work"
 fi
 
-# Capture clean tracked repairable files + digests before the run so pre-existing local edits are never swept in.
-before_clean_snap="$(python3 -c '
-import hashlib, subprocess
+# Capture eligible tracked repairable files + digests before the run.
+# Files are eligible if clean in git OR if their current digest still matches a prior pending auto-repair.
+before_eligible_snap="$(python3 -c '
+import hashlib, os, subprocess, sys
+pending_path = sys.argv[1]
+pending = {}
+if os.path.exists(pending_path):
+    for line in open(pending_path, encoding="utf-8"):
+        line = line.rstrip("\n")
+        if "\t" in line:
+            rel, digest = line.split("\t", 1)
+            pending[rel] = digest
 dirty = set(
     line[3:] for line in subprocess.check_output(
         ["git", "status", "--porcelain", "--", "scripts/extractors", "scripts/sources.json"], text=True
@@ -61,19 +70,17 @@ dirty = set(
 for rel in sorted(subprocess.check_output(
     ["git", "ls-files", "scripts/extractors", "scripts/sources.json"], text=True
 ).splitlines()):
-    if rel in dirty:
+    if not os.path.isfile(rel):
         continue
-    try:
-        digest = hashlib.sha256(open(rel, "rb").read()).hexdigest()
-    except OSError:
-        continue
-    print(f"{rel}\t{digest}")
-')"
+    digest = hashlib.sha256(open(rel, "rb").read()).hexdigest()
+    if rel not in dirty or pending.get(rel) == digest:
+        print(f"{rel}\t{digest}")
+' "$PENDING_REPAIRS_FILE")"
 
 status=0
 "$PYTHON_BIN" "$SCRIPT_DIR/run_pipeline.py" 2>&1 | tee -a "$LOG_FILE" || status=$?
 
-# Record exact post-repair SHA-256 digests for previously clean files modified by the pipeline (even if pipeline exited non-zero).
+# Record exact post-repair SHA-256 digests for eligible files modified by the pipeline (even on failure).
 python3 -c '
 import hashlib, os, sys
 before = {}
@@ -101,15 +108,41 @@ if changed:
     with open(pending_path, "w", encoding="utf-8") as fh:
         for rel in sorted(pending):
             fh.write(f"{rel}\t{pending[rel]}\n")
-' "$before_clean_snap" "$PENDING_REPAIRS_FILE"
+' "$before_eligible_snap" "$PENDING_REPAIRS_FILE"
 
 if [[ $status -ne 0 ]]; then
   log "ERROR: pipeline failed (exit $status)"
   exit "$status"
 fi
 
-paths=(site/data)
-message="Update events $(date +%Y-%m-%d)"
+# Build explicit list of known generated site/data outputs (never sweeping unrelated files like notes.txt).
+data_paths=()
+while IFS= read -r relpath; do
+  [[ -n "$relpath" ]] && data_paths+=("$relpath")
+done < <(python3 -c '
+import glob, json, os
+known = [
+    "site/data/events.json",
+    "site/data/venues.json",
+    "site/data/health.json",
+    "site/data/feed.xml",
+    "site/data/feeds.json",
+]
+for p in sorted(glob.glob("site/data/*.ics")):
+    known.append(p)
+try:
+    sources = json.load(open("scripts/sources.json", encoding="utf-8"))
+except OSError:
+    sources = []
+for src in sources:
+    sid = src.get("id")
+    if isinstance(sid, str) and sid:
+        known.append(f"site/data/sources/{sid}.json")
+for p in known:
+    if os.path.isfile(p):
+        print(p)
+')
+
 repaired_files=()
 if [[ -f "$PENDING_REPAIRS_FILE" ]]; then
   while IFS= read -r relpath; do
@@ -117,7 +150,6 @@ if [[ -f "$PENDING_REPAIRS_FILE" ]]; then
   done < <(python3 -c '
 import hashlib, os, subprocess, sys
 pending_path = sys.argv[1]
-remaining = {}
 for line in open(pending_path, encoding="utf-8"):
     line = line.rstrip("\n")
     if "\t" not in line:
@@ -131,45 +163,81 @@ for line in open(pending_path, encoding="utf-8"):
     actual = hashlib.sha256(open(rel, "rb").read()).hexdigest()
     if actual == expected:
         print(rel)
-    else:
-        # User modified the file after auto-repair: preserve their edit and drop from pending repairs.
-        pass
 ' "$PENDING_REPAIRS_FILE")
 fi
 
+# Stage only known generated outputs and digest-verified repairs, then verify staged repair blobs
+# directly from the Git index before committing from the index (never re-reading worktree bytes).
+paths=("${data_paths[@]}")
+message="Update events $(date +%Y-%m-%d)"
 if [[ ${#repaired_files[@]} -gt 0 ]]; then
   paths+=("${repaired_files[@]}")
   message="$message [auto-repair]"
-  log "Extractors were auto-repaired: ${repaired_files[*]}"
-  notify_error "RVA Dance" "Extractors were auto-repaired; review the commit" "$LOG_FILE"
 fi
 
-git add -- "${paths[@]}"
-if git diff --cached --quiet -- "${paths[@]}"; then
+if ! git diff --cached --quiet; then
+  log "ERROR: pre-existing staged changes in index; refusing to commit"
+  exit 1
+fi
+
+if [[ ${#paths[@]} -gt 0 ]]; then
+  git add -- "${paths[@]}"
+fi
+
+# Verify staged index blobs for every repaired file still match the exact accepted SHA-256 digest.
+if [[ ${#repaired_files[@]} -gt 0 ]]; then
+  if ! python3 -c '
+import hashlib, subprocess, sys
+pending = {}
+for line in open(sys.argv[1], encoding="utf-8"):
+    line = line.rstrip("\n")
+    if "\t" in line:
+        rel, digest = line.split("\t", 1)
+        pending[rel] = digest
+for rel in sys.argv[2:]:
+    staged = subprocess.check_output(["git", "show", f":{rel}"])
+    if hashlib.sha256(staged).hexdigest() != pending.get(rel):
+        sys.exit(1)
+' "$PENDING_REPAIRS_FILE" "${repaired_files[@]}"; then
+    git reset -q HEAD -- "${paths[@]}"
+    log "ERROR: repaired file changed while staging; aborting commit to preserve local edits"
+    exit 1
+  fi
+fi
+
+if git diff --cached --quiet; then
   log "No new changes to commit"
 else
-  git commit -m "$message" -- "${paths[@]}"
-  git rev-parse HEAD > "$PENDING_PUSH_FILE"
+  # Commit strictly from the verified index (no -- <paths> so worktree is never re-read).
+  git commit -m "$message"
+  commit_sha="$(git rev-parse HEAD)"
+  if [[ ${#repaired_files[@]} -gt 0 ]]; then
+    log "Extractors were auto-repaired: ${repaired_files[*]}"
+    notify_error "RVA Dance" "Extractors were auto-repaired; review the commit" "$LOG_FILE"
+  fi
+  printf '%s\n' "$commit_sha" > "$PENDING_PUSH_FILE"
   rm -f "$PENDING_REPAIRS_FILE"
   log "Changes committed"
 fi
 
-# Push only when HEAD matches a recorded automation commit, to its exact verified upstream ref.
-if [[ -f "$PENDING_PUSH_FILE" ]] && [[ "$(cat "$PENDING_PUSH_FILE" 2>/dev/null || echo "")" == "$(git rev-parse HEAD)" ]]; then
-  upstream="$(git rev-parse --abbrev-ref --symbolic-full-name '@{u}' 2>/dev/null || true)"
-  branch="$(git symbolic-ref --short HEAD 2>/dev/null || true)"
-  remote="$(git config --get "branch.${branch}.remote" 2>/dev/null || true)"
-  merge_ref="$(git config --get "branch.${branch}.merge" 2>/dev/null || true)"
-  if [[ -z "$upstream" || -z "$remote" || -z "$merge_ref" ]]; then
-    log "ERROR: no upstream branch configured for push"
-    exit 1
-  fi
-  ahead="$(git rev-list --count "${upstream}..HEAD")"
-  if [[ "$ahead" -gt 0 ]]; then
-    if ! python3 -c '
+# Pin the exact verified pending SHA once and use it across rev-list, verification, and explicit push.
+if [[ -f "$PENDING_PUSH_FILE" ]]; then
+  target_sha="$(cat "$PENDING_PUSH_FILE" 2>/dev/null || echo "")"
+  if [[ -n "$target_sha" ]] && git rev-parse --verify --quiet "${target_sha}^{commit}" >/dev/null; then
+    upstream="$(git rev-parse --abbrev-ref --symbolic-full-name '@{u}' 2>/dev/null || true)"
+    branch="$(git symbolic-ref --short HEAD 2>/dev/null || true)"
+    remote="$(git config --get "branch.${branch}.remote" 2>/dev/null || true)"
+    merge_ref="$(git config --get "branch.${branch}.merge" 2>/dev/null || true)"
+    if [[ -z "$upstream" || -z "$remote" || -z "$merge_ref" ]]; then
+      log "ERROR: no upstream branch configured for push"
+      exit 1
+    fi
+    ahead="$(git rev-list --count "${upstream}..${target_sha}")"
+    if [[ "$ahead" -gt 0 ]]; then
+      if ! python3 -c '
 import re, subprocess, sys
-upstream = sys.argv[1]
-shas = subprocess.check_output(["git", "rev-list", f"{upstream}..HEAD"], text=True).splitlines()
+upstream, target_sha = sys.argv[1], sys.argv[2]
+shas = subprocess.check_output(["git", "rev-list", f"{upstream}..{target_sha}"], text=True).splitlines()
 for sha in shas:
     subject = subprocess.check_output(["git", "log", "-1", "--format=%s", sha], text=True).strip()
     if not re.match(r"^Update events \d{4}-\d{2}-\d{2}( \[auto-repair\])?$", subject):
@@ -178,15 +246,15 @@ for sha in shas:
     for f in files:
         if not (f.startswith("site/data/") or f.startswith("scripts/extractors/") or f == "scripts/sources.json"):
             sys.exit(1)
-' "$upstream"; then
-      log "ERROR: unverified non-automation commit ahead of $upstream; refusing to push"
-      exit 1
+' "$upstream" "$target_sha"; then
+        log "ERROR: unverified non-automation commit ahead of $upstream; refusing to push"
+        exit 1
+      fi
+      git push --no-follow-tags "$remote" "${target_sha}:${merge_ref}"
+      rm -f "$PENDING_PUSH_FILE"
+      log "Changes pushed ($ahead commit(s))"
+    else
+      rm -f "$PENDING_PUSH_FILE"
     fi
-    head_sha="$(git rev-parse HEAD)"
-    git push "$remote" "${head_sha}:${merge_ref}"
-    rm -f "$PENDING_PUSH_FILE"
-    log "Changes pushed ($ahead commit(s))"
-  else
-    rm -f "$PENDING_PUSH_FILE"
   fi
 fi

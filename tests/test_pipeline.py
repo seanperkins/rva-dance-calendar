@@ -457,7 +457,8 @@ class UpdateScriptTests(TempProject):
         self.assertEqual(self.git("rev-parse", "origin/main").strip(), before_remote)
 
     def test_push_targets_only_verified_upstream_ref(self):
-        # Create a matching draft branch with an unpublished commit and push.default=matching
+        # Create a matching draft branch + annotated tag with push.default=matching & push.followTags=true
+        self.git("tag", "-a", "v-local-draft", "-m", "unpublished local tag")
         self.git("checkout", "-b", "draft")
         self.git("push", "-u", "origin", "draft")
         (self.root / "draft.txt").write_text("unpublished draft\n", encoding="utf-8")
@@ -465,6 +466,10 @@ class UpdateScriptTests(TempProject):
         self.git("commit", "-m", "draft branch work")
         self.git("checkout", "main")
         self.git("config", "push.default", "matching")
+        self.git("config", "push.followTags", "true")
+
+        # Unrelated untracked file under site/data/ must never be staged or committed
+        (self.root / "site" / "data" / "notes.txt").write_text("unpublished notes\n", encoding="utf-8")
 
         res = self.update("echo x >> site/data/events.json")
         self.assertEqual(res.returncode, 0, res.stdout + res.stderr)
@@ -473,6 +478,13 @@ class UpdateScriptTests(TempProject):
             capture_output=True, text=True,
         )
         self.assertNotEqual(show_draft.returncode, 0)
+        remote_tags = self.git("ls-remote", "--tags", "origin")
+        self.assertNotIn("v-local-draft", remote_tags)
+        show_notes = subprocess.run(
+            ["git", "show", "origin/main:site/data/notes.txt"], cwd=self.root, env=self.env,
+            capture_output=True, text=True,
+        )
+        self.assertNotEqual(show_notes.returncode, 0)
 
     def test_missing_upstream_fails_visibly(self):
         self.git("branch", "--unset-upstream")
@@ -493,14 +505,17 @@ class UpdateScriptTests(TempProject):
         remote_tadams = self.git("show", "origin/main:scripts/extractors/tadams.js")
         self.assertNotIn("my unpublished edits", remote_tadams)
 
-        # Clean unmodified repair from a failed run DOES commit on next success
+        # Two consecutive repairs (repair1 on failed run, then repair2 on next successful run) both land cleanly
         self.git("checkout", "--", "scripts/extractors/tadams.js")
-        failed2 = self.update("echo '// auto-fixed' >> scripts/extractors/tadams.js\nexit 1")
+        failed2 = self.update("echo '// repair1' >> scripts/extractors/tadams.js\nexit 1")
         self.assertEqual(failed2.returncode, 1)
-        recovered = self.update("echo y >> site/data/events.json")
+        recovered = self.update("echo '// repair2' >> scripts/extractors/tadams.js\necho y >> site/data/events.json")
         self.assertEqual(recovered.returncode, 0, recovered.stdout + recovered.stderr)
         self.assertRegex(self.git("log", "-1", "--format=%s", "origin/main"),
                          r"^Update events \d{4}-\d{2}-\d{2} \[auto-repair\]")
+        remote_repaired = self.git("show", "origin/main:scripts/extractors/tadams.js")
+        self.assertIn("// repair1", remote_repaired)
+        self.assertIn("// repair2", remote_repaired)
         self.assertEqual(self.git("status", "--porcelain"), "")
         self.assertIn("auto-repaired", self.notices.read_text(encoding="utf-8"))
 
