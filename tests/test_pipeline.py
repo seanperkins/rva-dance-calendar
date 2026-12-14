@@ -1,0 +1,464 @@
+"""Migration tests. Everything that writes runs on a temporary copy of the project."""
+
+import json
+import os
+import plistlib
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+from dataclasses import replace
+from datetime import date, datetime, timedelta, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+SCRIPTS = ROOT / "scripts"
+DATA = ROOT / "site" / "data"
+sys.path.insert(0, str(SCRIPTS))
+
+import scrape  # noqa: E402
+from calendar_config import CONFIG  # noqa: E402  (bootstraps the core)
+from rva_calendar_core import (  # noqa: E402
+    build_source_allowed_domains, dance_merge, merge_snapshots, resolve_effective_window,
+    run_pipeline, validate_events,
+)
+from rva_calendar_core.drivers.playwright_js import denied_constructs, node_check  # noqa: E402
+from rva_calendar_core.geocode import Geocoder, update_venues  # noqa: E402
+
+SOURCES = json.loads((SCRIPTS / "sources.json").read_text(encoding="utf-8"))
+
+COMBO_FEEDS = ["latin", "swing", "ballroom", "country"]
+STYLE_FEEDS = [
+    "salsa", "bachata", "kizomba", "zouk", "lindy-hop", "east-coast-swing",
+    "west-coast-swing", "blues", "tango", "contra", "two-step", "line-dancing",
+    "carolina-shag", "hip-hop", "hustle", "fusion",
+]
+
+# The committed rvadance-fridays snapshot from May 2026; update.sh overwrites the file.
+MAY_FRIDAYS = dict(
+    startTime="20:30", endTime="00:00", title="RVA Dance Studio LLC",
+    location="ALOFT Richmond", address="3939 Duckling Drive, Glen Allen, VA 23060",
+    recurring=True, recurringSchedule="every-friday")
+
+
+def read_events(path):
+    data = json.loads(path.read_text(encoding="utf-8"))
+    return data["events"] if isinstance(data, dict) else data
+
+
+def latest_end(events):
+    return max(resolve_effective_window(e)[3] for e in events)
+
+
+def make_event(source, day, title="Social", **extra):
+    url = next(s["startUrl"] for s in SOURCES if s["id"] == source)
+    return {
+        "source": source, "sourceUrl": url, "title": title, "date": day.isoformat(),
+        "startTime": "20:00", "endTime": "22:00", "location": "The Dance Space",
+        "address": "6004 West Broad St, Richmond, VA 23230", "cost": "", "costValue": None,
+        "url": url, "description": "Dancing", "danceStyles": ["salsa"],
+        "eventType": "social", "level": "all-levels", "status": "confirmed",
+        "registrationStatus": "unknown", "recurring": False, "recurringSchedule": None,
+        **extra,
+    }
+
+
+def upcoming(source, now, count):
+    return [make_event(source, now.date() + timedelta(days=2 + i % 20), f"Night {i}")
+            for i in range(count)]
+
+
+class TempProject(unittest.TestCase):
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.root = Path(temp.name)
+        shutil.copytree(SCRIPTS, self.root / "scripts",
+                        ignore=shutil.ignore_patterns("__pycache__"))
+        (self.root / "site" / "data" / "sources").mkdir(parents=True)
+        self.data = self.root / "site" / "data"
+        self.config = replace(CONFIG, root=self.root)
+
+    def write_json(self, name, value):
+        path = self.data / name
+        path.write_text(json.dumps(value), encoding="utf-8")
+        return path
+
+    def script(self, name, *args):
+        core = sys.modules["rva_calendar_core"].__file__
+        env = {**os.environ, "RVA_CALENDAR_CORE_PATH": str(Path(core).parents[1])}
+        return subprocess.run(
+            [sys.executable, "-B", str(self.root / "scripts" / name), *args],
+            capture_output=True, text=True, env=env, timeout=60)
+
+
+class ExtractorTests(unittest.TestCase):
+    def test_every_extractor_parses_and_passes_the_deny_list(self):
+        extractors = sorted((SCRIPTS / "extractors").glob("*.js"))
+        self.assertEqual([p.name for p in extractors], sorted(s["extractor"] for s in SOURCES))
+        self.assertEqual(len(extractors), 11)
+        for path in extractors:
+            with self.subTest(path.name):
+                body = path.read_text(encoding="utf-8")
+                self.assertIsNone(node_check(body, shutil.which("node")))
+                self.assertEqual(denied_constructs(body), [])
+
+
+class LiveDataTests(unittest.TestCase):
+    def test_committed_data_has_no_violations(self):
+        domains = build_source_allowed_domains(SOURCES)
+        for path in [DATA / "events.json", *sorted((DATA / "sources").glob("*.json"))]:
+            with self.subTest(path.name):
+                result = validate_events(
+                    read_events(path), "dance", source_allowed_domains=domains,
+                    strict=True, allow_empty=True)
+                self.assertEqual(result.quarantined, [])
+                self.assertTrue(result.ok, result.errors)
+
+
+class PipelineTests(TempProject):
+    def run_with(self, rows_by_source, now):
+        def fake_scrape(source):
+            if source["id"] not in rows_by_source:
+                raise RuntimeError("site is down")
+            return rows_by_source[source["id"]]
+
+        return run_pipeline(self.config, SOURCES, fake_scrape, now_utc=now)
+
+    def statuses(self, result):
+        return {entry["id"]: entry["status"] for entry in result.sources}
+
+    def test_expired_baseline_does_not_block_a_fresh_scrape(self):
+        baseline = read_events(DATA / "events.json")
+        self.write_json("events.json", {"events": baseline})
+        now = latest_end(baseline) + timedelta(days=1)
+
+        result = self.run_with({"dancespace": upcoming("dancespace", now, 25)}, now)
+
+        self.assertTrue(result.ok, result.errors)
+        self.assertEqual(len(read_events(self.data / "events.json")), 25)
+
+    def test_guard_still_blocks_a_drop_while_the_baseline_is_active(self):
+        now = datetime(2027, 1, 4, 12, tzinfo=timezone.utc)
+        baseline = upcoming("dancespace", now, 25)
+        self.write_json("events.json", {"events": baseline})
+        before = (self.data / "events.json").read_bytes()
+
+        result = self.run_with({"dancespace": baseline[:10]}, now)
+
+        self.assertFalse(result.ok)
+        self.assertEqual((self.data / "events.json").read_bytes(), before)
+
+    def cold_cache_run(self, snapshot, now, last_success=None):
+        """Run with rvadance-fridays failing and only a committed snapshot."""
+        path = self.write_json("sources/rvadance-fridays.json", snapshot)
+        os.utime(path)  # a fresh clone: mtime is now, and must be ignored
+        if last_success:
+            self.write_json("health.json", {"sources": [{
+                "id": "rvadance-fridays",
+                "lastSuccessAt": last_success.strftime("%Y-%m-%dT%H:%M:%SZ")}]})
+        result = self.run_with({"dancespace": upcoming("dancespace", now, 3)}, now)
+        self.assertTrue(result.ok, result.errors)
+        rows = [e for e in result.events if e["source"] == "rvadance-fridays"]
+        standalone = [e for e in merge_snapshots(self.config, SOURCES, now_utc=now)
+                      if e["source"] == "rvadance-fridays"]
+        return self.statuses(result)["rvadance-fridays"], rows, standalone
+
+    def test_may_snapshot_does_not_project_into_december(self):
+        snapshot = [make_event("rvadance-fridays", date(2026, 5, 29), **MAY_FRIDAYS)]
+        may = latest_end(snapshot)
+
+        outcome = self.cold_cache_run(snapshot, may + timedelta(days=200), last_success=may)
+
+        self.assertEqual(outcome, ("failed", [], []))
+
+    def future_snapshot(self, now):
+        return [make_event("rvadance-fridays", now.date() + timedelta(days=30))]
+
+    def test_future_row_older_than_14_days_is_rejected(self):
+        now = datetime(2027, 1, 4, 12, tzinfo=timezone.utc)
+
+        outcome = self.cold_cache_run(
+            self.future_snapshot(now), now, last_success=now - timedelta(days=15))
+
+        self.assertEqual(outcome, ("failed", [], []))
+
+    def test_future_row_within_14_days_is_kept(self):
+        now = datetime(2027, 1, 4, 12, tzinfo=timezone.utc)
+
+        status, rows, standalone = self.cold_cache_run(
+            self.future_snapshot(now), now, last_success=now - timedelta(days=13))
+
+        self.assertEqual((status, len(rows), len(standalone)), ("cached-fallback", 1, 1))
+
+    def test_fresh_mtime_without_recorded_success_is_rejected(self):
+        now = datetime(2027, 1, 4, 12, tzinfo=timezone.utc)
+
+        outcome = self.cold_cache_run(self.future_snapshot(now), now)
+
+        self.assertEqual(outcome, ("failed", [], []))
+
+    def test_scrape_shim_records_success_so_merge_keeps_the_rows(self):
+        now = datetime.now(timezone.utc)
+        rows = upcoming("dancespace", now, 2)
+
+        code = scrape.main(["--source", "dancespace"], config=self.config,
+                           scrape=lambda source: rows)
+
+        self.assertEqual(code, 0)
+        self.assertEqual(read_events(self.data / "sources" / "dancespace.json"), rows)
+        self.assertEqual(len(merge_snapshots(self.config, SOURCES)), 2)
+
+    def test_scrape_shim_fails_when_every_source_fails(self):
+        def down(source):
+            raise RuntimeError("site is down")
+
+        self.assertEqual(scrape.main([], config=self.config, scrape=down), 1)
+        self.assertEqual(list((self.data / "sources").iterdir()), [])
+
+
+class RecurrenceTests(unittest.TestCase):
+    # schedule -> (confirmed seed date, projections in the 4 weeks from seed + 14 days)
+    EXPECTED = {
+        "1st-saturday": (date(2027, 1, 2), ["2027-02-06"]),
+        "2nd-sunday": (date(2027, 1, 10), ["2027-02-14"]),
+        "3rd-friday": (date(2027, 1, 15), ["2027-02-19"]),
+        "4th-saturday": (date(2027, 1, 23), ["2027-02-27"]),
+        "every-other-wednesday": (date(2027, 1, 6), ["2027-01-20", "2027-02-03", "2027-02-17"]),
+    }
+
+    def merge(self, rows, reference):
+        now = datetime(reference.year, reference.month, reference.day, 12, tzinfo=timezone.utc)
+        return dance_merge(rows, now_utc=now, reference_date=reference)
+
+    def test_schedules_written_by_the_extractors(self):
+        found = set()
+        for name in ("tadams.js", "parkrva-salsa.js"):
+            body = (SCRIPTS / "extractors" / name).read_text(encoding="utf-8")
+            found |= set(re.findall(r"recurringSchedule\s*[=:]\s*'([^']+)'", body))
+        self.assertEqual(found, set(self.EXPECTED))
+
+        for schedule, (seed_date, expected) in self.EXPECTED.items():
+            with self.subTest(schedule):
+                seed = make_event("tadams", seed_date, recurring=True,
+                                  recurringSchedule=schedule)
+                merged = self.merge([seed], seed_date + timedelta(days=14))
+                self.assertEqual(
+                    [e["date"] for e in merged if e["status"] == "projected"], expected)
+
+    def test_cancelled_occurrence_reserves_its_slot(self):
+        seed = make_event("tadams", date(2027, 1, 6), recurring=True,
+                          recurringSchedule="every-wednesday")
+        cancelled = make_event("tadams", date(2027, 1, 13), status="cancelled")
+
+        merged = self.merge([seed, cancelled], date(2027, 1, 6))
+
+        self.assertEqual([e["status"] for e in merged if e["date"] == "2027-01-13"],
+                         ["cancelled"])
+
+
+class FeedTests(TempProject):
+    def generate(self):
+        for name in ("generate_ics.py", "generate_rss.py"):
+            result = self.script(name)
+            self.assertEqual(result.returncode, 0, result.stderr)
+        return {p.name: p.read_bytes() for p in self.data.iterdir() if p.is_file()}
+
+    @staticmethod
+    def vevents(content):
+        unfolded = content.decode("utf-8").replace("\r\n ", "")
+        blocks = re.findall(r"BEGIN:VEVENT\r\n(.*?)END:VEVENT", unfolded, re.S)
+        return {re.search(r"^UID:(.*)\r$", block, re.M)[1]: block for block in blocks}
+
+    def test_feeds_manifest_uids_and_idempotency(self):
+        shutil.copy(DATA / "events.json", self.data)
+        events = read_events(DATA / "events.json")
+
+        first = self.generate()
+        self.assertEqual(self.generate(), first)
+
+        manifest = json.loads(first["feeds.json"])
+        self.assertEqual([f["slug"] for f in manifest], [None, *COMBO_FEEDS, *STYLE_FEEDS])
+        master = self.vevents(first["calendar.ics"])
+        self.assertEqual(len(master), len(events))
+        for feed in manifest:
+            with self.subTest(feed["file"]):
+                self.assertEqual(set(feed), {"slug", "name", "file", "count"})
+                slug = feed["slug"]
+                self.assertEqual(feed["file"],
+                                 f"calendar-{slug}.ics" if slug else "calendar.ics")
+                blocks = self.vevents(first[feed["file"]])
+                self.assertEqual(len(blocks), feed["count"])
+                self.assertEqual(blocks, {uid: master[uid] for uid in blocks})
+        guids = re.findall(r'<guid isPermaLink="false">(.*?)</guid>',
+                           first["feed.rss"].decode("utf-8"))
+        self.assertEqual(sorted(guids), sorted(master))
+        self.assertTrue(all(uid.endswith("@rvadance") for uid in guids))
+
+    def test_geocoder_receives_unescaped_addresses(self):
+        queries = []
+
+        def fetcher(url, headers):
+            queries.append(url)
+            return [{"lat": "37.5", "lon": "-77.4"}]
+
+        venues = update_venues(
+            [{"address": "1 A &amp; B St, Richmond, VA 23220", "location": "Hall"}],
+            self.data / "venues.json", Geocoder(fetcher=fetcher, delay=0))
+
+        self.assertEqual(list(venues), ["1 A & B St, Richmond, VA 23220"])
+        self.assertNotIn("amp", queries[0])
+
+
+class ValidateShellTests(TempProject):
+    def run_validate(self, *args):
+        return subprocess.run(
+            [str(SCRIPTS / "validate.sh"), *map(str, args)],
+            capture_output=True, text=True, timeout=60)
+
+    def test_exit_codes(self):
+        rows = upcoming("dancespace", datetime.now(timezone.utc), 10)
+        good = self.write_json("good.json", rows)
+        shrunk = self.write_json("shrunk.json", rows[:2])
+        foreign = self.write_json("foreign.json", [{**rows[0], "url": "https://evil.example/"}])
+        wrapped = self.write_json("wrapped.json", {"events": rows})
+        broken = self.data / "broken.json"
+        broken.write_text("{", encoding="utf-8")
+        cases = [
+            ((good,), 0), ((good, good), 0), ((good, wrapped), 0), ((shrunk, good), 1),
+            ((foreign,), 1), ((wrapped,), 1), ((broken,), 1), ((), 1),
+            ((self.data / "absent.json",), 1),
+        ]
+        for args, expected in cases:
+            with self.subTest(args=[Path(a).name for a in args]):
+                result = self.run_validate(*args)
+                self.assertEqual(result.returncode, expected, result.stderr)
+
+    def test_missing_previous_file_only_warns(self):
+        good = self.write_json("good.json", upcoming("dancespace", datetime.now(timezone.utc), 2))
+
+        result = self.run_validate(good, self.data / "absent.json")
+
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("WARNING", result.stderr)
+
+
+class UpdateScriptTests(TempProject):
+    def setUp(self):
+        super().setUp()
+        self.remote = self.root.parent / f"{self.root.name}.git"
+        self.addCleanup(shutil.rmtree, self.remote, True)
+        self.notices = self.root / "notices"
+        self.env = {
+            **os.environ, "HOME": str(self.root / "home"),
+            "GIT_CONFIG_GLOBAL": os.devnull, "GIT_CONFIG_NOSYSTEM": "1",
+            "GIT_AUTHOR_NAME": "t", "GIT_AUTHOR_EMAIL": "t@example.invalid",
+            "GIT_COMMITTER_NAME": "t", "GIT_COMMITTER_EMAIL": "t@example.invalid",
+        }
+        (self.root / ".gitignore").write_text(".venv/\nhome/\nnotices\n", encoding="utf-8")
+        self.stub("terminal-notifier", f'echo "$*" >> "{self.notices}"')
+        self.git("init", "--bare", str(self.remote))
+        self.git("init", "-b", "main")
+        self.write_json("events.json", {"events": []})
+        self.git("add", "-A")
+        self.git("commit", "-m", "base")
+        self.git("remote", "add", "origin", str(self.remote))
+        self.git("push", "-u", "origin", "main")
+
+    def stub(self, name, body):
+        path = self.root / ".venv" / "bin" / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(f"#!/bin/bash\n{body}\n", encoding="utf-8")
+        path.chmod(0o755)
+
+    def git(self, *args):
+        return subprocess.run(["git", *args], cwd=self.root, env=self.env, check=True,
+                              capture_output=True, text=True).stdout
+
+    def update(self, pipeline):
+        self.stub("python", f'[[ "$1" == "-c" ]] && exit 0\n{pipeline}')
+        return subprocess.run(
+            ["bash", str(self.root / "scripts" / "update.sh")], env=self.env,
+            capture_output=True, text=True, timeout=60)
+
+    def test_repaired_extractor_is_committed_with_the_data(self):
+        result = self.update("echo x >> site/data/events.json\n"
+                             "echo '// fixed' >> scripts/extractors/tadams.js")
+
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertRegex(self.git("log", "-1", "--format=%s", "origin/main"),
+                         r"^Update events \d{4}-\d{2}-\d{2} \[auto-repair\]")
+        self.assertEqual(self.git("status", "--porcelain"), "")
+        self.assertIn("auto-repaired", self.notices.read_text(encoding="utf-8"))
+
+    def test_clean_run_is_silent(self):
+        result = self.update("echo x >> site/data/events.json")
+
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertNotIn("auto-repair", self.git("log", "-1", "--format=%s"))
+        self.assertFalse(self.notices.exists())
+
+    def test_failed_run_notifies_and_keeps_data_uncommitted(self):
+        result = self.update("echo x >> site/data/events.json\n"
+                             "echo '// fixed' >> scripts/extractors/tadams.js\nexit 1")
+
+        self.assertEqual(result.returncode, 1)
+        self.assertEqual(self.git("show", "--name-only", "--format=", "HEAD").split(),
+                         ["scripts/extractors/tadams.js"])
+        self.assertIn("site/data/events.json", self.git("status", "--porcelain"))
+        self.assertIn("Update failed", self.notices.read_text(encoding="utf-8"))
+
+
+class SiteTests(unittest.TestCase):
+    APP = (ROOT / "site" / "app.js").read_text(encoding="utf-8")
+
+    def test_app_parses_and_never_injects_html(self):
+        result = subprocess.run(["node", "--check", str(ROOT / "site" / "app.js")],
+                                capture_output=True, text=True, timeout=30)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertNotRegex(self.APP, r"innerHTML|outerHTML|insertAdjacentHTML|document\.write")
+
+    def test_event_urls_only_pass_through_safe_href(self):
+        unguarded = re.sub(r"safeHref\((event|ev)\.url\)", "", self.APP)
+        self.assertNotRegex(unguarded, r"\b(event|ev)\.(url|sourceUrl)\b")
+        anchors = re.findall(r"href(?: =|:) link\b[^\n]*(?:\n[^\n]*){0,2}", self.APP)
+        self.assertEqual(len(anchors), 2)
+        for anchor in anchors:
+            self.assertIn("_blank", anchor)
+            self.assertIn("noopener noreferrer", anchor)
+
+    def test_safe_href_allows_only_http(self):
+        function = re.search(r"  function safeHref\(url\) \{.*?\n  \}\n", self.APP, re.S)[0]
+        urls = ["https://a.example/x", "http://a.example/", "javascript:alert(1)",
+                "JaVaScRiPt:alert(1)", " javascript:alert(1)", "data:text/html,x",
+                "//a.example/x", "/relative", "", None]
+        script = f"{function}console.log(JSON.stringify({json.dumps(urls)}.map(safeHref)))"
+
+        result = subprocess.run(["node", "-e", script], capture_output=True, text=True,
+                                timeout=30)
+
+        self.assertEqual(json.loads(result.stdout),
+                         ["https://a.example/x", "http://a.example/", *[None] * 8])
+
+    def test_hub_cross_link(self):
+        html = (ROOT / "site" / "index.html").read_text(encoding="utf-8")
+        self.assertIn('<a href="https://seanperkins.github.io/rva-arts-hub/" target="_blank" '
+                      'rel="noopener noreferrer">RVA Indie Arts Hub</a>', html)
+
+
+class LaunchdTests(unittest.TestCase):
+    def test_plist_runs_update_with_local_bins_on_path(self):
+        with open(SCRIPTS / "launchd" / "com.rva-dance.update.plist", "rb") as stream:
+            plist = plistlib.load(stream)
+
+        self.assertTrue(plist["ProgramArguments"][-1].endswith("/scripts/update.sh"))
+        path = plist["EnvironmentVariables"]["PATH"].split(":")
+        self.assertTrue(path[0].endswith("/.venv/bin"))
+        self.assertTrue(path[1].endswith("/.local/bin"))
+        self.assertEqual(len(plist["StartCalendarInterval"]), 2)
+
+
+if __name__ == "__main__":
+    unittest.main()

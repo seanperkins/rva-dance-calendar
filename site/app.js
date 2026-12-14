@@ -322,6 +322,17 @@
     }
   }
 
+  // --- Link safety ---
+  // Event URLs are scraped: only absolute http(s) links may be used.
+  function safeHref(url) {
+    try {
+      var parsed = new URL(url);
+      return parsed.protocol === 'http:' || parsed.protocol === 'https:' ? parsed.href : null;
+    } catch (e) {
+      return null;
+    }
+  }
+
   // --- Per-event "Add to calendar" helpers ---
   function escapeICS(s) {
     if (!s) return '';
@@ -388,11 +399,12 @@
     var descParts = [];
     if (event.description) descParts.push(event.description);
     if (event.cost) descParts.push('Cost: ' + event.cost);
-    if (event.url) descParts.push('More info: ' + event.url);
+    var link = safeHref(event.url);
+    if (link) descParts.push('More info: ' + link);
     if (descParts.length) {
       lines.push(foldICSLine('DESCRIPTION:' + descParts.map(escapeICS).join(escapeICS('\n\n'))));
     }
-    if (event.url) lines.push('URL:' + event.url);
+    if (link) lines.push('URL:' + link);
     lines.push('STATUS:' + (event.status === 'projected' ? 'TENTATIVE' : 'CONFIRMED'));
     lines.push('END:VEVENT');
     lines.push('END:VCALENDAR');
@@ -418,10 +430,11 @@
 
     var location = event.location || '';
     if (event.address) location = location ? location + ', ' + event.address : event.address;
+    var link = safeHref(event.url);
     var details = [
       event.description,
       event.cost ? 'Cost: ' + event.cost : '',
-      event.url ? 'More info: ' + event.url : ''
+      link ? 'More info: ' + link : ''
     ].filter(Boolean).join('\n\n');
 
     var params = new URLSearchParams({
@@ -809,9 +822,10 @@
     // Title \u2014 links to source URL when available
     var title = document.createElement('h3');
     title.className = 'event-title';
-    if (event.url) {
+    var link = safeHref(event.url);
+    if (link) {
       var titleLink = document.createElement('a');
-      titleLink.href = event.url;
+      titleLink.href = link;
       titleLink.target = '_blank';
       titleLink.rel = 'noopener noreferrer';
       titleLink.textContent = event.title || 'Untitled Event';
@@ -1076,9 +1090,10 @@
         var when = document.createElement('span');
         when.className = 'map-popup-when';
         when.textContent = formatDate(ev.date) + (ev.startTime ? ' · ' + formatTime(ev.startTime) : '');
-        var title = ev.url
+        var link = safeHref(ev.url);
+        var title = link
           ? Object.assign(document.createElement('a'), {
-              href: ev.url, target: '_blank', rel: 'noopener noreferrer', textContent: ev.title
+              href: link, target: '_blank', rel: 'noopener noreferrer', textContent: ev.title
             })
           : Object.assign(document.createElement('span'), { textContent: ev.title });
         li.appendChild(when);
