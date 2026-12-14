@@ -416,13 +416,20 @@ class UpdateScriptTests(TempProject):
     def test_overlapping_updates_are_rejected_by_lock(self):
         import fcntl
 
-        lock_file = self.root / ".cache" / "update.lock"
-        lock_file.parent.mkdir(parents=True, exist_ok=True)
-        # Empty leftover lock file never wedges a fresh run
-        lock_file.write_text("", encoding="utf-8")
-        ok = self.update("exit 0")
-        self.assertEqual(ok.returncode, 0, ok.stdout + ok.stderr)
+        # Leftover legacy directory .cache/update.lock/pid never breaks new flock file
+        legacy_dir = self.root / ".cache" / "update.lock"
+        legacy_dir.mkdir(parents=True, exist_ok=True)
+        (legacy_dir / "pid").write_text("999999\n", encoding="utf-8")
 
+        # Running from scripts/ with relative path works cleanly
+        self.stub("python", '[[ "$1" == "-c" ]] && exit 0\nexit 0')
+        from_scripts = subprocess.run(
+            ["/bin/bash", "update.sh"], cwd=self.root / "scripts", env=self.env,
+            capture_output=True, text=True, timeout=60,
+        )
+        self.assertEqual(from_scripts.returncode, 0, from_scripts.stdout + from_scripts.stderr)
+
+        lock_file = self.root / ".cache" / "update.flock"
         # Active flock rejects an overlapping run
         with open(lock_file, "r+") as fh:
             fcntl.flock(fh.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
@@ -430,17 +437,42 @@ class UpdateScriptTests(TempProject):
         self.assertEqual(result.returncode, 1)
         self.assertIn("another update holds", result.stdout + result.stderr)
 
-    def test_local_user_commit_is_never_pushed(self):
+    def test_local_user_commit_is_never_pushed_even_with_new_data(self):
         (self.root / "draft.txt").write_text("unpublished draft\n", encoding="utf-8")
         self.git("add", "draft.txt")
         self.git("commit", "-m", "local draft")
-        res = self.update("exit 0")
-        self.assertEqual(res.returncode, 0, res.stdout + res.stderr)
+        res_clean = self.update("exit 0")
+        self.assertEqual(res_clean.returncode, 0, res_clean.stdout + res_clean.stderr)
         show = subprocess.run(
             ["git", "show", "origin/main:draft.txt"], cwd=self.root, env=self.env,
             capture_output=True, text=True,
         )
         self.assertNotEqual(show.returncode, 0)
+
+        # Real data update atop an unpublished local commit must refuse to push and leave remote unchanged
+        before_remote = self.git("rev-parse", "origin/main").strip()
+        res_dirty = self.update("echo new >> site/data/events.json")
+        self.assertNotEqual(res_dirty.returncode, 0)
+        self.assertIn("non-automation commit", res_dirty.stdout + res_dirty.stderr)
+        self.assertEqual(self.git("rev-parse", "origin/main").strip(), before_remote)
+
+    def test_push_targets_only_verified_upstream_ref(self):
+        # Create a matching draft branch with an unpublished commit and push.default=matching
+        self.git("checkout", "-b", "draft")
+        self.git("push", "-u", "origin", "draft")
+        (self.root / "draft.txt").write_text("unpublished draft\n", encoding="utf-8")
+        self.git("add", "draft.txt")
+        self.git("commit", "-m", "draft branch work")
+        self.git("checkout", "main")
+        self.git("config", "push.default", "matching")
+
+        res = self.update("echo x >> site/data/events.json")
+        self.assertEqual(res.returncode, 0, res.stdout + res.stderr)
+        show_draft = subprocess.run(
+            ["git", "show", "origin/draft:draft.txt"], cwd=self.root, env=self.env,
+            capture_output=True, text=True,
+        )
+        self.assertNotEqual(show_draft.returncode, 0)
 
     def test_missing_upstream_fails_visibly(self):
         self.git("branch", "--unset-upstream")
@@ -448,12 +480,24 @@ class UpdateScriptTests(TempProject):
         self.assertNotEqual(res.returncode, 0)
         self.assertIn("no upstream", res.stdout + res.stderr)
 
-    def test_repair_made_during_failed_run_is_committed_on_next_success(self):
+    def test_repair_made_during_failed_run_commits_exact_digest_only(self):
         failed = self.update("echo '// fixed' >> scripts/extractors/tadams.js\nexit 1")
         self.assertEqual(failed.returncode, 1)
         self.assertEqual(self.git("log", "--oneline", "origin/main").splitlines().__len__(), 1)
 
-        recovered = self.update("echo x >> site/data/events.json")
+        # Hand-editing the repaired file before retry must prevent pushing the user's edit
+        tadams = self.root / "scripts" / "extractors" / "tadams.js"
+        tadams.write_text(tadams.read_text(encoding="utf-8") + "// my unpublished edits\n", encoding="utf-8")
+        retry_edited = self.update("echo x >> site/data/events.json")
+        self.assertEqual(retry_edited.returncode, 0, retry_edited.stdout + retry_edited.stderr)
+        remote_tadams = self.git("show", "origin/main:scripts/extractors/tadams.js")
+        self.assertNotIn("my unpublished edits", remote_tadams)
+
+        # Clean unmodified repair from a failed run DOES commit on next success
+        self.git("checkout", "--", "scripts/extractors/tadams.js")
+        failed2 = self.update("echo '// auto-fixed' >> scripts/extractors/tadams.js\nexit 1")
+        self.assertEqual(failed2.returncode, 1)
+        recovered = self.update("echo y >> site/data/events.json")
         self.assertEqual(recovered.returncode, 0, recovered.stdout + recovered.stderr)
         self.assertRegex(self.git("log", "-1", "--format=%s", "origin/main"),
                          r"^Update events \d{4}-\d{2}-\d{2} \[auto-repair\]")
@@ -554,7 +598,7 @@ class UpdateScriptTests(TempProject):
             "location": "Hall", "address": "1 Main St", "url": "https://tadamsva.org/f",
         }
         script = (
-            'let lastUpdated = "2026-12-14T12:00:00Z";\n'
+            'let lastUpdated = new Date("2026-12-14T12:00:00Z");\n'
             f"{fn_block[0]}\n"
             f"const evOver = {json.dumps(ev_overnight)};\n"
             f"const evSpring = {json.dumps(ev_spring)};\n"
@@ -574,12 +618,15 @@ class UpdateScriptTests(TempProject):
         self.assertEqual(out["ics1"], out["ics2"])
         self.assertIn("DTSTAMP:20261214T120000Z\r\n", out["ics1"])
         self.assertIn("STATUS:CANCELLED\r\n", out["ics1"])
-        self.assertIn("DTEND;TZID=America/New_York:20270104T010000\r\n", out["ics1"])
+        self.assertIn("DTSTART:20270104T040000Z\r\n", out["ics1"])
+        self.assertIn("DTEND:20270104T060000Z\r\n", out["ics1"])
         for line in out["ics1"].split("\r\n"):
             self.assertLessEqual(len(line.encode("utf-8")), 75)
         self.assertIn("20270104T040000Z%2F20270104T060000Z", out["gcalOver"])
-        self.assertIn("DTEND;TZID=America/New_York:20270314T043000\r\n", out["icsSpring"])
+        self.assertIn("DTSTART:20270314T063000Z\r\n", out["icsSpring"])
+        self.assertIn("DTEND:20270314T083000Z\r\n", out["icsSpring"])
         self.assertIn("20270314T063000Z%2F20270314T083000Z", out["gcalSpring"])
+        self.assertIn("DTSTART:20271107T043000Z\r\n", out["icsFall"])
         self.assertIn("DTEND:20271107T063000Z\r\n", out["icsFall"])
         self.assertIn("20271107T043000Z%2F20271107T063000Z", out["gcalFall"])
 

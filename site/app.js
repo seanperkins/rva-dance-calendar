@@ -393,7 +393,7 @@
 
   function richmondWallToUtcMs(dateStr, timeStr, fold) {
     var d = dateStr.split('-').map(Number);
-    var t = (timeStr || '00:00:00').split(':').map(Number);
+    var t = timeStr.split(':').map(Number);
     var wallUtc = Date.UTC(d[0], d[1] - 1, d[2], t[0], t[1], t[2] || 0);
     var edt = wallUtc + 4 * 3600 * 1000;
     var est = wallUtc + 5 * 3600 * 1000;
@@ -405,20 +405,14 @@
     return fold ? edt : est;
   }
 
-  function isFallBackFold(utcMs) {
-    return richmondParts(utcMs - 3600 * 1000).stamp === richmondParts(utcMs).stamp;
-  }
-
   function formatUtcStamp(utcMs) {
-    var d = new Date(utcMs);
-    var pad = function (n) { return String(n).padStart(2, '0'); };
-    return d.getUTCFullYear() + pad(d.getUTCMonth() + 1) + pad(d.getUTCDate()) +
-      'T' + pad(d.getUTCHours()) + pad(d.getUTCMinutes()) + pad(d.getUTCSeconds()) + 'Z';
+    return new Date(utcMs).toISOString().replace(/[-:]|\.\d{3}/g, '');
   }
 
   function resolveEffectiveWindow(event) {
     var startDate = event.date;
     var endDate = event.endDate || null;
+    if (endDate && endDate < startDate) return null;
     if (!event.startTime) {
       var endDay = endDate || startDate;
       return {
@@ -431,8 +425,9 @@
     var startUtc = richmondWallToUtcMs(startDate, event.startTime, 0);
     var endUtc;
     if (event.endTime) {
-      if (event.endTime <= event.startTime && (!endDate || endDate === startDate)) {
-        endDate = nextDay(startDate);
+      if (event.endTime <= event.startTime) {
+        if (endDate === startDate) return null;
+        endDate = endDate || nextDay(startDate);
       }
       var targetDay = endDate || startDate;
       endUtc = richmondWallToUtcMs(targetDay, event.endTime, 0);
@@ -444,14 +439,8 @@
     } else {
       endUtc = startUtc + DEFAULT_DURATION_MS;
     }
+    if (endUtc <= startUtc) return null;
     return { startUtc: startUtc, endUtc: endUtc, allDay: false, endDateExclusive: null };
-  }
-
-  function icsTimeLine(name, utcMs) {
-    if (isFallBackFold(utcMs)) {
-      return name + ':' + formatUtcStamp(utcMs);
-    }
-    return name + ';TZID=' + RICHMOND_TZ + ':' + richmondParts(utcMs).stamp;
   }
 
   function eventUID(event) {
@@ -463,10 +452,10 @@
 
   function buildSingleEventICS(event) {
     var win = resolveEffectiveWindow(event);
+    if (!win) return '';
     var fmtDate = function (d) { return d.replace(/-/g, ''); };
-    var stampMs = (typeof lastUpdated === 'string' && !Number.isNaN(Date.parse(lastUpdated)))
-      ? Date.parse(lastUpdated)
-      : win.startUtc;
+    var parsedStamp = lastUpdated ? +new Date(lastUpdated) : NaN;
+    var stampMs = Number.isNaN(parsedStamp) ? win.startUtc : parsedStamp;
     var summary = (event.status === 'cancelled' ? '[CANCELLED] ' : '') + (event.title || '');
     var statusValue = event.status === 'cancelled' ? 'CANCELLED' : (event.status === 'projected' ? 'TENTATIVE' : 'CONFIRMED');
     var lines = [
@@ -481,8 +470,8 @@
     ];
 
     if (!win.allDay) {
-      lines.push(icsTimeLine('DTSTART', win.startUtc));
-      lines.push(icsTimeLine('DTEND', win.endUtc));
+      lines.push('DTSTART:' + formatUtcStamp(win.startUtc));
+      lines.push('DTEND:' + formatUtcStamp(win.endUtc));
     } else {
       lines.push('DTSTART;VALUE=DATE:' + fmtDate(event.date));
       lines.push('DTEND;VALUE=DATE:' + fmtDate(win.endDateExclusive));
@@ -511,6 +500,7 @@
 
   function buildGoogleCalUrl(event) {
     var win = resolveEffectiveWindow(event);
+    if (!win) return '';
     var start, end;
     if (!win.allDay) {
       start = formatUtcStamp(win.startUtc);

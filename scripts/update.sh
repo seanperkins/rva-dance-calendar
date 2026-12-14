@@ -6,8 +6,8 @@ SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 PROJECT_ROOT="$(dirname "$SCRIPT_DIR")"
 LOG_DIR="$HOME/.local/log"
 LOG_FILE="$LOG_DIR/rva-dance-calendar.log"
-LOCK_FILE="$PROJECT_ROOT/.cache/update.lock"
-PENDING_REPAIRS_FILE="$PROJECT_ROOT/.cache/pending-repairs.txt"
+LOCK_FILE="$PROJECT_ROOT/.cache/update.flock"
+PENDING_REPAIRS_FILE="$PROJECT_ROOT/.cache/pending-repairs.tsv"
 PENDING_PUSH_FILE="$PROJECT_ROOT/.cache/pending-push.sha"
 
 # .venv and ~/.local/bin stay in front so playwright and claude work under launchd.
@@ -25,22 +25,13 @@ log() {
   echo "[$(date '+%Y-%m-%d %H:%M:%S')] $*" | tee -a "$LOG_FILE"
 }
 
-# Acquire a kernel-enforced, crash-released exclusive lock spanning pipeline + git publish.
-if [[ "${RVA_UPDATE_LOCK_PATH:-}" != "$LOCK_FILE" ]]; then
-  exec python3 -c '
-import fcntl, os, sys
-lock_path = sys.argv[1]
-os.makedirs(os.path.dirname(lock_path), exist_ok=True)
-fd = os.open(lock_path, os.O_CREAT | os.O_RDWR, 0o644)
-try:
-    fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
-except BlockingIOError:
-    sys.stderr.write(f"ERROR: another update holds {lock_path}\n")
-    sys.exit(1)
-os.set_inheritable(fd, True)
-os.environ["RVA_UPDATE_LOCK_PATH"] = lock_path
-os.execvp(sys.argv[2], sys.argv[2:])
-' "$LOCK_FILE" "$0" "$@"
+# Acquire a kernel-enforced, crash-released exclusive lock on FD 9 spanning pipeline + git push.
+exec 9>>"$LOCK_FILE"
+if ! python3 -c 'import fcntl, sys
+try: fcntl.flock(9, fcntl.LOCK_EX | fcntl.LOCK_NB)
+except BlockingIOError: sys.exit(1)'; then
+  log "ERROR: another update holds $LOCK_FILE"
+  exit 1
 fi
 
 cleanup() {
@@ -59,36 +50,58 @@ if ! command -v claude &>/dev/null; then
   log "WARNING: 'claude' CLI not found — self-healing repair will not work"
 fi
 
-# Snapshot tracked extractor/source digests before the run so only pipeline-made repairs are tracked.
-snapshot_repairables() {
-  python3 -c '
-import hashlib, subprocess, sys
-files = subprocess.check_output(
+# Capture clean tracked repairable files + digests before the run so pre-existing local edits are never swept in.
+before_clean_snap="$(python3 -c '
+import hashlib, subprocess
+dirty = set(
+    line[3:] for line in subprocess.check_output(
+        ["git", "status", "--porcelain", "--", "scripts/extractors", "scripts/sources.json"], text=True
+    ).splitlines() if line
+)
+for rel in sorted(subprocess.check_output(
     ["git", "ls-files", "scripts/extractors", "scripts/sources.json"], text=True
-).splitlines()
-for rel in sorted(files):
+).splitlines()):
+    if rel in dirty:
+        continue
     try:
         digest = hashlib.sha256(open(rel, "rb").read()).hexdigest()
     except OSError:
-        digest = "MISSING"
+        continue
     print(f"{rel}\t{digest}")
-'
-}
-
-before_snap="$(snapshot_repairables)"
+')"
 
 status=0
 "$PYTHON_BIN" "$SCRIPT_DIR/run_pipeline.py" 2>&1 | tee -a "$LOG_FILE" || status=$?
 
-after_snap="$(snapshot_repairables)"
-if [[ "$after_snap" != "$before_snap" ]]; then
-  while IFS= read -r relpath; do
-    [[ -n "$relpath" ]] || continue
-    if [[ ! -f "$PENDING_REPAIRS_FILE" ]] || ! grep -Fxq "$relpath" "$PENDING_REPAIRS_FILE"; then
-      printf '%s\n' "$relpath" >> "$PENDING_REPAIRS_FILE"
-    fi
-  done < <(comm -13 <(printf '%s\n' "$before_snap" | sort) <(printf '%s\n' "$after_snap" | sort) | cut -f1)
-fi
+# Record exact post-repair SHA-256 digests for previously clean files modified by the pipeline (even if pipeline exited non-zero).
+python3 -c '
+import hashlib, os, sys
+before = {}
+for line in sys.argv[1].splitlines():
+    if "\t" in line:
+        rel, digest = line.split("\t", 1)
+        before[rel] = digest
+pending_path = sys.argv[2]
+pending = {}
+if os.path.exists(pending_path):
+    for line in open(pending_path, encoding="utf-8"):
+        line = line.rstrip("\n")
+        if "\t" in line:
+            rel, digest = line.split("\t", 1)
+            pending[rel] = digest
+changed = False
+for rel, old_digest in before.items():
+    if not os.path.isfile(rel):
+        continue
+    new_digest = hashlib.sha256(open(rel, "rb").read()).hexdigest()
+    if new_digest != old_digest:
+        pending[rel] = new_digest
+        changed = True
+if changed:
+    with open(pending_path, "w", encoding="utf-8") as fh:
+        for rel in sorted(pending):
+            fh.write(f"{rel}\t{pending[rel]}\n")
+' "$before_clean_snap" "$PENDING_REPAIRS_FILE"
 
 if [[ $status -ne 0 ]]; then
   log "ERROR: pipeline failed (exit $status)"
@@ -100,11 +113,28 @@ message="Update events $(date +%Y-%m-%d)"
 repaired_files=()
 if [[ -f "$PENDING_REPAIRS_FILE" ]]; then
   while IFS= read -r relpath; do
-    [[ -n "$relpath" ]] || continue
-    if [[ -n "$(git status --porcelain -- "$relpath")" ]]; then
-      repaired_files+=("$relpath")
-    fi
-  done < "$PENDING_REPAIRS_FILE"
+    [[ -n "$relpath" ]] && repaired_files+=("$relpath")
+  done < <(python3 -c '
+import hashlib, os, subprocess, sys
+pending_path = sys.argv[1]
+remaining = {}
+for line in open(pending_path, encoding="utf-8"):
+    line = line.rstrip("\n")
+    if "\t" not in line:
+        continue
+    rel, expected = line.split("\t", 1)
+    if not os.path.isfile(rel):
+        continue
+    dirty = subprocess.check_output(["git", "status", "--porcelain", "--", rel], text=True).strip()
+    if not dirty:
+        continue
+    actual = hashlib.sha256(open(rel, "rb").read()).hexdigest()
+    if actual == expected:
+        print(rel)
+    else:
+        # User modified the file after auto-repair: preserve their edit and drop from pending repairs.
+        pass
+' "$PENDING_REPAIRS_FILE")
 fi
 
 if [[ ${#repaired_files[@]} -gt 0 ]]; then
@@ -114,7 +144,6 @@ if [[ ${#repaired_files[@]} -gt 0 ]]; then
   notify_error "RVA Dance" "Extractors were auto-repaired; review the commit" "$LOG_FILE"
 fi
 
-committed=0
 git add -- "${paths[@]}"
 if git diff --cached --quiet -- "${paths[@]}"; then
   log "No new changes to commit"
@@ -122,30 +151,21 @@ else
   git commit -m "$message" -- "${paths[@]}"
   git rev-parse HEAD > "$PENDING_PUSH_FILE"
   rm -f "$PENDING_REPAIRS_FILE"
-  committed=1
   log "Changes committed"
 fi
 
-# Push only verified automation-owned commits (including retries of a stranded automation commit).
-should_push=0
-if [[ "$committed" -eq 1 ]]; then
-  should_push=1
-elif [[ -f "$PENDING_PUSH_FILE" ]]; then
-  pending_sha="$(cat "$PENDING_PUSH_FILE" 2>/dev/null || echo "")"
-  if [[ -n "$pending_sha" ]] && [[ "$(git rev-parse HEAD)" == "$pending_sha" ]]; then
-    should_push=1
-  fi
-fi
-
-if [[ "$should_push" -eq 1 ]]; then
+# Push only when HEAD matches a recorded automation commit, to its exact verified upstream ref.
+if [[ -f "$PENDING_PUSH_FILE" ]] && [[ "$(cat "$PENDING_PUSH_FILE" 2>/dev/null || echo "")" == "$(git rev-parse HEAD)" ]]; then
   upstream="$(git rev-parse --abbrev-ref --symbolic-full-name '@{u}' 2>/dev/null || true)"
-  if [[ -z "$upstream" ]]; then
+  branch="$(git symbolic-ref --short HEAD 2>/dev/null || true)"
+  remote="$(git config --get "branch.${branch}.remote" 2>/dev/null || true)"
+  merge_ref="$(git config --get "branch.${branch}.merge" 2>/dev/null || true)"
+  if [[ -z "$upstream" || -z "$remote" || -z "$merge_ref" ]]; then
     log "ERROR: no upstream branch configured for push"
     exit 1
   fi
   ahead="$(git rev-list --count "${upstream}..HEAD")"
   if [[ "$ahead" -gt 0 ]]; then
-    # Verify every commit between upstream and HEAD is automation-owned before pushing.
     if ! python3 -c '
 import re, subprocess, sys
 upstream = sys.argv[1]
@@ -162,7 +182,8 @@ for sha in shas:
       log "ERROR: unverified non-automation commit ahead of $upstream; refusing to push"
       exit 1
     fi
-    git push
+    head_sha="$(git rev-parse HEAD)"
+    git push "$remote" "${head_sha}:${merge_ref}"
     rm -f "$PENDING_PUSH_FILE"
     log "Changes pushed ($ahead commit(s))"
   else
