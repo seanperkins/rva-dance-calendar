@@ -759,7 +759,7 @@ class SiteTests(unittest.TestCase):
     def test_hub_cross_link(self):
         html = (ROOT / "site" / "index.html").read_text(encoding="utf-8")
         self.assertIn('class="hub-banner"', html)
-        self.assertIn('href="https://seanperkins.github.io/rva-arts-hub/?scenes=dance"', html)
+        self.assertIn('href="https://rva-arts-hub.netlify.app/?scenes=dance"', html)
 
 
 class ExtractorRolloverTests(unittest.TestCase):
