@@ -26,7 +26,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:2027-01-04-2015-rvaswing-collegiateshag-c2f7b9@rvadance
-DTSTAMP:20261214T165958Z
+DTSTAMP:20261215T131505Z
 DTSTART;TZID=America/New_York:20270104T201500
 DTEND;TZID=America/New_York:20270104T221500
 SUMMARY:Collegiate Shag
@@ -40,7 +40,7 @@ URL:https://rvaswing.blogspot.com/p/collegiate-shag.html
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-01-05-1800-rvaswing-introtojazzdance-ddf2ed@rvadance
-DTSTAMP:20261214T165958Z
+DTSTAMP:20261215T131505Z
 DTSTART;TZID=America/New_York:20270105T180000
 DTEND;TZID=America/New_York:20270105T200000
 SUMMARY:Intro to Jazz Dance
@@ -54,7 +54,7 @@ URL:https://rvaswing.blogspot.com/p/beginner-solo-jazz.html
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-01-05-1900-rvaswing-lindy3improvertopics-682bd6@rvadance
-DTSTAMP:20261214T165958Z
+DTSTAMP:20261215T131505Z
 DTSTART;TZID=America/New_York:20270105T190000
 DTEND;TZID=America/New_York:20270105T210000
 SUMMARY:Lindy 3: Improver Topics
@@ -68,7 +68,7 @@ URL:https://rvaswing.blogspot.com/p/intermediate-classes_3.html
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-01-05-2015-rvaswing-lindy2aswingoutsturns-c9972a@rvadance
-DTSTAMP:20261214T165958Z
+DTSTAMP:20261215T131505Z
 DTSTART;TZID=America/New_York:20270105T201500
 DTEND;TZID=America/New_York:20270105T221500
 SUMMARY:Lindy 2A: Swingouts & Turns
@@ -82,7 +82,7 @@ URL:https://rvaswing.blogspot.com/p/lindy-two.html
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-01-07-2015-rvaswing-balboa2aturnstransitions-e3bdaa@rvadance
-DTSTAMP:20261214T165958Z
+DTSTAMP:20261215T131505Z
 DTSTART;TZID=America/New_York:20270107T201500
 DTEND;TZID=America/New_York:20270107T221500
 SUMMARY:Balboa 2A: Turns & Transitions
@@ -97,7 +97,7 @@ URL:https://rvaswing.blogspot.com/p/balboa-2.html
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-01-27-2015-rvaswing-introtoswingdancinglindy-59ecce@rvadance
-DTSTAMP:20261214T165958Z
+DTSTAMP:20261215T131505Z
 DTSTART;TZID=America/New_York:20270127T201500
 DTEND;TZID=America/New_York:20270127T221500
 SUMMARY:Intro to Swing Dancing: Lindy Hop
@@ -111,7 +111,7 @@ URL:https://rvaswing.blogspot.com/p/swing-intro-series.html
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-01-28-1900-rvaswing-introtoswingdancingbalbo-f15cd2@rvadance
-DTSTAMP:20261214T165958Z
+DTSTAMP:20261215T131505Z
 DTSTART;TZID=America/New_York:20270128T190000
 DTEND;TZID=America/New_York:20270128T210000
 SUMMARY:Intro to Swing Dancing: Balboa

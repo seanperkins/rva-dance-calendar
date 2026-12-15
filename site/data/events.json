@@ -1,24 +1,24 @@
 {
-  "lastUpdated": "2026-12-14T16:59:58Z",
+  "lastUpdated": "2026-12-15T13:15:05Z",
   "events": [
     {
       "source": "arthurmurray",
       "sourceUrl": "https://arthurmurrayrichmond.com/events.php",
-      "title": "Bronze 2&3 Class",
-      "date": "2026-12-14",
-      "startTime": "19:45",
+      "title": "Beginners Level Group Class",
+      "date": "2026-12-15",
+      "startTime": "19:00",
       "endTime": null,
       "location": "Arthur Murray Richmond",
       "address": "3983 Deep Rock Rd, Richmond, VA 23233",
       "cost": "See website",
       "costValue": null,
       "url": "https://arthurmurrayrichmond.com/events.php",
-      "description": "Bronze 2 & 3 group dance class.",
+      "description": "Beginners level group class.",
       "danceStyles": [
         "ballroom"
       ],
       "eventType": "class",
-      "level": "intermediate",
+      "level": "beginner",
       "status": "confirmed",
       "registrationStatus": "available",
       "recurring": false,
@@ -46,31 +46,7 @@
       "registrationStatus": "unknown",
       "recurring": true,
       "recurringSchedule": "every-wednesday",
-      "date": "2026-12-14",
-      "endDate": null
-    },
-    {
-      "source": "arthurmurray",
-      "sourceUrl": "https://arthurmurrayrichmond.com/events.php",
-      "title": "Beginners Level Group Class",
       "date": "2026-12-15",
-      "startTime": "19:00",
-      "endTime": null,
-      "location": "Arthur Murray Richmond",
-      "address": "3983 Deep Rock Rd, Richmond, VA 23233",
-      "cost": "See website",
-      "costValue": null,
-      "url": "https://arthurmurrayrichmond.com/events.php",
-      "description": "Beginners level group class.",
-      "danceStyles": [
-        "ballroom"
-      ],
-      "eventType": "class",
-      "level": "beginner",
-      "status": "confirmed",
-      "registrationStatus": "available",
-      "recurring": false,
-      "recurringSchedule": null,
       "endDate": null
     },
     {

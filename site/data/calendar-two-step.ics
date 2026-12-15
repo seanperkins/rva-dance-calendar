@@ -26,7 +26,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:2026-12-18-1900-dancespace-countrydancewithbecky-209b52@rvadance
-DTSTAMP:20261214T165958Z
+DTSTAMP:20261215T131505Z
 DTSTART;TZID=America/New_York:20261218T190000
 DTEND;TZID=America/New_York:20261218T210000
 SUMMARY:Country Dance with Becky
@@ -43,7 +43,7 @@ URL:https://sites.google.com/view/thedancespace/home
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-12-20-1900-dancespace-sundayweeklydancecountry-49b63c@rvadance
-DTSTAMP:20261214T165958Z
+DTSTAMP:20261215T131505Z
 DTSTART;TZID=America/New_York:20261220T190000
 DTEND;TZID=America/New_York:20261220T210000
 SUMMARY:Sunday Weekly Dance — Country Mix with Becky Feuerborn
@@ -57,7 +57,7 @@ STATUS:TENTATIVE
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-12-27-1900-dancespace-sundayweeklydancecountry-49b63c@rvadance
-DTSTAMP:20261214T165958Z
+DTSTAMP:20261215T131505Z
 DTSTART;TZID=America/New_York:20261227T190000
 DTEND;TZID=America/New_York:20261227T210000
 SUMMARY:Sunday Weekly Dance — Country Mix with Becky Feuerborn
@@ -70,7 +70,7 @@ URL:https://sites.google.com/view/thedancespace/home
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-01-03-1900-dancespace-sundayweeklydancecountry-49b63c@rvadance
-DTSTAMP:20261214T165958Z
+DTSTAMP:20261215T131505Z
 DTSTART;TZID=America/New_York:20270103T190000
 DTEND;TZID=America/New_York:20270103T210000
 SUMMARY:Sunday Weekly Dance — Country Mix with Becky Feuerborn
@@ -84,7 +84,7 @@ STATUS:TENTATIVE
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-01-10-1900-dancespace-sundayweeklydancecountry-49b63c@rvadance
-DTSTAMP:20261214T165958Z
+DTSTAMP:20261215T131505Z
 DTSTART;TZID=America/New_York:20270110T190000
 DTEND;TZID=America/New_York:20270110T210000
 SUMMARY:Sunday Weekly Dance — Country Mix with Becky Feuerborn

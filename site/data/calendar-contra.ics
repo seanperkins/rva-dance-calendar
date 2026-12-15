@@ -26,7 +26,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:2026-12-26-0000-tadams-no4thsaturdaydance122620-01281f@rvadance
-DTSTAMP:20261214T165958Z
+DTSTAMP:20261215T131505Z
 DTSTART;TZID=America/New_York:20261226T000000
 DTEND;TZID=America/New_York:20261226T235900
 SUMMARY:No 4th Saturday Dance 12/26/2026
@@ -40,7 +40,7 @@ URL:https://tadamsva.org/dance/no-dance-saturday-12-26-2026/
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-01-02-1930-tadams-williamsburgnorgecontrad-58a5a1@rvadance
-DTSTAMP:20261214T165958Z
+DTSTAMP:20261215T131505Z
 DTSTART;TZID=America/New_York:20270102T193000
 DTEND;TZID=America/New_York:20270102T223000
 SUMMARY:Williamsburg/Norge Contra Dance\, Saturday\, 1/2/2027
@@ -57,7 +57,7 @@ URL:https://tadamsva.org/dance/williamsburg-norge-contra-dance-saturday-1-2
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-01-02-1930-tadams-williamsburgnorgecontrad-5478aa@rvadance
-DTSTAMP:20261214T165958Z
+DTSTAMP:20261215T131505Z
 DTSTART;TZID=America/New_York:20270102T193000
 DTEND;TZID=America/New_York:20270102T223000
 SUMMARY:Williamsburg/Norge Contra Dance\, Saturday\, 2/6/2027
@@ -75,7 +75,7 @@ STATUS:TENTATIVE
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-01-10-1430-tadams-sundaycontradance1102027-0c74a4@rvadance
-DTSTAMP:20261214T165958Z
+DTSTAMP:20261215T131505Z
 DTSTART;TZID=America/New_York:20270110T143000
 DTEND;TZID=America/New_York:20270110T173000
 SUMMARY:Sunday Contra Dance 1/10/2027 (LGRA)
@@ -91,7 +91,7 @@ URL:https://tadamsva.org/dance/sunday-contra-dance-1-10-2027-lgra/
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-01-23-1930-tadams-saturdaycontradance12320-93e745@rvadance
-DTSTAMP:20261214T165958Z
+DTSTAMP:20261215T131505Z
 DTSTART;TZID=America/New_York:20270123T193000
 DTEND;TZID=America/New_York:20270123T223000
 SUMMARY:Saturday Contra Dance 1/23/2027 (WEB)
@@ -106,7 +106,7 @@ URL:https://tadamsva.org/dance/saturday-contra-dance-1-23-2027-web/
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-02-06-1930-tadams-williamsburgnorgecontrad-5478aa@rvadance
-DTSTAMP:20261214T165958Z
+DTSTAMP:20261215T131505Z
 DTSTART;TZID=America/New_York:20270206T193000
 DTEND;TZID=America/New_York:20270206T223000
 SUMMARY:Williamsburg/Norge Contra Dance\, Saturday\, 2/6/2027
@@ -123,7 +123,7 @@ URL:https://tadamsva.org/dance/williamsburg-norge-contra-dance-saturday-2-6
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-02-14-1430-tadams-sundaycontradance2142027-631241@rvadance
-DTSTAMP:20261214T165958Z
+DTSTAMP:20261215T131505Z
 DTSTART;TZID=America/New_York:20270214T143000
 DTEND;TZID=America/New_York:20270214T173000
 SUMMARY:Sunday Contra Dance 2/14/2027 (LGRA)
@@ -139,7 +139,7 @@ URL:https://tadamsva.org/dance/sunday-contra-dance-2-14-2027-lgra/
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-02-27-1930-tadams-saturdaycontradance22720-da6c22@rvadance
-DTSTAMP:20261214T165958Z
+DTSTAMP:20261215T131505Z
 DTSTART;TZID=America/New_York:20270227T193000
 DTEND;TZID=America/New_York:20270227T223000
 SUMMARY:Saturday Contra Dance 2/27/2027 (WEB)\, with Hollertones and TBA

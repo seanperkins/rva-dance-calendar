@@ -3,7 +3,7 @@
     "slug": null,
     "name": "All events",
     "file": "calendar.ics",
-    "count": 77
+    "count": 76
   },
   {
     "slug": "latin",
@@ -21,7 +21,7 @@
     "slug": "ballroom",
     "name": "Ballroom + Tango",
     "file": "calendar-ballroom.ics",
-    "count": 28
+    "count": 27
   },
   {
     "slug": "country",

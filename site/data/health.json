@@ -1,18 +1,18 @@
 {
-  "lastUpdated": "2026-12-14T16:59:58Z",
+  "lastUpdated": "2026-12-15T13:15:05Z",
   "sources": [
     {
       "id": "arthurmurray",
       "status": "ok",
-      "eventCount": 11,
-      "lastSuccessAt": "2026-12-14T16:59:58Z",
+      "eventCount": 10,
+      "lastSuccessAt": "2026-12-15T13:15:05Z",
       "quarantined": 0
     },
     {
       "id": "dancespace",
       "status": "ok",
       "eventCount": 34,
-      "lastSuccessAt": "2026-12-14T16:59:58Z",
+      "lastSuccessAt": "2026-12-15T13:15:05Z",
       "quarantined": 0
     },
     {
@@ -27,7 +27,7 @@
       "id": "parkrva-line",
       "status": "ok",
       "eventCount": 5,
-      "lastSuccessAt": "2026-12-14T16:59:58Z",
+      "lastSuccessAt": "2026-12-15T13:15:05Z",
       "quarantined": 0
     },
     {
@@ -42,35 +42,35 @@
       "id": "rigbysjig",
       "status": "ok",
       "eventCount": 4,
-      "lastSuccessAt": "2026-12-14T16:59:58Z",
+      "lastSuccessAt": "2026-12-15T13:15:05Z",
       "quarantined": 0
     },
     {
       "id": "rvadance-fridays",
       "status": "ok",
       "eventCount": 4,
-      "lastSuccessAt": "2026-12-14T16:59:58Z",
+      "lastSuccessAt": "2026-12-15T13:15:05Z",
       "quarantined": 0
     },
     {
       "id": "rvadance-saturdays",
       "status": "ok",
       "eventCount": 4,
-      "lastSuccessAt": "2026-12-14T16:59:58Z",
+      "lastSuccessAt": "2026-12-15T13:15:05Z",
       "quarantined": 0
     },
     {
       "id": "rvaswing",
       "status": "ok",
       "eventCount": 7,
-      "lastSuccessAt": "2026-12-14T16:59:58Z",
+      "lastSuccessAt": "2026-12-15T13:15:05Z",
       "quarantined": 0
     },
     {
       "id": "tadams",
       "status": "ok",
       "eventCount": 8,
-      "lastSuccessAt": "2026-12-14T16:59:58Z",
+      "lastSuccessAt": "2026-12-15T13:15:05Z",
       "quarantined": 0
     },
     {
