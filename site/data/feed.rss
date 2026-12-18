@@ -6,61 +6,7 @@
   <description>Social dance events in Richmond, VA — salsa, swing, ballroom, contra, and more.</description>
   <atom:link href="https://seanperkins.github.io/rva-dance-calendar/data/feed.rss" rel="self" type="application/rss+xml" />
   <language>en-us</language>
-  <lastBuildDate>Tue, 15 Dec 2026 13:15:05 +0000</lastBuildDate>
-  <item>
-    <title>Beginners Level Group Class</title>
-    <link>https://arthurmurrayrichmond.com/events.php</link>
-    <guid isPermaLink="false">2026-12-15-1900-arthurmurray-beginnerslevelgroupclass-51acd4@rvadance</guid>
-    <pubDate>Wed, 16 Dec 2026 00:00:00 +0000</pubDate>
-    <description><![CDATA[<p><strong>When:</strong> Tuesday, December 15, 2026 · 7pm</p><p><strong>Where:</strong> Arthur Murray Richmond, 3983 Deep Rock Rd, Richmond, VA 23233</p><p><strong>What:</strong> Class • Ballroom • Beginner</p><p><strong>Cost:</strong> See website</p><p>Beginners level group class.</p>]]></description>
-    <category>ballroom</category>
-    <category>class</category>
-  </item>
-  <item>
-    <title>Line Dancing</title>
-    <link>https://www.thepark.com/line-dancing/</link>
-    <guid isPermaLink="false">2026-12-15-2300-parkrva-line-linedancing-a4bb29@rvadance</guid>
-    <pubDate>Wed, 16 Dec 2026 04:00:00 +0000</pubDate>
-    <description><![CDATA[<p><strong>When:</strong> Tuesday, December 15, 2026 · 11pm</p><p><strong>Where:</strong> The Park RVA, 1407 Cummings Drive, Richmond, VA 23220</p><p><strong>What:</strong> Social • Line Dancing</p><p><strong>Cost:</strong> Free</p><p>The Park is a food and entertainment hall in Richmond, VA. Come see us for a variety of food, virtual golf, bowling, and more!</p>]]></description>
-    <category>line-dancing</category>
-    <category>social</category>
-  </item>
-  <item>
-    <title>Bronze 1&amp;2 Class</title>
-    <link>https://arthurmurrayrichmond.com/events.php</link>
-    <guid isPermaLink="false">2026-12-16-2030-arthurmurray-bronze12class-51526f@rvadance</guid>
-    <pubDate>Thu, 17 Dec 2026 01:30:00 +0000</pubDate>
-    <description><![CDATA[<p><strong>When:</strong> Wednesday, December 16, 2026 · 8:30pm</p><p><strong>Where:</strong> Arthur Murray Richmond, 3983 Deep Rock Rd, Richmond, VA 23233</p><p><strong>What:</strong> Class • Ballroom</p><p><strong>Cost:</strong> See website</p><p>Bronze 1 &amp; 2 level group dance class.</p>]]></description>
-    <category>ballroom</category>
-    <category>class</category>
-  </item>
-  <item>
-    <title>Line Dancing</title>
-    <link>https://www.thepark.com/line-dancing/</link>
-    <guid isPermaLink="false">2026-12-16-2300-parkrva-line-linedancing-a4bb29@rvadance</guid>
-    <pubDate>Thu, 17 Dec 2026 04:00:00 +0000</pubDate>
-    <description><![CDATA[<p><em>[Projected from recurring schedule — confirm with venue.]</em></p><p><strong>When:</strong> Wednesday, December 16, 2026 · 11pm</p><p><strong>Where:</strong> The Park RVA, 1407 Cummings Drive, Richmond, VA 23220</p><p><strong>What:</strong> Social • Line Dancing</p><p><strong>Cost:</strong> Free</p><p>The Park is a food and entertainment hall in Richmond, VA. Come see us for a variety of food, virtual golf, bowling, and more!</p>]]></description>
-    <category>line-dancing</category>
-    <category>social</category>
-  </item>
-  <item>
-    <title>Beginners Class &amp; Social</title>
-    <link>https://arthurmurrayrichmond.com/events.php</link>
-    <guid isPermaLink="false">2026-12-17-1900-arthurmurray-beginnersclasssocial-820f43@rvadance</guid>
-    <pubDate>Fri, 18 Dec 2026 00:00:00 +0000</pubDate>
-    <description><![CDATA[<p><strong>When:</strong> Thursday, December 17, 2026 · 7pm</p><p><strong>Where:</strong> Arthur Murray Richmond, 3983 Deep Rock Rd, Richmond, VA 23233</p><p><strong>What:</strong> Social • Ballroom</p><p><strong>Cost:</strong> See website</p><p>7:00 PM Beginners Group Class followed by 7:45 PM All Level Social Dance.</p>]]></description>
-    <category>ballroom</category>
-    <category>social</category>
-  </item>
-  <item>
-    <title>$5 Dance Party</title>
-    <link>https://rigbysjig.com/pages/calendar.php</link>
-    <guid isPermaLink="false">2026-12-17-1930-rigbysjig-5danceparty-4ae00a@rvadance</guid>
-    <pubDate>Fri, 18 Dec 2026 00:30:00 +0000</pubDate>
-    <description><![CDATA[<p><strong>When:</strong> Thursday, December 17, 2026 · 7:30pm – 9pm</p><p><strong>Where:</strong> Rigby&#x27;s Jig Dance Studio, 2880 Mountain Road, Glen Allen, Virginia 23060</p><p><strong>What:</strong> Social • Other</p><p><strong>Cost:</strong> $5</p><p>$5 Dance Party every Thursday 7:30 to 9pm at Rigby&#x27;s Jig Dance Studio</p>]]></description>
-    <category>other</category>
-    <category>social</category>
-  </item>
+  <lastBuildDate>Fri, 18 Dec 2026 13:15:05 +0000</lastBuildDate>
   <item>
     <title>Amalgamations Class</title>
     <link>https://arthurmurrayrichmond.com/events.php</link>
@@ -85,13 +31,22 @@
     <link>https://www.rvadance.net/fridays</link>
     <guid isPermaLink="false">2026-12-18-2030-rvadance-fridays-rvadancestudiollc-0c3d8c@rvadance</guid>
     <pubDate>Sat, 19 Dec 2026 01:30:00 +0000</pubDate>
-    <description><![CDATA[<p><strong>When:</strong> Friday, December 18, 2026 · 8:30pm – 12am</p><p><strong>Where:</strong> ALOFT Richmond, 3939 Duckling Drive, Glen Allen, VA 23060</p><p><strong>What:</strong> Social • Salsa</p><p><strong>Cost:</strong> $7</p><p>• Fridays 8:30pm-12am
+    <description><![CDATA[<p><em>[Projected from recurring schedule — confirm with venue.]</em></p><p><strong>When:</strong> Friday, December 18, 2026 · 8:30pm – 12am</p><p><strong>Where:</strong> ALOFT Richmond, 3939 Duckling Drive, Glen Allen, VA 23060</p><p><strong>What:</strong> Social • Salsa</p><p><strong>Cost:</strong> $7</p><p>• Fridays 8:30pm-12am
 • Playing Bachata, Salsa, Merengue and Kizomba
 • Smooth dance floor
 • Ambient lighting set up
 • Intro Lesson 8:30-9pm $7 cash
 $7.29 credit/debit card 3939 Duckling Dr, Glen Allen, VA 23060</p>]]></description>
     <category>salsa</category>
+    <category>social</category>
+  </item>
+  <item>
+    <title>Line Dancing</title>
+    <link>https://www.thepark.com/line-dancing/</link>
+    <guid isPermaLink="false">2026-12-18-2300-parkrva-line-linedancing-a4bb29@rvadance</guid>
+    <pubDate>Sat, 19 Dec 2026 04:00:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Friday, December 18, 2026 · 11pm</p><p><strong>Where:</strong> The Park RVA, 1407 Cummings Drive, Richmond, VA 23220</p><p><strong>What:</strong> Social • Line Dancing</p><p><strong>Cost:</strong> Free</p><p>The Park is a food and entertainment hall in Richmond, VA. Come see us for a variety of food, virtual golf, bowling, and more!</p>]]></description>
+    <category>line-dancing</category>
     <category>social</category>
   </item>
   <item>
@@ -238,7 +193,7 @@ $7.29 credit/debit card 3939 Duckling Dr, Glen Allen, VA 23060</p>]]></descripti
     <link>https://www.rvadance.net/fridays</link>
     <guid isPermaLink="false">2026-12-25-2030-rvadance-fridays-rvadancestudiollc-0c3d8c@rvadance</guid>
     <pubDate>Sat, 26 Dec 2026 01:30:00 +0000</pubDate>
-    <description><![CDATA[<p><em>[Projected from recurring schedule — confirm with venue.]</em></p><p><strong>When:</strong> Friday, December 25, 2026 · 8:30pm – 12am</p><p><strong>Where:</strong> ALOFT Richmond, 3939 Duckling Drive, Glen Allen, VA 23060</p><p><strong>What:</strong> Social • Salsa</p><p><strong>Cost:</strong> $7</p><p>• Fridays 8:30pm-12am
+    <description><![CDATA[<p><strong>When:</strong> Friday, December 25, 2026 · 8:30pm – 12am</p><p><strong>Where:</strong> ALOFT Richmond, 3939 Duckling Drive, Glen Allen, VA 23060</p><p><strong>What:</strong> Social • Salsa</p><p><strong>Cost:</strong> $7</p><p>• Fridays 8:30pm-12am
 • Playing Bachata, Salsa, Merengue and Kizomba
 • Smooth dance floor
 • Ambient lighting set up
@@ -528,17 +483,7 @@ $7.29 credit/debit card 3939 Duckling Dr, Glen Allen, VA 23060</p>]]></descripti
     <link>https://rvaswing.blogspot.com/p/intermediate-classes_3.html</link>
     <guid isPermaLink="false">2027-01-05-1900-rvaswing-lindy3improvertopics-682bd6@rvadance</guid>
     <pubDate>Wed, 06 Jan 2027 00:00:00 +0000</pubDate>
-    <description><![CDATA[<p><strong>When:</strong> Tuesday, January 5, 2027 · 7pm</p><p><strong>Where:</strong> RVA Swing, 6114 Lakeside Ave Suite C, Henrico, VA 23228</p><p><strong>What:</strong> Class • Lindy Hop, East Coast Swing • Intermediate</p><p><strong>Cost:</strong> See website</p><p>Lindy 3: Improver Topics 4 week intermediate series Tuesdays at 7pm starting Jan 5th completion of Lindy 2A, 2B and 2C required Class Info &amp; Registration</p>]]></description>
-    <category>lindy-hop</category>
-    <category>east-coast-swing</category>
-    <category>class</category>
-  </item>
-  <item>
-    <title>Lindy 2A: Swingouts &amp; Turns</title>
-    <link>https://rvaswing.blogspot.com/p/lindy-two.html</link>
-    <guid isPermaLink="false">2027-01-05-2015-rvaswing-lindy2aswingoutsturns-c9972a@rvadance</guid>
-    <pubDate>Wed, 06 Jan 2027 01:15:00 +0000</pubDate>
-    <description><![CDATA[<p><strong>When:</strong> Tuesday, January 5, 2027 · 8:15pm</p><p><strong>Where:</strong> RVA Swing, 6114 Lakeside Ave Suite C, Henrico, VA 23228</p><p><strong>What:</strong> Class • Lindy Hop, East Coast Swing • Beginner</p><p><strong>Cost:</strong> See website</p><p>Lindy 2A: Swingouts &amp; Turns 4 week continuing-level series Tuesdays at 8:15pm starting Jan 5th completion of Intro to Swing: Lindy Hop required Class Info &amp; Registration</p>]]></description>
+    <description><![CDATA[<p><strong>When:</strong> Tuesday, January 5, 2027 · 7pm</p><p><strong>Where:</strong> RVA Swing, 6114 Lakeside Ave Suite C, Henrico, VA 23228</p><p><strong>What:</strong> Class • Lindy Hop, East Coast Swing • Intermediate</p><p><strong>Cost:</strong> See website</p><p>Lindy 3: Improver Topics 4 week intermediate series Tuesdays at 7pm starting Jan 5th completion of Lindy 2A, 2B and 2C required Class Info &amp; Registration Lindy 2A: Swingouts &amp; Turns filling up! 4 week continuing-level series Tuesdays at 8:15pm starting Jan 5th completion of Intro to Swing: Lind</p>]]></description>
     <category>lindy-hop</category>
     <category>east-coast-swing</category>
     <category>class</category>
@@ -680,6 +625,38 @@ $7.29 credit/debit card 3939 Duckling Dr, Glen Allen, VA 23060</p>]]></descripti
     <category>social</category>
   </item>
   <item>
+    <title>Line Dancing</title>
+    <link>https://www.thepark.com/line-dancing/</link>
+    <guid isPermaLink="false">2027-01-13-2300-parkrva-line-linedancing-a4bb29@rvadance</guid>
+    <pubDate>Thu, 14 Jan 2027 04:00:00 +0000</pubDate>
+    <description><![CDATA[<p><em>[Projected from recurring schedule — confirm with venue.]</em></p><p><strong>When:</strong> Wednesday, January 13, 2027 · 11pm</p><p><strong>Where:</strong> The Park RVA, 1407 Cummings Drive, Richmond, VA 23220</p><p><strong>What:</strong> Social • Line Dancing</p><p><strong>Cost:</strong> Free</p><p>The Park is a food and entertainment hall in Richmond, VA. Come see us for a variety of food, virtual golf, bowling, and more!</p>]]></description>
+    <category>line-dancing</category>
+    <category>social</category>
+  </item>
+  <item>
+    <title>$5 Dance Party</title>
+    <link>https://rigbysjig.com/pages/calendar.php</link>
+    <guid isPermaLink="false">2027-01-14-1930-rigbysjig-5danceparty-4ae00a@rvadance</guid>
+    <pubDate>Fri, 15 Jan 2027 00:30:00 +0000</pubDate>
+    <description><![CDATA[<p><strong>When:</strong> Thursday, January 14, 2027 · 7:30pm – 9pm</p><p><strong>Where:</strong> Rigby&#x27;s Jig Dance Studio, 2880 Mountain Road, Glen Allen, Virginia 23060</p><p><strong>What:</strong> Social • Other</p><p><strong>Cost:</strong> $5</p><p>$5 Dance Party every Thursday 7:30 to 9pm at Rigby&#x27;s Jig Dance Studio</p>]]></description>
+    <category>other</category>
+    <category>social</category>
+  </item>
+  <item>
+    <title>RVA Dance Studio LLC</title>
+    <link>https://www.rvadance.net/fridays</link>
+    <guid isPermaLink="false">2027-01-15-2030-rvadance-fridays-rvadancestudiollc-0c3d8c@rvadance</guid>
+    <pubDate>Sat, 16 Jan 2027 01:30:00 +0000</pubDate>
+    <description><![CDATA[<p><em>[Projected from recurring schedule — confirm with venue.]</em></p><p><strong>When:</strong> Friday, January 15, 2027 · 8:30pm – 12am</p><p><strong>Where:</strong> ALOFT Richmond, 3939 Duckling Drive, Glen Allen, VA 23060</p><p><strong>What:</strong> Social • Salsa</p><p><strong>Cost:</strong> $7</p><p>• Fridays 8:30pm-12am
+• Playing Bachata, Salsa, Merengue and Kizomba
+• Smooth dance floor
+• Ambient lighting set up
+• Intro Lesson 8:30-9pm $7 cash
+$7.29 credit/debit card 3939 Duckling Dr, Glen Allen, VA 23060</p>]]></description>
+    <category>salsa</category>
+    <category>social</category>
+  </item>
+  <item>
     <title>Saturday Contra Dance 1/23/2027 (WEB)</title>
     <link>https://tadamsva.org/dance/saturday-contra-dance-1-23-2027-web/</link>
     <guid isPermaLink="false">2027-01-23-1930-tadams-saturdaycontradance12320-93e745@rvadance</guid>
@@ -703,7 +680,7 @@ $7.29 credit/debit card 3939 Duckling Dr, Glen Allen, VA 23060</p>]]></descripti
     <link>https://rvaswing.blogspot.com/p/intro-to-swing-dancing.html</link>
     <guid isPermaLink="false">2027-01-28-1900-rvaswing-introtoswingdancingbalbo-f15cd2@rvadance</guid>
     <pubDate>Fri, 29 Jan 2027 00:00:00 +0000</pubDate>
-    <description><![CDATA[<p><strong>When:</strong> Thursday, January 28, 2027 · 7pm</p><p><strong>Where:</strong> RVA Swing, 6114 Lakeside Ave Suite C, Henrico, VA 23228</p><p><strong>What:</strong> Class • East Coast Swing, Lindy Hop • Beginner</p><p><strong>Cost:</strong> See website</p><p>🌻Intro to Swing Dancing: Balboa 🌻 6 week beginner-level partnered series Thursdays at 7pm starting Jan 28th no dance experience or partner needed no dance experience or partner needed Class Info &amp; Registration</p>]]></description>
+    <description><![CDATA[<p><strong>When:</strong> Thursday, January 28, 2027 · 7pm</p><p><strong>Where:</strong> RVA Swing, 6114 Lakeside Ave Suite C, Henrico, VA 23228</p><p><strong>What:</strong> Class • East Coast Swing, Lindy Hop • Beginner</p><p><strong>Cost:</strong> See website</p><p>🌻Intro to Swing Dancing: Balboa 🌻 6 week beginner-level partnered series Thursdays at 7pm starting Jan 28th no dance experience or partner needed no dance experience or partner needed Class Info &amp; Registration RVA Swing Special EventsJanuary Balboa Workshops with Special Guests Kadie Pangburn &amp;</p>]]></description>
     <category>east-coast-swing</category>
     <category>lindy-hop</category>
     <category>class</category>

@@ -26,35 +26,8 @@ RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
 END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
-UID:2026-12-15-2300-parkrva-line-linedancing-a4bb29@rvadance
-DTSTAMP:20261215T131505Z
-DTSTART;TZID=America/New_York:20261215T230000
-DTEND;TZID=America/New_York:20261216T010000
-SUMMARY:Line Dancing
-LOCATION:The Park RVA\, 1407 Cummings Drive\, Richmond\, VA 23220
-DESCRIPTION:The Park is a food and entertainment hall in Richmond\, VA. Com
- e see us for a variety of food\, virtual golf\, bowling\, and more!\n\nSoc
- ial • Line Dancing\n\nCost: Free\n\nMore info: https://www.thepark.com/l
- ine-dancing/
-URL:https://www.thepark.com/line-dancing/
-END:VEVENT
-BEGIN:VEVENT
-UID:2026-12-16-2300-parkrva-line-linedancing-a4bb29@rvadance
-DTSTAMP:20261215T131505Z
-DTSTART;TZID=America/New_York:20261216T230000
-DTEND;TZID=America/New_York:20261217T010000
-SUMMARY:Line Dancing
-LOCATION:The Park RVA\, 1407 Cummings Drive\, Richmond\, VA 23220
-DESCRIPTION:The Park is a food and entertainment hall in Richmond\, VA. Com
- e see us for a variety of food\, virtual golf\, bowling\, and more!\n\nSoc
- ial • Line Dancing\n\nCost: Free\n\nMore info: https://www.thepark.com/l
- ine-dancing/
-URL:https://www.thepark.com/line-dancing/
-STATUS:TENTATIVE
-END:VEVENT
-BEGIN:VEVENT
 UID:2026-12-18-1900-dancespace-countrydancewithbecky-209b52@rvadance
-DTSTAMP:20261215T131505Z
+DTSTAMP:20261218T131505Z
 DTSTART;TZID=America/New_York:20261218T190000
 DTEND;TZID=America/New_York:20261218T210000
 SUMMARY:Country Dance with Becky
@@ -70,8 +43,21 @@ DESCRIPTION:Friday Dec 18\, 7-9pm No lesson Open dancing 7-9pm Cost: $10 pe
 URL:https://sites.google.com/view/thedancespace/home
 END:VEVENT
 BEGIN:VEVENT
+UID:2026-12-18-2300-parkrva-line-linedancing-a4bb29@rvadance
+DTSTAMP:20261218T131505Z
+DTSTART;TZID=America/New_York:20261218T230000
+DTEND;TZID=America/New_York:20261219T010000
+SUMMARY:Line Dancing
+LOCATION:The Park RVA\, 1407 Cummings Drive\, Richmond\, VA 23220
+DESCRIPTION:The Park is a food and entertainment hall in Richmond\, VA. Com
+ e see us for a variety of food\, virtual golf\, bowling\, and more!\n\nSoc
+ ial • Line Dancing\n\nCost: Free\n\nMore info: https://www.thepark.com/l
+ ine-dancing/
+URL:https://www.thepark.com/line-dancing/
+END:VEVENT
+BEGIN:VEVENT
 UID:2026-12-20-1900-dancespace-sundayweeklydancecountry-49b63c@rvadance
-DTSTAMP:20261215T131505Z
+DTSTAMP:20261218T131505Z
 DTSTART;TZID=America/New_York:20261220T190000
 DTEND;TZID=America/New_York:20261220T210000
 SUMMARY:Sunday Weekly Dance — Country Mix with Becky Feuerborn
@@ -85,7 +71,7 @@ STATUS:TENTATIVE
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-12-23-2300-parkrva-line-linedancing-a4bb29@rvadance
-DTSTAMP:20261215T131505Z
+DTSTAMP:20261218T131505Z
 DTSTART;TZID=America/New_York:20261223T230000
 DTEND;TZID=America/New_York:20261224T010000
 SUMMARY:Line Dancing
@@ -99,7 +85,7 @@ STATUS:TENTATIVE
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-12-27-1900-dancespace-sundayweeklydancecountry-49b63c@rvadance
-DTSTAMP:20261215T131505Z
+DTSTAMP:20261218T131505Z
 DTSTART;TZID=America/New_York:20261227T190000
 DTEND;TZID=America/New_York:20261227T210000
 SUMMARY:Sunday Weekly Dance — Country Mix with Becky Feuerborn
@@ -112,7 +98,7 @@ URL:https://sites.google.com/view/thedancespace/home
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-12-30-2300-parkrva-line-linedancing-a4bb29@rvadance
-DTSTAMP:20261215T131505Z
+DTSTAMP:20261218T131505Z
 DTSTART;TZID=America/New_York:20261230T230000
 DTEND;TZID=America/New_York:20261231T010000
 SUMMARY:Line Dancing
@@ -126,7 +112,7 @@ STATUS:TENTATIVE
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-01-03-1900-dancespace-sundayweeklydancecountry-49b63c@rvadance
-DTSTAMP:20261215T131505Z
+DTSTAMP:20261218T131505Z
 DTSTART;TZID=America/New_York:20270103T190000
 DTEND;TZID=America/New_York:20270103T210000
 SUMMARY:Sunday Weekly Dance — Country Mix with Becky Feuerborn
@@ -140,7 +126,7 @@ STATUS:TENTATIVE
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-01-06-2300-parkrva-line-linedancing-a4bb29@rvadance
-DTSTAMP:20261215T131505Z
+DTSTAMP:20261218T131505Z
 DTSTART;TZID=America/New_York:20270106T230000
 DTEND;TZID=America/New_York:20270107T010000
 SUMMARY:Line Dancing
@@ -154,7 +140,7 @@ STATUS:TENTATIVE
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-01-10-1900-dancespace-sundayweeklydancecountry-49b63c@rvadance
-DTSTAMP:20261215T131505Z
+DTSTAMP:20261218T131505Z
 DTSTART;TZID=America/New_York:20270110T190000
 DTEND;TZID=America/New_York:20270110T210000
 SUMMARY:Sunday Weekly Dance — Country Mix with Becky Feuerborn
@@ -164,6 +150,20 @@ DESCRIPTION:Country Mix with Becky Feuerborn. Weekly Sunday social dance at
  s 6pm beginner class)\n\nMore info: https://sites.google.com/view/thedance
  space/home
 URL:https://sites.google.com/view/thedancespace/home
+STATUS:TENTATIVE
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-13-2300-parkrva-line-linedancing-a4bb29@rvadance
+DTSTAMP:20261218T131505Z
+DTSTART;TZID=America/New_York:20270113T230000
+DTEND;TZID=America/New_York:20270114T010000
+SUMMARY:Line Dancing
+LOCATION:The Park RVA\, 1407 Cummings Drive\, Richmond\, VA 23220
+DESCRIPTION:The Park is a food and entertainment hall in Richmond\, VA. Com
+ e see us for a variety of food\, virtual golf\, bowling\, and more!\n\nSoc
+ ial • Line Dancing\n\nCost: Free\n\nMore info: https://www.thepark.com/l
+ ine-dancing/
+URL:https://www.thepark.com/line-dancing/
 STATUS:TENTATIVE
 END:VEVENT
 END:VCALENDAR

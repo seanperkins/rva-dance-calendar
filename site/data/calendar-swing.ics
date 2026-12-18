@@ -26,7 +26,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:2026-12-20-1800-dancespace-sundaybeginnerclassbegin-ec38af@rvadance
-DTSTAMP:20261215T131505Z
+DTSTAMP:20261218T131505Z
 DTSTART;TZID=America/New_York:20261220T180000
 DTEND;TZID=America/New_York:20261220T190000
 SUMMARY:Sunday Beginner Class: Beginner East Coast Swing
@@ -40,7 +40,7 @@ STATUS:TENTATIVE
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-12-20-1800-dancespace-sundaybeginnerclassbegin-446beb@rvadance
-DTSTAMP:20261215T131505Z
+DTSTAMP:20261218T131505Z
 DTSTART;TZID=America/New_York:20261220T180000
 DTEND;TZID=America/New_York:20261220T190000
 SUMMARY:Sunday Beginner Class: Beginner West Coast Swing
@@ -54,7 +54,7 @@ STATUS:TENTATIVE
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-12-27-1800-dancespace-sundaybeginnerclassbegin-ec38af@rvadance
-DTSTAMP:20261215T131505Z
+DTSTAMP:20261218T131505Z
 DTSTART;TZID=America/New_York:20261227T180000
 DTEND;TZID=America/New_York:20261227T190000
 SUMMARY:Sunday Beginner Class: Beginner East Coast Swing
@@ -67,7 +67,7 @@ URL:https://sites.google.com/view/thedancespace/home
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-12-27-1800-dancespace-sundaybeginnerclassbegin-446beb@rvadance
-DTSTAMP:20261215T131505Z
+DTSTAMP:20261218T131505Z
 DTSTART;TZID=America/New_York:20261227T180000
 DTEND;TZID=America/New_York:20261227T190000
 SUMMARY:Sunday Beginner Class: Beginner West Coast Swing
@@ -81,7 +81,7 @@ STATUS:TENTATIVE
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-01-03-1800-dancespace-sundaybeginnerclassbegin-ec38af@rvadance
-DTSTAMP:20261215T131505Z
+DTSTAMP:20261218T131505Z
 DTSTART;TZID=America/New_York:20270103T180000
 DTEND;TZID=America/New_York:20270103T190000
 SUMMARY:Sunday Beginner Class: Beginner East Coast Swing
@@ -95,7 +95,7 @@ STATUS:TENTATIVE
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-01-03-1800-dancespace-sundaybeginnerclassbegin-446beb@rvadance
-DTSTAMP:20261215T131505Z
+DTSTAMP:20261218T131505Z
 DTSTART;TZID=America/New_York:20270103T180000
 DTEND;TZID=America/New_York:20270103T190000
 SUMMARY:Sunday Beginner Class: Beginner West Coast Swing
@@ -109,7 +109,7 @@ STATUS:TENTATIVE
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-01-04-2015-rvaswing-collegiateshag-c2f7b9@rvadance
-DTSTAMP:20261215T131505Z
+DTSTAMP:20261218T131505Z
 DTSTART;TZID=America/New_York:20270104T201500
 DTEND;TZID=America/New_York:20270104T221500
 SUMMARY:Collegiate Shag
@@ -123,7 +123,7 @@ URL:https://rvaswing.blogspot.com/p/collegiate-shag.html
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-01-05-1800-rvaswing-introtojazzdance-ddf2ed@rvadance
-DTSTAMP:20261215T131505Z
+DTSTAMP:20261218T131505Z
 DTSTART;TZID=America/New_York:20270105T180000
 DTEND;TZID=America/New_York:20270105T200000
 SUMMARY:Intro to Jazz Dance
@@ -137,35 +137,23 @@ URL:https://rvaswing.blogspot.com/p/beginner-solo-jazz.html
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-01-05-1900-rvaswing-lindy3improvertopics-682bd6@rvadance
-DTSTAMP:20261215T131505Z
+DTSTAMP:20261218T131505Z
 DTSTART;TZID=America/New_York:20270105T190000
 DTEND;TZID=America/New_York:20270105T210000
 SUMMARY:Lindy 3: Improver Topics
 LOCATION:RVA Swing\, 6114 Lakeside Ave Suite C\, Henrico\, VA 23228
 DESCRIPTION:Lindy 3: Improver Topics 4 week intermediate series Tuesdays at
   7pm starting Jan 5th completion of Lindy 2A\, 2B and 2C required Class In
- fo & Registration\n\nClass • Lindy Hop\, East Coast Swing • Intermedia
- te\n\nCost: See website\n\nMore info: https://rvaswing.blogspot.com/p/inte
- rmediate-classes_3.html
+ fo & Registration Lindy 2A: Swingouts & Turns filling up! 4 week continuin
+ g-level series Tuesdays at 8:15pm starting Jan 5th completion of Intro to 
+ Swing: Lind\n\nClass • Lindy Hop\, East Coast Swing • Intermediate\n\n
+ Cost: See website\n\nMore info: https://rvaswing.blogspot.com/p/intermedia
+ te-classes_3.html
 URL:https://rvaswing.blogspot.com/p/intermediate-classes_3.html
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-01-05-2015-rvaswing-lindy2aswingoutsturns-c9972a@rvadance
-DTSTAMP:20261215T131505Z
-DTSTART;TZID=America/New_York:20270105T201500
-DTEND;TZID=America/New_York:20270105T221500
-SUMMARY:Lindy 2A: Swingouts & Turns
-LOCATION:RVA Swing\, 6114 Lakeside Ave Suite C\, Henrico\, VA 23228
-DESCRIPTION:Lindy 2A: Swingouts & Turns 4 week continuing-level series Tues
- days at 8:15pm starting Jan 5th completion of Intro to Swing: Lindy Hop re
- quired Class Info & Registration\n\nClass • Lindy Hop\, East Coast Swing
-  • Beginner\n\nCost: See website\n\nMore info: https://rvaswing.blogspot
- .com/p/lindy-two.html
-URL:https://rvaswing.blogspot.com/p/lindy-two.html
-END:VEVENT
-BEGIN:VEVENT
 UID:2027-01-07-2015-rvaswing-balboa2aturnstransitions-e3bdaa@rvadance
-DTSTAMP:20261215T131505Z
+DTSTAMP:20261218T131505Z
 DTSTART;TZID=America/New_York:20270107T201500
 DTEND;TZID=America/New_York:20270107T221500
 SUMMARY:Balboa 2A: Turns & Transitions
@@ -180,7 +168,7 @@ URL:https://rvaswing.blogspot.com/p/balboa-2.html
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-01-10-1800-dancespace-sundaybeginnerclassbegin-ec38af@rvadance
-DTSTAMP:20261215T131505Z
+DTSTAMP:20261218T131505Z
 DTSTART;TZID=America/New_York:20270110T180000
 DTEND;TZID=America/New_York:20270110T190000
 SUMMARY:Sunday Beginner Class: Beginner East Coast Swing
@@ -194,7 +182,7 @@ STATUS:TENTATIVE
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-01-10-1800-dancespace-sundaybeginnerclassbegin-446beb@rvadance
-DTSTAMP:20261215T131505Z
+DTSTAMP:20261218T131505Z
 DTSTART;TZID=America/New_York:20270110T180000
 DTEND;TZID=America/New_York:20270110T190000
 SUMMARY:Sunday Beginner Class: Beginner West Coast Swing
@@ -208,7 +196,7 @@ STATUS:TENTATIVE
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-01-27-2015-rvaswing-introtoswingdancinglindy-59ecce@rvadance
-DTSTAMP:20261215T131505Z
+DTSTAMP:20261218T131505Z
 DTSTART;TZID=America/New_York:20270127T201500
 DTEND;TZID=America/New_York:20270127T221500
 SUMMARY:Intro to Swing Dancing: Lindy Hop
@@ -222,7 +210,7 @@ URL:https://rvaswing.blogspot.com/p/swing-intro-series.html
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-01-28-1900-rvaswing-introtoswingdancingbalbo-f15cd2@rvadance
-DTSTAMP:20261215T131505Z
+DTSTAMP:20261218T131505Z
 DTSTART;TZID=America/New_York:20270128T190000
 DTEND;TZID=America/New_York:20270128T210000
 SUMMARY:Intro to Swing Dancing: Balboa
@@ -230,9 +218,10 @@ LOCATION:RVA Swing\, 6114 Lakeside Ave Suite C\, Henrico\, VA 23228
 DESCRIPTION:🌻Intro to Swing Dancing: Balboa 🌻 6 week beginner-level p
  artnered series Thursdays at 7pm starting Jan 28th no dance experience or 
  partner needed no dance experience or partner needed Class Info & Registra
- tion\n\nClass • East Coast Swing\, Lindy Hop • Beginner\n\nCost: See w
- ebsite\n\nMore info: https://rvaswing.blogspot.com/p/intro-to-swing-dancin
- g.html
+ tion RVA Swing Special EventsJanuary Balboa Workshops with Special Guests 
+ Kadie Pangburn &\n\nClass • East Coast Swing\, Lindy Hop • Beginner\n\
+ nCost: See website\n\nMore info: https://rvaswing.blogspot.com/p/intro-to-
+ swing-dancing.html
 URL:https://rvaswing.blogspot.com/p/intro-to-swing-dancing.html
 END:VEVENT
 END:VCALENDAR

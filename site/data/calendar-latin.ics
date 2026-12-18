@@ -27,7 +27,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:2026-12-18-2030-rvadance-fridays-rvadancestudiollc-0c3d8c@rvadance
-DTSTAMP:20261215T131505Z
+DTSTAMP:20261218T131505Z
 DTSTART;TZID=America/New_York:20261218T203000
 DTEND;TZID=America/New_York:20261219T000000
 SUMMARY:RVA Dance Studio LLC
@@ -38,10 +38,11 @@ DESCRIPTION:• Fridays 8:30pm-12am\n• Playing Bachata\, Salsa\, Merengue
  n Allen\, VA 23060\n\nSocial • Salsa\n\nCost: $7\n\nMore info: https://w
  ww.rvadance.net/fridays
 URL:https://www.rvadance.net/fridays
+STATUS:TENTATIVE
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-12-19-2030-rvadance-saturdays-rvadancestudiollc-0c3d8c@rvadance
-DTSTAMP:20261215T131505Z
+DTSTAMP:20261218T131505Z
 DTSTART;TZID=America/New_York:20261219T203000
 DTEND;TZID=America/New_York:20261220T000000
 SUMMARY:RVA Dance Studio LLC
@@ -55,7 +56,7 @@ URL:https://www.rvadance.net/saturdays
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-12-25-2030-rvadance-fridays-rvadancestudiollc-0c3d8c@rvadance
-DTSTAMP:20261215T131505Z
+DTSTAMP:20261218T131505Z
 DTSTART;TZID=America/New_York:20261225T203000
 DTEND;TZID=America/New_York:20261226T000000
 SUMMARY:RVA Dance Studio LLC
@@ -66,11 +67,10 @@ DESCRIPTION:• Fridays 8:30pm-12am\n• Playing Bachata\, Salsa\, Merengue
  n Allen\, VA 23060\n\nSocial • Salsa\n\nCost: $7\n\nMore info: https://w
  ww.rvadance.net/fridays
 URL:https://www.rvadance.net/fridays
-STATUS:TENTATIVE
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-12-26-2030-rvadance-saturdays-rvadancestudiollc-0c3d8c@rvadance
-DTSTAMP:20261215T131505Z
+DTSTAMP:20261218T131505Z
 DTSTART;TZID=America/New_York:20261226T203000
 DTEND;TZID=America/New_York:20261227T000000
 SUMMARY:RVA Dance Studio LLC
@@ -85,7 +85,7 @@ STATUS:TENTATIVE
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-01-01-2030-rvadance-fridays-rvadancestudiollc-0c3d8c@rvadance
-DTSTAMP:20261215T131505Z
+DTSTAMP:20261218T131505Z
 DTSTART;TZID=America/New_York:20270101T203000
 DTEND;TZID=America/New_York:20270102T000000
 SUMMARY:RVA Dance Studio LLC
@@ -100,7 +100,7 @@ STATUS:TENTATIVE
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-01-02-2030-rvadance-saturdays-rvadancestudiollc-0c3d8c@rvadance
-DTSTAMP:20261215T131505Z
+DTSTAMP:20261218T131505Z
 DTSTART;TZID=America/New_York:20270102T203000
 DTEND;TZID=America/New_York:20270103T000000
 SUMMARY:RVA Dance Studio LLC
@@ -115,7 +115,7 @@ STATUS:TENTATIVE
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-01-08-2030-rvadance-fridays-rvadancestudiollc-0c3d8c@rvadance
-DTSTAMP:20261215T131505Z
+DTSTAMP:20261218T131505Z
 DTSTART;TZID=America/New_York:20270108T203000
 DTEND;TZID=America/New_York:20270109T000000
 SUMMARY:RVA Dance Studio LLC
@@ -130,7 +130,7 @@ STATUS:TENTATIVE
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-01-09-2030-rvadance-saturdays-rvadancestudiollc-0c3d8c@rvadance
-DTSTAMP:20261215T131505Z
+DTSTAMP:20261218T131505Z
 DTSTART;TZID=America/New_York:20270109T203000
 DTEND;TZID=America/New_York:20270110T000000
 SUMMARY:RVA Dance Studio LLC
@@ -141,6 +141,21 @@ DESCRIPTION:• Saturdays 8:30pm-12am\n• Playing Salsa\, Bachata\, Mereng
  \, VA 23060\n\nSocial • Salsa\n\nCost: $7\n\nMore info: https://www.rvad
  ance.net/saturdays
 URL:https://www.rvadance.net/saturdays
+STATUS:TENTATIVE
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-15-2030-rvadance-fridays-rvadancestudiollc-0c3d8c@rvadance
+DTSTAMP:20261218T131505Z
+DTSTART;TZID=America/New_York:20270115T203000
+DTEND;TZID=America/New_York:20270116T000000
+SUMMARY:RVA Dance Studio LLC
+LOCATION:ALOFT Richmond\, 3939 Duckling Drive\, Glen Allen\, VA 23060
+DESCRIPTION:• Fridays 8:30pm-12am\n• Playing Bachata\, Salsa\, Merengue
+  and Kizomba\n• Smooth dance floor\n• Ambient lighting set up\n• Int
+ ro Lesson 8:30-9pm $7 cash\n$7.29 credit/debit card 3939 Duckling Dr\, Gle
+ n Allen\, VA 23060\n\nSocial • Salsa\n\nCost: $7\n\nMore info: https://w
+ ww.rvadance.net/fridays
+URL:https://www.rvadance.net/fridays
 STATUS:TENTATIVE
 END:VEVENT
 END:VCALENDAR

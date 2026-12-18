@@ -25,44 +25,8 @@ RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
 END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
-UID:2026-12-15-1900-arthurmurray-beginnerslevelgroupclass-51acd4@rvadance
-DTSTAMP:20261215T131505Z
-DTSTART;TZID=America/New_York:20261215T190000
-DTEND;TZID=America/New_York:20261215T210000
-SUMMARY:Beginners Level Group Class
-LOCATION:Arthur Murray Richmond\, 3983 Deep Rock Rd\, Richmond\, VA 23233
-DESCRIPTION:Beginners level group class.\n\nClass • Ballroom • Beginner
- \n\nCost: See website\n\nMore info: https://arthurmurrayrichmond.com/event
- s.php
-URL:https://arthurmurrayrichmond.com/events.php
-END:VEVENT
-BEGIN:VEVENT
-UID:2026-12-16-2030-arthurmurray-bronze12class-51526f@rvadance
-DTSTAMP:20261215T131505Z
-DTSTART;TZID=America/New_York:20261216T203000
-DTEND;TZID=America/New_York:20261216T223000
-SUMMARY:Bronze 1&2 Class
-LOCATION:Arthur Murray Richmond\, 3983 Deep Rock Rd\, Richmond\, VA 23233
-DESCRIPTION:Bronze 1 & 2 level group dance class.\n\nClass • Ballroom\n\n
- Cost: See website\n\nMore info: https://arthurmurrayrichmond.com/events.ph
- p
-URL:https://arthurmurrayrichmond.com/events.php
-END:VEVENT
-BEGIN:VEVENT
-UID:2026-12-17-1900-arthurmurray-beginnersclasssocial-820f43@rvadance
-DTSTAMP:20261215T131505Z
-DTSTART;TZID=America/New_York:20261217T190000
-DTEND;TZID=America/New_York:20261217T210000
-SUMMARY:Beginners Class & Social
-LOCATION:Arthur Murray Richmond\, 3983 Deep Rock Rd\, Richmond\, VA 23233
-DESCRIPTION:7:00 PM Beginners Group Class followed by 7:45 PM All Level Soc
- ial Dance.\n\nSocial • Ballroom\n\nCost: See website\n\nMore info: https
- ://arthurmurrayrichmond.com/events.php
-URL:https://arthurmurrayrichmond.com/events.php
-END:VEVENT
-BEGIN:VEVENT
 UID:2026-12-18-1900-arthurmurray-amalgamationsclass-988314@rvadance
-DTSTAMP:20261215T131505Z
+DTSTAMP:20261218T131505Z
 DTSTART;TZID=America/New_York:20261218T190000
 DTEND;TZID=America/New_York:20261218T210000
 SUMMARY:Amalgamations Class
@@ -74,7 +38,7 @@ URL:https://arthurmurrayrichmond.com/events.php
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-12-20-1800-dancespace-sundaybeginnerclassbegin-7cb36d@rvadance
-DTSTAMP:20261215T131505Z
+DTSTAMP:20261218T131505Z
 DTSTART;TZID=America/New_York:20261220T180000
 DTEND;TZID=America/New_York:20261220T190000
 SUMMARY:Sunday Beginner Class: Beginner Waltz
@@ -86,7 +50,7 @@ URL:https://sites.google.com/view/thedancespace/home
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-12-20-1800-dancespace-tdsholidaydance-373666@rvadance
-DTSTAMP:20261215T131505Z
+DTSTAMP:20261218T131505Z
 DTSTART;TZID=America/New_York:20261220T180000
 DTEND;TZID=America/New_York:20261220T210000
 SUMMARY:TDS Holiday Dance
@@ -98,7 +62,7 @@ URL:https://sites.google.com/view/thedancespace/home
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-12-20-1900-dancespace-sundayweeklydanceballroo-c08233@rvadance
-DTSTAMP:20261215T131505Z
+DTSTAMP:20261218T131505Z
 DTSTART;TZID=America/New_York:20261220T190000
 DTEND;TZID=America/New_York:20261220T210000
 SUMMARY:Sunday Weekly Dance — Ballroom Mix with Bill Irwin
@@ -112,7 +76,7 @@ STATUS:TENTATIVE
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-12-20-1900-dancespace-sundayweeklydancecalifor-be5296@rvadance
-DTSTAMP:20261215T131505Z
+DTSTAMP:20261218T131505Z
 DTSTART;TZID=America/New_York:20261220T190000
 DTEND;TZID=America/New_York:20261220T210000
 SUMMARY:Sunday Weekly Dance — California Mix with Mike Recant
@@ -126,7 +90,7 @@ STATUS:TENTATIVE
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-12-20-1900-dancespace-sundayweeklydanceholiday-995479@rvadance
-DTSTAMP:20261215T131505Z
+DTSTAMP:20261218T131505Z
 DTSTART;TZID=America/New_York:20261220T190000
 DTEND;TZID=America/New_York:20261220T210000
 SUMMARY:Sunday Weekly Dance — Holiday Mix with Bing Bing Brown
@@ -139,7 +103,7 @@ URL:https://sites.google.com/view/thedancespace/home
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-12-21-1945-arthurmurray-bronze23class-7206f8@rvadance
-DTSTAMP:20261215T131505Z
+DTSTAMP:20261218T131505Z
 DTSTART;TZID=America/New_York:20261221T194500
 DTEND;TZID=America/New_York:20261221T214500
 SUMMARY:Bronze 2&3 Class
@@ -151,7 +115,7 @@ URL:https://arthurmurrayrichmond.com/events.php
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-12-22-1900-arthurmurray-beginnerslevelgroupclass-51acd4@rvadance
-DTSTAMP:20261215T131505Z
+DTSTAMP:20261218T131505Z
 DTSTART;TZID=America/New_York:20261222T190000
 DTEND;TZID=America/New_York:20261222T210000
 SUMMARY:Beginners Level Group Class
@@ -163,7 +127,7 @@ URL:https://arthurmurrayrichmond.com/events.php
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-12-23-2030-arthurmurray-bronze12class-51526f@rvadance
-DTSTAMP:20261215T131505Z
+DTSTAMP:20261218T131505Z
 DTSTART;TZID=America/New_York:20261223T203000
 DTEND;TZID=America/New_York:20261223T223000
 SUMMARY:Bronze 1&2 Class
@@ -175,7 +139,7 @@ URL:https://arthurmurrayrichmond.com/events.php
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-12-27-1800-dancespace-sundaybeginnerclassbegin-7cb36d@rvadance
-DTSTAMP:20261215T131505Z
+DTSTAMP:20261218T131505Z
 DTSTART;TZID=America/New_York:20261227T180000
 DTEND;TZID=America/New_York:20261227T190000
 SUMMARY:Sunday Beginner Class: Beginner Waltz
@@ -188,7 +152,7 @@ STATUS:TENTATIVE
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-12-27-1900-dancespace-sundayweeklydanceballroo-c08233@rvadance
-DTSTAMP:20261215T131505Z
+DTSTAMP:20261218T131505Z
 DTSTART;TZID=America/New_York:20261227T190000
 DTEND;TZID=America/New_York:20261227T210000
 SUMMARY:Sunday Weekly Dance — Ballroom Mix with Bill Irwin
@@ -202,7 +166,7 @@ STATUS:TENTATIVE
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-12-27-1900-dancespace-sundayweeklydancecalifor-be5296@rvadance
-DTSTAMP:20261215T131505Z
+DTSTAMP:20261218T131505Z
 DTSTART;TZID=America/New_York:20261227T190000
 DTEND;TZID=America/New_York:20261227T210000
 SUMMARY:Sunday Weekly Dance — California Mix with Mike Recant
@@ -216,7 +180,7 @@ STATUS:TENTATIVE
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-12-27-1900-dancespace-sundayweeklydanceholiday-995479@rvadance
-DTSTAMP:20261215T131505Z
+DTSTAMP:20261218T131505Z
 DTSTART;TZID=America/New_York:20261227T190000
 DTEND;TZID=America/New_York:20261227T210000
 SUMMARY:Sunday Weekly Dance — Holiday Mix with Bing Bing Brown
@@ -230,7 +194,7 @@ STATUS:TENTATIVE
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-12-28-1945-arthurmurray-bronze23class-7206f8@rvadance
-DTSTAMP:20261215T131505Z
+DTSTAMP:20261218T131505Z
 DTSTART;TZID=America/New_York:20261228T194500
 DTEND;TZID=America/New_York:20261228T214500
 SUMMARY:Bronze 2&3 Class
@@ -242,7 +206,7 @@ URL:https://arthurmurrayrichmond.com/events.php
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-12-29-1900-arthurmurray-beginnerslevelgroupclass-51acd4@rvadance
-DTSTAMP:20261215T131505Z
+DTSTAMP:20261218T131505Z
 DTSTART;TZID=America/New_York:20261229T190000
 DTEND;TZID=America/New_York:20261229T210000
 SUMMARY:Beginners Level Group Class
@@ -254,7 +218,7 @@ URL:https://arthurmurrayrichmond.com/events.php
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-12-30-2030-arthurmurray-bronze12class-51526f@rvadance
-DTSTAMP:20261215T131505Z
+DTSTAMP:20261218T131505Z
 DTSTART;TZID=America/New_York:20261230T203000
 DTEND;TZID=America/New_York:20261230T223000
 SUMMARY:Bronze 1&2 Class
@@ -266,7 +230,7 @@ URL:https://arthurmurrayrichmond.com/events.php
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-01-03-1800-dancespace-sundaybeginnerclassbegin-7cb36d@rvadance
-DTSTAMP:20261215T131505Z
+DTSTAMP:20261218T131505Z
 DTSTART;TZID=America/New_York:20270103T180000
 DTEND;TZID=America/New_York:20270103T190000
 SUMMARY:Sunday Beginner Class: Beginner Waltz
@@ -279,7 +243,7 @@ STATUS:TENTATIVE
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-01-03-1900-dancespace-sundayweeklydanceballroo-c08233@rvadance
-DTSTAMP:20261215T131505Z
+DTSTAMP:20261218T131505Z
 DTSTART;TZID=America/New_York:20270103T190000
 DTEND;TZID=America/New_York:20270103T210000
 SUMMARY:Sunday Weekly Dance — Ballroom Mix with Bill Irwin
@@ -293,7 +257,7 @@ STATUS:TENTATIVE
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-01-03-1900-dancespace-sundayweeklydancecalifor-be5296@rvadance
-DTSTAMP:20261215T131505Z
+DTSTAMP:20261218T131505Z
 DTSTART;TZID=America/New_York:20270103T190000
 DTEND;TZID=America/New_York:20270103T210000
 SUMMARY:Sunday Weekly Dance — California Mix with Mike Recant
@@ -307,7 +271,7 @@ STATUS:TENTATIVE
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-01-03-1900-dancespace-sundayweeklydanceholiday-995479@rvadance
-DTSTAMP:20261215T131505Z
+DTSTAMP:20261218T131505Z
 DTSTART;TZID=America/New_York:20270103T190000
 DTEND;TZID=America/New_York:20270103T210000
 SUMMARY:Sunday Weekly Dance — Holiday Mix with Bing Bing Brown
@@ -321,7 +285,7 @@ STATUS:TENTATIVE
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-01-10-1800-dancespace-sundaybeginnerclassbegin-7cb36d@rvadance
-DTSTAMP:20261215T131505Z
+DTSTAMP:20261218T131505Z
 DTSTART;TZID=America/New_York:20270110T180000
 DTEND;TZID=America/New_York:20270110T190000
 SUMMARY:Sunday Beginner Class: Beginner Waltz
@@ -334,7 +298,7 @@ STATUS:TENTATIVE
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-01-10-1900-dancespace-sundayweeklydanceballroo-c08233@rvadance
-DTSTAMP:20261215T131505Z
+DTSTAMP:20261218T131505Z
 DTSTART;TZID=America/New_York:20270110T190000
 DTEND;TZID=America/New_York:20270110T210000
 SUMMARY:Sunday Weekly Dance — Ballroom Mix with Bill Irwin
@@ -348,7 +312,7 @@ STATUS:TENTATIVE
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-01-10-1900-dancespace-sundayweeklydancecalifor-be5296@rvadance
-DTSTAMP:20261215T131505Z
+DTSTAMP:20261218T131505Z
 DTSTART;TZID=America/New_York:20270110T190000
 DTEND;TZID=America/New_York:20270110T210000
 SUMMARY:Sunday Weekly Dance — California Mix with Mike Recant
@@ -362,7 +326,7 @@ STATUS:TENTATIVE
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-01-10-1900-dancespace-sundayweeklydanceholiday-995479@rvadance
-DTSTAMP:20261215T131505Z
+DTSTAMP:20261218T131505Z
 DTSTART;TZID=America/New_York:20270110T190000
 DTEND;TZID=America/New_York:20270110T210000
 SUMMARY:Sunday Weekly Dance — Holiday Mix with Bing Bing Brown

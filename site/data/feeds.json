@@ -3,25 +3,25 @@
     "slug": null,
     "name": "All events",
     "file": "calendar.ics",
-    "count": 76
+    "count": 73
   },
   {
     "slug": "latin",
     "name": "Latin (Salsa + Bachata + Kizomba + Zouk)",
     "file": "calendar-latin.ics",
-    "count": 8
+    "count": 9
   },
   {
     "slug": "swing",
     "name": "Swing (Lindy + ECS + WCS + Blues)",
     "file": "calendar-swing.ics",
-    "count": 15
+    "count": 14
   },
   {
     "slug": "ballroom",
     "name": "Ballroom + Tango",
     "file": "calendar-ballroom.ics",
-    "count": 27
+    "count": 24
   },
   {
     "slug": "country",
@@ -33,7 +33,7 @@
     "slug": "salsa",
     "name": "Salsa only",
     "file": "calendar-salsa.ics",
-    "count": 8
+    "count": 9
   },
   {
     "slug": "bachata",
@@ -57,13 +57,13 @@
     "slug": "lindy-hop",
     "name": "Lindy Hop only",
     "file": "calendar-lindy-hop.ics",
-    "count": 7
+    "count": 6
   },
   {
     "slug": "east-coast-swing",
     "name": "East Coast Swing only",
     "file": "calendar-east-coast-swing.ics",
-    "count": 11
+    "count": 10
   },
   {
     "slug": "west-coast-swing",
